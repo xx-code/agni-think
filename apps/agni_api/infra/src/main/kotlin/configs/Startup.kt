@@ -51,7 +51,7 @@ class Startup (
             evenRegister.subscribe(EventType.CREATE_EXTERNAL_TRANSACTION, createEmbeddingExternalTrans)
             evenRegister.subscribe(EventType.CREATE_MANY_EXTERNAL_TRANSACTION, createManyEmbeddingExternalTrans)
         } catch (e: Exception) {
-            logger.info("[!] Error while registering event listener: ${e.message}")
+            logger.error("[!] Error while registering event listener", e)
         }
     }
 
@@ -102,7 +102,7 @@ class Startup (
                     )
                 )
         } catch (e: Exception) {
-            logger.info("[!] Error while setup categories: ${e.message}")
+            logger.error("[!] Error while setup categories", e)
         }
 
     }
@@ -122,7 +122,7 @@ class Startup (
                     )
                 )
         } catch (e: Exception) {
-            logger.info("[!] Error while setup currency: ${e.message}")
+            logger.error("[!] Error while setup currency", e)
         }
     }
 

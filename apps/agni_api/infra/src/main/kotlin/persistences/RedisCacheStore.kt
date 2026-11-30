@@ -20,7 +20,7 @@ class RedisCacheStore(
         try {
             return redis.opsForValue().get(key)?.let { mapper.readValue(it, mapType) }
         } catch (e: Exception) {
-            log.warn("Cache read failed key=$key: ${e.message}")
+            log.warn("Cache read failed", e)
             return null
         }
     }
@@ -33,12 +33,12 @@ class RedisCacheStore(
         try {
             redis.opsForValue().set(key, mapper.writeValueAsString(value), ttl)
         } catch (e: Exception) {
-            log.warn("Cache write failed key=$key: ${e.message}")
+            log.warn("Cache write failed", e)
         }
     }
 
     override fun evict(vararg keys: String) {
         try { if (keys.isNotEmpty()) redis.delete(keys.toList()) }
-        catch (e: Exception) { log.warn("Cache evict failed: ${e.message}") }
+        catch (e: Exception) { log.warn("Cache evict failed", e) }
     }
 }
