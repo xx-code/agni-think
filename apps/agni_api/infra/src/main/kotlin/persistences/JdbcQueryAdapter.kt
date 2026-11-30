@@ -50,15 +50,10 @@ internal fun <M: JdbcModel, E> addPaginationSqlStringBuilder(
         // Postgres leve "column reference date is ambiguous".
         val qualifiedSortField = if (alias != null) "$alias.$sortField" else sortField
 
-        if (isDistinctTransaction != null && isDistinctTransaction) {
-            // DISTINCT ON impose que l'ORDER BY commence par les memes expressions
-            val idColumn = mapper.getEntityModelFieldName()["id"] ?: "transaction_id"
-            val distinctKey = if (alias != null) "$alias.$idColumn" else "t.$idColumn"
-            sql.append(" ORDER BY $distinctKey, $qualifiedSortField $direction")
-        } else {
-            sql.append(" ORDER BY $qualifiedSortField $direction")
-        }
-
+        // DISTINCT ON impose que l'ORDER BY commence par les memes expressions
+        val idColumn = mapper.getEntityModelFieldName()["id"] ?: "transaction_id" // trans_id temp no need
+        val distinctKey = if (alias != null) "$alias.$idColumn" else "t.$idColumn" // t temp no need
+        sql.append(" ORDER BY $distinctKey, $qualifiedSortField $direction")
     }
 
     if (queryFilter.queryAll) return sql
