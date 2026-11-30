@@ -45,8 +45,8 @@ class CronJobOrchestratorEach12h(
 
     private suspend fun executeTask(taskName: String, action: suspend () -> Result<BackgroundTaskOut>) {
         try {
-            val res = action().getOrThrow()
-            logger.info("[*] Finished cron $taskName: ${res.message}")
+            action().getOrThrow()
+            logger.info("[*] Finished cron {}", taskName)
         } catch (e: Exception) {
             logger.error("[!] Error while executing $taskName", e)
         }
