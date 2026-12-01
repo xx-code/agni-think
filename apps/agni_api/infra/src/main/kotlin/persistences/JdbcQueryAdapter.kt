@@ -53,7 +53,7 @@ internal fun <M: JdbcModel, E> addPaginationSqlStringBuilder(
         // DISTINCT ON impose que l'ORDER BY commence par les memes expressions
         val idColumn = mapper.getEntityModelFieldName()["id"] ?: "transaction_id" // trans_id temp no need
         val distinctKey = if (alias != null) "$alias.$idColumn" else idColumn // t temp no need
-        sql.append(" ORDER BY $qualifiedSortField $direction, $distinctKey $direction")
+        sql.append(" ORDER BY $distinctKey, $qualifiedSortField $direction")
     }
 
     if (queryFilter.queryAll) return sql
