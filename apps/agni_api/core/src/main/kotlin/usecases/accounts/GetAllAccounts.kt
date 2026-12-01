@@ -19,6 +19,10 @@ class GetAllAccounts(
         val currentUser = getCurrentUser()
         val condition = QueryExtendBuilder<Account>()
             .addCondition("userId", QueryComparator.Equal, currentUser.id)
+
+        if (input.types.isNotEmpty())
+            condition.addCondition("type", QueryComparator.In, input.types.map { it.value }.toSet())
+
         val accounts = accountRepo.getAll(query = input.queryFilter, queryExtend = condition)
 
         return ListOutput(

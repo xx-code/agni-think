@@ -48,6 +48,11 @@ data class ApiUpdateAccountModel(
     val detail: ApiAccountDetailModel? = null,
 )
 
+data class ApiQueryAccount(
+    val withDetail: Boolean = false,
+    val types: Set<String>? = emptySet(),
+)
+
 fun mapAccountDetail(type: String, model: ApiAccountDetailModel) : IAccountDetail {
     return when(AccountType.fromString(type)) {
         AccountType.CHECKING -> {

@@ -2,9 +2,11 @@ package dev.auguste.rest_api.controllers
 
 import adapters.dto.QueryFilter
 import dev.auguste.rest_api.controllers.models.ApiCreateAccountModel
+import dev.auguste.rest_api.controllers.models.ApiQueryAccount
 import dev.auguste.rest_api.controllers.models.ApiUpdateAccountModel
 import dev.auguste.rest_api.controllers.models.mapApiCreateAccountModel
 import dev.auguste.rest_api.controllers.models.mapApiUpdateModel
+import domain.enums.AccountType
 import usecases.dto.ListOutput
 import usecases.accounts.dto.DeleteAccountInput
 import usecases.accounts.dto.GetAccountOutput
@@ -16,6 +18,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal
 import org.springframework.security.oauth2.jwt.Jwt
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.ModelAttribute
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.PutMapping
@@ -43,11 +46,11 @@ class AccountController(
 ) {
 
     @GetMapping
-    suspend fun getAccounts(queryFilter: QueryFilter, withDetail: Boolean = false): ResponseEntity<ListOutput<*>> {
-        val res = if (withDetail)  {
-            getAllAccountWithDetailUseCase.execute(GetAllAccountInput(queryFilter))
+    suspend fun getAccounts(@ModelAttribute query: QueryFilter, @ModelAttribute extend: ApiQueryAccount): ResponseEntity<ListOutput<*>> {
+        val res = if (extend.withDetail)  {
+            getAllAccountWithDetailUseCase.execute(GetAllAccountInput(query, extend.types?.map { AccountType.fromString(it) }?.toSet() ?: setOf()))
         } else {
-            getAllAccountUseCase.execute(GetAllAccountInput(queryFilter))
+            getAllAccountUseCase.execute(GetAllAccountInput(query, extend.types?.map { AccountType.fromString(it) }?.toSet() ?: setOf()))
         }
 
         return ResponseEntity.ok(res.getOrThrow())

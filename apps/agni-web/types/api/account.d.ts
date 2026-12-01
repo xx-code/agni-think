@@ -74,3 +74,8 @@ export type AccountDetailRequest = {
     secureAmount?: number
     invoiceDate?: string
 }
+
+export type AccountQueryFilter = QueryFilterRequest & {
+    withDetail: boolean
+    types: string[] 
+}
