@@ -88,7 +88,9 @@ class JdbcSpendingPeriodTemplateMapper(
         "recurrence.period" to "recurrence->>'period'",
         "recurrence.interval" to "recurrence->>'interval'",
         "createdDate" to "created_date",
+        "createdAt" to "created_at",
         "updatedDate" to "updated_date",
+        "updatedAt" to "updated_at",
         "endDate" to "end_date",
         "targetBudgetIds" to "jsonb_scalar_array:target_budget_ids"
     )
@@ -96,7 +98,7 @@ class JdbcSpendingPeriodTemplateMapper(
     override fun getTableName(): String = "spending_period_templates"
 
     override fun getSortField(): Set<String> {
-        return setOf("start_date", "end_date", "created_date", "updated_date")
+        return setOf("startDate", "endDate", "createdDate", "updatedDate", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcSpendingPeriodTemplateModel> = JdbcSpendingPeriodTemplateModel::class.java

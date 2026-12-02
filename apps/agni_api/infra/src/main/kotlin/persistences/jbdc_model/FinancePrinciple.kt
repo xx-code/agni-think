@@ -3,9 +3,11 @@ package persistences.jbdc_model
 import domain.entities.FinancePrinciple
 import domain.enums.PrincipleType
 import org.springframework.data.annotation.Id
+import org.springframework.data.relational.core.mapping.Column
 import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("finance_principles")
@@ -20,6 +22,15 @@ data class JdbcFinancePrincipleModel(
     val targetType: String,
     val strictness: Int,
     val logicRules: String?,
+
+
+    @Column("created_at")
+
+    val createdAt: LocalDateTime,
+
+    @Column("updated_at")
+
+    val updatedAt: LocalDateTime
 
 ) : JdbcModel() {
     override fun getId(): UUID {
@@ -38,6 +49,8 @@ class JdbcFinancePrincipleMapper: IMapper<JdbcFinancePrincipleModel, FinancePrin
             strictness = model.strictness,
             targetType = PrincipleType.fromString(model.targetType),
             logicRules = model.logicRules,
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -50,6 +63,8 @@ class JdbcFinancePrincipleMapper: IMapper<JdbcFinancePrincipleModel, FinancePrin
             strictness = entity.strictness,
             targetType = entity.targetType.value,
             logicRules = entity.logicRules,
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -60,13 +75,15 @@ class JdbcFinancePrincipleMapper: IMapper<JdbcFinancePrincipleModel, FinancePrin
         "description" to "description",
         "targetType" to "target_type",
         "strictness" to "strictness",
-        "logicRules" to "logic_rules"
+        "logicRules" to "logic_rules",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "finance_principles"
 
     override fun getSortField(): Set<String> {
-        return setOf()
+        return setOf("createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcFinancePrincipleModel> = JdbcFinancePrincipleModel::class.java

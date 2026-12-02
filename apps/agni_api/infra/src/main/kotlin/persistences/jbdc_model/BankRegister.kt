@@ -9,6 +9,7 @@ import org.springframework.data.relational.core.mapping.Column
 import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("bank_registers")
@@ -24,7 +25,12 @@ data class JdbcBankRegisterModel(
     @Column("is_active")
     val isActive: Boolean,
     @Column("accounts_linked")
-    val accountsLinked: String
+    val accountsLinked: String,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return bankRegisterId
@@ -46,7 +52,9 @@ class JdbcBankRegisterModelMapper(
             title = model.title,
             accountsLinked = accountsLinkedJson.map { AccountLinked.fromMap(it) }.toSet(),
             cursor = model.cursor,
-            isActive = model.isActive
+            isActive = model.isActive,
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -59,7 +67,9 @@ class JdbcBankRegisterModelMapper(
             accessCode = entity.accessCode,
             cursor = entity.cursor,
             isActive = entity.isActive,
-            accountsLinked = objectMapper.writeValueAsString(entity.accountsLinked.map { it.toMap() })
+            accountsLinked = objectMapper.writeValueAsString(entity.accountsLinked.map { it.toMap() }),
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -74,13 +84,15 @@ class JdbcBankRegisterModelMapper(
         "accountsLinked" to "accounts_linked",
         "accountsLinked.accountId" to  "accounts_linked.accountId",
         "accountsLinked.bankAccountId" to "accounts_linked.bankAccountId",
-        "accountsLinked.bankName" to "accounts_linked.bankName"
+        "accountsLinked.bankName" to "accounts_linked.bankName",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "bank_registers"
 
     override fun getSortField(): Set<String> {
-        return setOf("isActive", "cursor")
+        return setOf("isActive", "cursor", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcBankRegisterModel> = JdbcBankRegisterModel::class.java

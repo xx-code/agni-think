@@ -5,6 +5,7 @@ import domain.exceptions.ValidationException
 import domain.value_objects.SnapshotForcastSpendingPeriod
 import domain.value_objects.SpendingPeriodItem
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.UUID
 
 class SpendingPeriod(
@@ -20,8 +21,10 @@ class SpendingPeriod(
     closeBalance: Double = 0.0,
     wishlistItemSelected: Set<UUID>,
     state: SpendingPeriodStateType,
-    snapshot: SnapshotForcastSpendingPeriod
-): Entity(id) {
+    snapshot: SnapshotForcastSpendingPeriod,
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id, createdAt = createdAt, updatedAt = updatedAt) {
     var spendingPeriodTemplateId by cleanObservable(spendingPeriodTemplateId, this)
     var startDate: LocalDate by cleanObservable(startDate, this, {
         it < this.endDate

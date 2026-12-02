@@ -81,7 +81,7 @@ class JdbcCategoryModelMapper: IMapper<JdbcCategoryModel, Category> {
     override fun getTableName(): String = "categories"
 
     override fun getSortField(): Set<String> {
-        return setOf("is_system", "name", "created_at", "updated_at")
+        return setOf("isSystem", "name", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcCategoryModel> = JdbcCategoryModel::class.java

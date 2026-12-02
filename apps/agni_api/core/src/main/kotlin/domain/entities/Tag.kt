@@ -1,5 +1,6 @@
 package domain.entities
 
+import java.time.LocalDateTime
 import java.util.UUID
 
 class Tag(
@@ -8,8 +9,10 @@ class Tag(
     color: Color,
     val userId: UUID? = null,
     isSystem: Boolean = false,
-    isArchived: Boolean = false
-) : Entity(id = id) {
+    isArchived: Boolean = false,
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+) : Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
 
     var value by cleanObservable(value, this)
 

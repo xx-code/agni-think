@@ -25,7 +25,9 @@ class IncomeSource(
     linkedAccountId: UUID? = null,
     annualGrossAmount: Double? = null,
     endDate: LocalDate? = null,
-) : Entity(id) {
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+) : Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
 
     var title: String by cleanObservable(title, this)
 

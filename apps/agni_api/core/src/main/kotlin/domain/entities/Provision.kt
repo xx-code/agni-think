@@ -8,6 +8,7 @@ import domain.value_objects.ProvisionDepreciateCriteria
 import domain.value_objects.ProvisionPayment
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
+import java.time.LocalDateTime
 import java.util.UUID
 import kotlin.math.pow
 
@@ -30,7 +31,9 @@ class Provision(
     paymentInfo: ProvisionPayment? = null,
     interestLoan: Double = 0.0,
     loanMonth: Long = 0,
-): Entity(id = id) {
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
 
     var title by cleanObservable(title, this)
     var costHT: Double by cleanObservable(

@@ -5,6 +5,7 @@ import domain.exceptions.ValidationException
 import domain.value_objects.Scheduler
 import domain.value_objects.SinkingFundDetail
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.UUID
 
 class Fund(
@@ -17,7 +18,9 @@ class Fund(
     type: FundType,
     accountId: UUID?,
     sinkingFundDetail: SinkingFundDetail? = null,
-): Entity(id = id) {
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
 
     var accountId by cleanObservable(accountId, this, {
         type == FundType.SINKING_FUND && it != null || type != FundType.SINKING_FUND

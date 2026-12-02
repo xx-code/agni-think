@@ -7,6 +7,7 @@ import domain.exceptions.ValidationException
 import domain.interfaces.IGoalEvaluationStrategy
 import domain.value_objects.SchedulerRecurrence
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.UUID
 
 
@@ -25,8 +26,10 @@ class Goal(
     dueDate: LocalDate,
     status: GoalStatusType,
     type: GoalEvaluationType,
-    recurrence: SchedulerRecurrence? = null
-): Entity(id) {
+    recurrence: SchedulerRecurrence? = null,
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id, createdAt = createdAt, updatedAt = updatedAt) {
     var title by cleanObservable(title, this)
     var description by cleanObservable(description, this)
     var targetSourceId by cleanObservable(targetSourceId, this)

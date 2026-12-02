@@ -6,6 +6,7 @@ import org.springframework.data.relational.core.mapping.Column
 import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("currencies")
@@ -21,7 +22,12 @@ data class JdbcCurrencyModel(
     val rateToBase: Double = 1.0,
 
     @Column("is_base")
-    val isBase: Boolean = false
+    val isBase: Boolean = false,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return currencyId
@@ -37,7 +43,9 @@ class JdbcCurrencyModelMapper: IMapper<JdbcCurrencyModel, Currency> {
             symbol = model.symbol,
             locale = model.locale,
             rateToBase = model.rateToBase,
-            isBase = model.isBase
+            isBase = model.isBase,
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -48,7 +56,9 @@ class JdbcCurrencyModelMapper: IMapper<JdbcCurrencyModel, Currency> {
             symbol = entity.symbol,
             locale = entity.locale,
             rateToBase = entity.rateToBase ?: 1.0,
-            isBase = entity.isBase
+            isBase = entity.isBase,
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -58,13 +68,15 @@ class JdbcCurrencyModelMapper: IMapper<JdbcCurrencyModel, Currency> {
         "symbol" to "symbol",
         "locale" to "locale",
         "rateToBase" to "rate_to_base",
-        "isBase" to "is_base"
+        "isBase" to "is_base",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "currencies"
 
     override fun getSortField(): Set<String> {
-        return setOf("rate_to_base")
+        return setOf("rateToBase", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcCurrencyModel> = JdbcCurrencyModel::class.java

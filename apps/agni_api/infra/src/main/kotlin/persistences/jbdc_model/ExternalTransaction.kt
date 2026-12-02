@@ -30,6 +30,11 @@ data class JdbcExternalTransactionModel(
     val isTreated: Boolean,
     @Column("date_transaction")
     val dateTransaction: LocalDateTime,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return externalTransactionId
@@ -49,7 +54,9 @@ class JdbcExternalTransactionModelMapper: IMapper<JdbcExternalTransactionModel, 
             merchantName = model.merchantName,
             categoryPrimary = model.categoryPrimary,
             categoryDetail = model.categoryDetail,
-            isTreated = model.isTreated
+            isTreated = model.isTreated,
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -65,6 +72,8 @@ class JdbcExternalTransactionModelMapper: IMapper<JdbcExternalTransactionModel, 
             categoryDetail = entity.categoryDetail,
             isTreated = entity.isTreated,
             dateTransaction = entity.dateTransaction,
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -78,13 +87,15 @@ class JdbcExternalTransactionModelMapper: IMapper<JdbcExternalTransactionModel, 
         "merchantName" to "merchant_name",
         "categoryPrimary" to "category_primary",
         "categoryDetail" to "category_detail",
-        "isTreated" to "is_treated"
+        "isTreated" to "is_treated",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "external_transactions"
 
     override fun getSortField(): Set<String> {
-        return setOf()
+        return setOf("createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcExternalTransactionModel> = JdbcExternalTransactionModel::class.java

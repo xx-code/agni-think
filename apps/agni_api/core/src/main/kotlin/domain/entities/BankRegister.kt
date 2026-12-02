@@ -1,6 +1,7 @@
 package domain.entities
 
 import domain.value_objects.AccountLinked
+import java.time.LocalDateTime
 import java.util.UUID
 
 class BankRegister(
@@ -11,8 +12,10 @@ class BankRegister(
     accessCode: String,
     accountsLinked: Set<AccountLinked> = setOf(),
     cursor: String = "",
-    isActive: Boolean = true
-): Entity(id) {
+    isActive: Boolean = true,
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
     var title by cleanObservable(title, this)
     var institutionId by cleanObservable(institutionId, this)
     var accessCode by cleanObservable(accessCode, this)

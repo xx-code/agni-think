@@ -2,6 +2,7 @@ package domain.entities
 
 import domain.exceptions.ValidationException
 
+import java.time.LocalDateTime
 import java.util.UUID
 
 
@@ -13,7 +14,9 @@ class Profile(
     varialSpendPercentage: Double = 0.0,
     savingPercentage: Double = 0.0,
     balanceBuffer: Double = 0.0,
-): Entity(id) {
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id, createdAt = createdAt, updatedAt = updatedAt) {
     var maxWishlistAmount: Double by cleanObservable(maxWishlistAmount, this, {
         it >= 0.0
     }) {

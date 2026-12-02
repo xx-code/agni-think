@@ -4,10 +4,12 @@ import domain.entities.IncomeSource
 import domain.enums.IncomeSourceFrequencyType
 import domain.enums.IncomeSourceType
 import org.springframework.data.annotation.Id
+import org.springframework.data.relational.core.mapping.Column
 import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("income_sources")
@@ -26,7 +28,13 @@ data class JdbcIncomeSourceModel(
     val taxRate: Double,
     val otherRate: Double,
     val linkedAccountId: UUID?,
-    val annualGrossAmount: Double?) : JdbcModel() {
+    val annualGrossAmount: Double?,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
+) : JdbcModel() {
     override fun getId(): UUID {
         return incomeSourceId
     }
@@ -47,7 +55,9 @@ class JdbcIncomeSourceMapper: IMapper<JdbcIncomeSourceModel, IncomeSource> {
             otherRate = model.otherRate,
             linkedAccountId = model.linkedAccountId,
             annualGrossAmount = model.annualGrossAmount,
-            endDate = model.endDate
+            endDate = model.endDate,
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -64,7 +74,9 @@ class JdbcIncomeSourceMapper: IMapper<JdbcIncomeSourceModel, IncomeSource> {
             otherRate = entity.otherRate,
             linkedAccountId = entity.linkedAccountId,
             annualGrossAmount = entity.annualGrossAmount,
-            endDate = entity.endDate
+            endDate = entity.endDate,
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -80,13 +92,15 @@ class JdbcIncomeSourceMapper: IMapper<JdbcIncomeSourceModel, IncomeSource> {
         "taxRate" to "tax_rate",
         "otherRate" to "other_rate",
         "linkedAccountId" to "linked_account_id",
-        "annualGrossAmount" to "annual_gross_amount"
+        "annualGrossAmount" to "annual_gross_amount",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "income_sources"
 
     override fun getSortField(): Set<String> {
-        return setOf("startDate", "endDate", "taxRate", "otherRate")
+        return setOf("startDate", "endDate", "taxRate", "otherRate", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcIncomeSourceModel> = JdbcIncomeSourceModel::class.java

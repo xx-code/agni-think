@@ -1,5 +1,6 @@
 package domain.entities
 
+import java.time.LocalDateTime
 import java.util.UUID
 
 class User(
@@ -7,8 +8,10 @@ class User(
     val externalUserId: String,
     username: String,
     email: Email,
-    apiToken: String
-): Entity(id) {
+    apiToken: String,
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id, createdAt = createdAt, updatedAt = updatedAt) {
     var username by cleanObservable(username, this)
     var email by cleanObservable(email, this)
     var apiToken by cleanObservable(apiToken, this)

@@ -35,7 +35,12 @@ data class JdbcInvoiceModel(
     val isFreeze: Boolean,
 
     val deductions: String,
-    val invoiceModuleLinkers: String
+    val invoiceModuleLinkers: String,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return invoiceId
@@ -61,6 +66,8 @@ class JdbcInvoiceModelMapper(
             moduleLinkers = moduleLinkersJson.map { InvoiceModuleLinker.fromMap(it) }.toMutableList(),
             date = model.date,
             isFreeze = model.isFreeze,
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -75,7 +82,9 @@ class JdbcInvoiceModelMapper(
             date = entity.date,
             isFreeze = entity.isFreeze,
             deductions = objectMapper.writeValueAsString(entity.deductions.map { it.toMap() }),
-            invoiceModuleLinkers =  objectMapper.writeValueAsString(entity.moduleLinkers.map { it.toMap() })
+            invoiceModuleLinkers =  objectMapper.writeValueAsString(entity.moduleLinkers.map { it.toMap() }),
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -92,12 +101,14 @@ class JdbcInvoiceModelMapper(
         "moduleLinkers.module" to "jsonb_array:invoice_module_linkers->>'module'",
         "deductions.amount" to "jsonb_array:deductions->>'amount'",
         "deductions.deductionId" to "jsonb_array:deductions->>'deduction_id'",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "invoices"
 
     override fun getSortField(): Set<String> {
-        return setOf("date")
+        return setOf("date", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcInvoiceModel> = JdbcInvoiceModel::class.java

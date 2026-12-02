@@ -2,6 +2,7 @@ package domain.entities
 
 import domain.enums.PrincipleType
 import domain.exceptions.ValidationException
+import java.time.LocalDateTime
 import java.util.UUID
 
 
@@ -12,8 +13,10 @@ class FinancePrinciple(
     description: String,
     targetType: PrincipleType,
     strictness: Int, // 1 (soft) to 10 (hard),
-    logicRules: String? = null
-    ) : Entity(id) {
+    logicRules: String? = null,
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+    ) : Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
     var name by cleanObservable(name, this)
 
     var description by cleanObservable(description, this)

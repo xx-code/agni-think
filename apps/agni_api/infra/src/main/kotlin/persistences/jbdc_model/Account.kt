@@ -16,6 +16,7 @@ import org.springframework.data.relational.core.mapping.Column
 import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("accounts")
@@ -30,7 +31,10 @@ data class JbdcAccountModel(
     @Column("currency_id")
     val currencyId: UUID?,
     val detail: String?,
-    val color: String
+    val color: String,
+    val createdAt: LocalDateTime,
+    val updatedAt: LocalDateTime
+
 ) : JdbcModel() {
     override fun getId(): UUID {
         return accountId
@@ -66,7 +70,9 @@ class JdbcAccountModelMapper(
             balance = model.balance,
             currencyId = model.currencyId,
             detail = detail,
-            color = Color(model.color)
+            color = Color(model.color),
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -81,7 +87,9 @@ class JdbcAccountModelMapper(
             balance = entity.balance,
             currencyId = entity.currencyId,
             detail = detailJson,
-            color = entity.color.toString()
+            color = entity.color.toString(),
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt,
         )
     }
 
@@ -93,13 +101,15 @@ class JdbcAccountModelMapper(
         "balance" to "balance",
         "currencyId" to "currency_id",
         "detail" to "detail",
-        "color" to "color"
+        "color" to "color",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "accounts"
 
     override fun getSortField(): Set<String> {
-        return setOf("title", "balance")
+        return setOf("title", "balance", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JbdcAccountModel> = JbdcAccountModel::class.java

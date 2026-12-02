@@ -1,4 +1,4 @@
-export type GetAccountResponse = {
+export type GetAccountTypeResponse = {
     id: string,
     value: string
 }

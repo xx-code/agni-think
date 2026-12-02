@@ -11,7 +11,9 @@ class Notification(
     val content: String,
     val dateTime: LocalDateTime = LocalDateTime.now(),
     isRead: Boolean = false,
-): Entity(id = id) {
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
     var isRead by cleanObservable(isRead, this)
 
     companion object {

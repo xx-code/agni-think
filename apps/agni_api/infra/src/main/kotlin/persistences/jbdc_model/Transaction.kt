@@ -8,6 +8,7 @@ import org.springframework.data.relational.core.mapping.Column
 import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("transactions")
@@ -29,7 +30,12 @@ data class JdbcTransactionModel(
     val tagIds: String,
 
     @Column("budget_ids")
-    val budgetIds: String
+    val budgetIds: String,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return transactionId
@@ -72,7 +78,9 @@ class JdbcTransactionModelMapper(
             amount = model.moneyAmount,
             tagIds = tagIdsSet.toMutableSet(),
             budgetIds = budgetIdsSet.toMutableSet(),
-            description = model.description
+            description = model.description,
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -84,7 +92,9 @@ class JdbcTransactionModelMapper(
             categoryId = entity.categoryId,
             description = entity.description,
             tagIds = objectMapper.writeValueAsString(entity.tagIds.map { it.toString() }) ,
-            budgetIds = objectMapper.writeValueAsString(entity.budgetIds.map {it.toString()})
+            budgetIds = objectMapper.writeValueAsString(entity.budgetIds.map {it.toString()}),
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -95,13 +105,15 @@ class JdbcTransactionModelMapper(
         "amount" to "money_amount",
         "tagIds" to "jsonb_scalar_array:tag_ids",
         "budgetIds" to "jsonb_scalar_array:budget_ids",
-        "description" to "description"
+        "description" to "description",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "transactions"
 
     override fun getSortField(): Set<String> {
-        return setOf("money_amount", "category_id")
+        return setOf("moneyAmount", "categoryId", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcTransactionModel> = JdbcTransactionModel::class.java

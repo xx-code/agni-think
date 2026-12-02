@@ -61,7 +61,9 @@ class JdbcFundMapper(
             balance = model.balance,
             type = FundType.fromString(model.type),
             accountId = model.accountId,
-            sinkingFundDetail = sinkingFundDetailJson?.let { SinkingFundDetail.fromMap(it) }
+            sinkingFundDetail = sinkingFundDetailJson?.let { SinkingFundDetail.fromMap(it) },
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -111,7 +113,7 @@ class JdbcFundMapper(
     override fun getTableName(): String = "funds"
 
     override fun getSortField(): Set<String> {
-        return setOf("balance", "target", "created_at", "updated_at")
+        return setOf("balance", "target", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcFundModel> = JdbcFundModel::class.java

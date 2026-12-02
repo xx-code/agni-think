@@ -85,7 +85,7 @@ class JdbcBudgetModelMapper(
     override fun getTableName(): String = "budgets"
 
     override fun getSortField(): Set<String> {
-        return setOf("target", "created_at", "updated_at")
+        return setOf("target", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcBudgetModel> = JdbcBudgetModel::class.java

@@ -1,6 +1,7 @@
 package domain.entities
 
 import domain.enums.PatrimonyType
+import java.time.LocalDateTime
 import java.util.UUID
 
 
@@ -10,8 +11,10 @@ class Patrimony(
     title: String,
     amount: Double,
     accountIds: MutableSet<UUID> = mutableSetOf(),
-    type: PatrimonyType
-    ): Entity(id = id) {
+    type: PatrimonyType,
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+    ): Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
 
     var title: String by cleanObservable(title, this)
 

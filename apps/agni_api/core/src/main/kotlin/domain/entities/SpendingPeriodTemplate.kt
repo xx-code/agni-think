@@ -3,6 +3,7 @@ package domain.entities
 import domain.exceptions.ValidationException
 import domain.value_objects.SchedulerRecurrence
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.UUID
 
 class SpendingPeriodTemplate(
@@ -12,8 +13,10 @@ class SpendingPeriodTemplate(
     recurrence: SchedulerRecurrence,
     targetBudgetIds: Set<UUID> = setOf(),
     isActive: Boolean = false,
-    endDate: LocalDate? = null
-): Entity(id) {
+    endDate: LocalDate? = null,
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id, createdAt = createdAt, updatedAt = updatedAt) {
     var startDate: LocalDate by cleanObservable(startDate, this, {
         this.endDate == null || it < this.endDate
     }) {
