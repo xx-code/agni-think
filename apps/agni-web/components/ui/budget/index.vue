@@ -6,9 +6,10 @@ import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder'
 import { API_ROUTES } from '~/shared/routes'
 import { budgetFilterToBudgetQueryRequest, budgetResponseToBudget, listBudgetsResponseToListBudgets, budgetToBudgetCard } from '~/mappers/budget'
 import type { CreatedRequest, ListResponse } from '~/types/api'
-import type { GetBudgetResponse } from '~/types/api/budget'
+import type { BudgetQueryFilterRequest, GetBudgetResponse, UpdateBudgetRequest } from '~/types/api/budget'
 import type { BudgetTotalSummaryResponse } from '~/types/api/analytics'
 import type { BudgetFilter, BudgetType, EditBudgetType } from "~/types/ui/budget"
+import useLazyInifinteScroll from '~/composables/ui/useLazyInfiniteScroll'
 
 const isLoadingSummary = ref(false)
 
@@ -16,12 +17,25 @@ const filter = reactive<BudgetFilter>({
     offset: 0,
     limit: 5,
     queryAll: false,
-    periodTypes: []
+    periodTypes: [],
+    showArchived: false
 })
 
-const budgets = ref<BudgetType[]>([])
-const totalBudget = ref(0)
-const { isLoading, start, stop } = useLoading()
+const {
+    data: budgets,
+    query,
+    totalData: totalBudget,
+    loading: isLoading,
+    hasMore,
+    loadData,
+    emptyData
+} = useLazyInifinteScroll<BudgetQueryFilterRequest, GetBudgetResponse, BudgetType>(
+    API_ROUTES.BUDGETS.GET_BUDGETS,
+    API_ROUTES.BUDGETS.GET_BUDGET,
+    listBudgetsResponseToListBudgets,
+    budgetResponseToBudget,
+    budgetFilterToBudgetQueryRequest(filter)
+)
 
 const { data: summary } = useAsyncData('page-budget-summary', async () => {
     isLoadingSummary.value = true
@@ -79,21 +93,26 @@ const listTypeDateDisplay = computed(() => ([
 
 function onAddPeriodTag(id: string, label: string) {
     if (!filter.periodTypes?.find(i => i.id === id)) {
-        budgets.value = []
-        totalBudget.value = 0
         filter.periodTypes?.push({id: id, label: label}) 
     }
 }
 
 function onRemovePeriodTag(id: string) {
-    budgets.value = []
-    totalBudget.value = 0
     filter.periodTypes = filter.periodTypes?.filter(i => i.id !== id)
+}
+
+watch(filter, () => {
+    emptyData()
+    Object.assign(query, budgetFilterToBudgetQueryRequest(filter))
+}, { deep: true })
+
+async function refreshBudgetList() {
+    emptyData()
+    await loadData()
 }
 
 async function onSubmitBudget(value: EditBudgetType, oldValue?: BudgetType) {
     try {
-        let id;
         if (oldValue) {
             await ApiLinkBuilder.route(API_ROUTES.BUDGETS.UPDATE_BUDGET).params({id: oldValue.id}).body({
                 title: value.title,
@@ -103,9 +122,8 @@ async function onSubmitBudget(value: EditBudgetType, oldValue?: BudgetType) {
                     dueDate: value.dueDate.toDate(getLocalTimeZone()).toISOString(),
                 }
             }).execute()
-            id = oldValue.id
         } else {
-            const res = await ApiLinkBuilder.route<CreatedRequest>(API_ROUTES.BUDGETS.CREATE_BUDGET).body({
+            await ApiLinkBuilder.route<CreatedRequest>(API_ROUTES.BUDGETS.CREATE_BUDGET).body({
                 title: value.title,
                 target: value.target,
                 schedule: {
@@ -113,10 +131,9 @@ async function onSubmitBudget(value: EditBudgetType, oldValue?: BudgetType) {
                     dueDate: value.dueDate.toDate(getLocalTimeZone()).toISOString(),
                 }
             }).execute()
-            id = res.newId 
         } 
-            
-        updateBudgetList(id)
+
+        await refreshBudgetList()
 
         toast.add({
             title: 'Succès',
@@ -147,13 +164,7 @@ async function openModalBudget(budgetId?: string) {
 const onDeleteBudget = async (budgetId: string) => {
     try {
         await ApiLinkBuilder.route(API_ROUTES.BUDGETS.DELETE_BUDGET).params({id: budgetId}).execute()
-        const indexToRemove = budgets.value.findIndex(i => i.id === budgetId)
-        if (indexToRemove >= 0)  {
-            budgets.value = budgets.value.filter(i => i.id !== budgetId)
-            totalBudget.value -= 1
-            if (filter.offset === budgets.value.length)
-                await getAllBudgets()
-        }
+        await refreshBudgetList()
         toast.add({
             title: 'Succès',
             description: 'Budget supprimé',
@@ -163,6 +174,29 @@ const onDeleteBudget = async (budgetId: string) => {
         toast.add({
             title: 'Erreur',
             description: 'Impossible de supprimer le budget',
+            color: 'error'
+        })
+    }
+}
+
+const onArchiveBudget = async (budgetId: string, archive: boolean) => {
+    try {
+        const request: UpdateBudgetRequest = { archive }
+        await ApiLinkBuilder
+            .route(API_ROUTES.BUDGETS.UPDATE_BUDGET)
+            .params({ id: budgetId })
+            .body(request)
+            .execute()
+        await refreshBudgetList()
+        toast.add({
+            title: 'Succès',
+            description: archive ? 'Budget archivé' : 'Budget restauré',
+            color: 'success'
+        })
+    } catch (err) {
+        toast.add({
+            title: 'Erreur',
+            description: err instanceof Error ? err.message : 'Impossible de modifier l’archive du budget',
             color: 'error'
         })
     }
@@ -178,44 +212,12 @@ const openInvoiceView = async (budgetId: string) => {
     } 
 }
 
-async function updateBudgetList(id: string) {
-    const budget = await ApiLinkBuilder.route<GetBudgetResponse>(API_ROUTES.BUDGETS.GET_BUDGET).params({id}).mapper(budgetResponseToBudget).execute()
-    const index = budgets.value.findIndex(i => i.id == id)
-    if (index >= 0 ) {
-        budgets.value[index] = budget
-    } else {
-        budgets.value.unshift(budget)
-    }
-}
-
 async function showMoreBudget() {
-    if (budgets.value.length === totalBudget.value)
+    if (!hasMore.value)
         return 
 
-    filter.offset = budgets.value.length
+    query.offset = budgets.value.length
 }
-
-async function getAllBudgets() {
-    start()
-    try {
-        var res = await ApiLinkBuilder.route(API_ROUTES.BUDGETS.GET_BUDGETS).query(budgetFilterToBudgetQueryRequest(filter)).mapper(listBudgetsResponseToListBudgets).execute()
-        budgets.value.push(...res.items) 
-        totalBudget.value = res.total
-    } catch(err: any) {
-        toast.add({
-            title: 'Erreur Budgets',
-            description: err.message,
-            color: 'error'
-        })
-    } finally {
-        stop()
-    }
-}
-
-
-watch(filter, () => {
-    getAllBudgets()
-}, { immediate: true })
 
 </script>
 
@@ -279,6 +281,8 @@ watch(filter, () => {
                     </UDropdownMenu>
                     
                     <USeparator class="mx-2" orientation="vertical" />
+
+                    <UCheckbox v-model="filter.showArchived" label="Afficher archive" />
                 </div> 
 
                 <div class="flex items-center flex-wrap gap-2">
@@ -310,9 +314,11 @@ watch(filter, () => {
                     v-for="budget in budgets"
                     :key="budget.id"
                     :budget="budgetToBudgetCard(budget)"
+                    :is-archived="filter.showArchived"
                     @click="() => openInvoiceView(budget.id)"
                     @update="(id) => openModalBudget(id)"
                     @delete="(id) => onDeleteBudget(id)"
+                    @archive="(id, archive) => onArchiveBudget(id, archive)"
                 />
             </TransitionGroup>
 
@@ -321,7 +327,7 @@ watch(filter, () => {
             </div>
 
             <div 
-                v-if="!isLoading && budgets.length < totalBudget"
+                v-if="!isLoading && hasMore"
                 class="p-5 rounded-xl bg-gray-50 border border-dashed border-gray-300 h-full flex justify-center cursor-pointer hover:shadow-xs"
                 @click="showMoreBudget()" >
                 <div class="flex items-center my-8">

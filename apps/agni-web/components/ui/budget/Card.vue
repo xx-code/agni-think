@@ -2,14 +2,17 @@
 import type { DropdownMenuItem } from '@nuxt/ui';
 import type { BudgetCard } from '~/types/ui/budget';
 
-const { budget } = defineProps<{
+const { budget, isArchived } = withDefaults(defineProps<{
     budget: BudgetCard
-}>()
+    isArchived?: boolean
+}>(), {
+    isArchived: false
+})
 
 const emit = defineEmits<{
     update: [id: string]
     delete: [id: string]
-    archive: [id: string]
+    archive: [id: string, archive: boolean]
 }>()
 
 const percEv = computed(() => roundNumber(computePercentage(budget.target, budget.balance, false))) 
@@ -30,7 +33,7 @@ const budgetColorMap = computed(() => {
     return { textColor: 'text-success-600', progressColor: 'bg-success-500', bgColor: 'rgb(88, 196, 42, 0.1)', title: ''}
 })
 
-const actionItems = ref<DropdownMenuItem[][]>([
+const actionItems = computed<DropdownMenuItem[][]>(() => [
     [
         {
             class: 'items-center',
@@ -42,10 +45,10 @@ const actionItems = ref<DropdownMenuItem[][]>([
     [
         {
             class: 'items-center',
-            label: 'Archiver',
-            icon: 'i-lucide-archive',
+            label: isArchived ? 'Désarchiver' : 'Archiver',
+            icon: isArchived ? 'i-lucide-archive-restore' : 'i-lucide-archive',
             color: 'warning',
-            onSelect: () => emit('archive', budget.id)
+            onSelect: () => emit('archive', budget.id, !isArchived)
         },
         {
             class: 'items-center',

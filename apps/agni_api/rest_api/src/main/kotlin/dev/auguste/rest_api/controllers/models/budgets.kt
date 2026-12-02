@@ -32,7 +32,8 @@ data class ApiUpdateBudgetModel(
     @field:Min(value = 0, message = "The Budget target cannot be more than 0")
     val target: Double?,
 
-    val schedule: ApiBudgeScheduleInput?
+    val schedule: ApiBudgeScheduleInput?,
+    val archive: Boolean?,
 )
 
 fun mapApiCreateBudgetModel(model: ApiCreateBudgetModel): CreateBudgetInput {
@@ -56,6 +57,7 @@ fun mapApiUpdateBudgetModel(id: UUID, model: ApiUpdateBudgetModel): UpdateBudget
         id = id,
         title = model.title,
         target = model.target,
+        archive = model.archive,
         schedule = model.schedule?.let {
             BudgetScheduleInput(
                 dueDate = it.dueDate,
