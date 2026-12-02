@@ -6,6 +6,7 @@ import org.springframework.data.relational.core.mapping.Column
 import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("profiles")
@@ -27,7 +28,12 @@ data class JdbcProfileModel(
 
     @Column("saving_percentage")
     val savingPercentage: Double,
-    val balanceBuffer: Double
+    val balanceBuffer: Double,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return profileId
@@ -44,7 +50,9 @@ class JdbcProfileMapper: IMapper<JdbcProfileModel, Profile> {
             fixSpendPercentage = model.fixSpendPercentage,
             varialSpendPercentage = model.varialSpendPercentage,
             savingPercentage = model.savingPercentage,
-            balanceBuffer = model.balanceBuffer
+            balanceBuffer = model.balanceBuffer,
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -56,7 +64,9 @@ class JdbcProfileMapper: IMapper<JdbcProfileModel, Profile> {
             fixSpendPercentage = entity.fixSpendPercentage,
             varialSpendPercentage = entity.varialSpendPercentage,
             balanceBuffer = entity.balanceBuffer,
-            savingPercentage = entity.savingPercentage
+            savingPercentage = entity.savingPercentage,
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -67,13 +77,15 @@ class JdbcProfileMapper: IMapper<JdbcProfileModel, Profile> {
         "fixSpendPercentage" to "fix_spend_percentage",
         "varialSpendPercentage" to "varial_spend_percentage",
         "savingPercentage" to "saving_percentage",
-        "balanceBuffer" to "balance_buffer"
+        "balanceBuffer" to "balance_buffer",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "profiles"
 
     override fun getSortField(): Set<String> {
-        return setOf()
+        return setOf("createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcProfileModel> = JdbcProfileModel::class.java

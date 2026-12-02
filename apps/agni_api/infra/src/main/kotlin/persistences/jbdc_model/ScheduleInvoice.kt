@@ -48,7 +48,12 @@ data class JdbcScheduleInvoiceModel(
 
     val moduleLinker: String?,
     @Column("freeze_scheduler")
-    val freezeScheduler: String?
+    val freezeScheduler: String?,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
     ) : JdbcModel() {
     override fun getId(): UUID {
         return scheduleTransactionId
@@ -114,6 +119,8 @@ class JdbcScheduleInvoiceMapper(
             endDate = model.endDate,
             moduleLinker = moduleLinkerJson.let { ScheduleInvoiceModuleLinker.fromMap(it) },
             freezeScheduler = freezeSchedulerJson?.let {  Scheduler.fromMap(freezeSchedulerJson) },
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -132,7 +139,9 @@ class JdbcScheduleInvoiceMapper(
             tagIds = objectMapper.writeValueAsString(entity.tagIds.map { it.toString() }) ,
             endDate = entity.endDate,
             moduleLinker = objectMapper.writeValueAsString(entity.moduleLinker?.toMap()),
-            freezeScheduler = objectMapper.writeValueAsString(entity.freezeScheduler?.toMap())
+            freezeScheduler = objectMapper.writeValueAsString(entity.freezeScheduler?.toMap()),
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -159,12 +168,14 @@ class JdbcScheduleInvoiceMapper(
 
         "moduleLinker.sourceId" to "module_linker->>'source_id'",
         "moduleLinker.module" to "module_linker->>'module'",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "schedule_transactions"
 
     override fun getSortField(): Set<String> {
-        return setOf("scheduler->>'due_date'")
+        return setOf("scheduler.date", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcScheduleInvoiceModel> = JdbcScheduleInvoiceModel::class.java

@@ -23,7 +23,12 @@ data class JdbcNotificationModel(
     @Column("is_read")
     val isRead: Boolean,
 
-    val date: LocalDateTime
+    val date: LocalDateTime,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return notificationId
@@ -40,6 +45,8 @@ class JdbcNotificationModelMapper: IMapper<JdbcNotificationModel, Notification> 
             content = model.content,
             dateTime = model.date,
             isRead =model.isRead,
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -50,7 +57,9 @@ class JdbcNotificationModelMapper: IMapper<JdbcNotificationModel, Notification> 
             title = entity.title,
             content = entity.content,
             isRead = entity.isRead,
-            date = entity.dateTime
+            date = entity.dateTime,
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -60,13 +69,15 @@ class JdbcNotificationModelMapper: IMapper<JdbcNotificationModel, Notification> 
         "title" to "title",
         "content" to "content",
         "dateTime" to "date",
-        "isRead" to "is_read"
+        "isRead" to "is_read",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "notifications"
 
     override fun getSortField(): Set<String> {
-        return setOf("date")
+        return setOf("date", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcNotificationModel> = JdbcNotificationModel::class.java

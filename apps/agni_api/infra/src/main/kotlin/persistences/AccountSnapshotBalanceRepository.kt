@@ -75,6 +75,8 @@ class AccountSnapshotBalanceRepository(
         userId = userId,
         accountId = accountId,
         balance = balance,
-        date = date
+        date = date,
+        createdAt = LocalDateTime.now(),
+        updatedAt = LocalDateTime.now()
     )
 }

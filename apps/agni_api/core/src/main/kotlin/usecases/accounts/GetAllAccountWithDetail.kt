@@ -28,11 +28,16 @@ class GetAllAccountWithDetail(
     override suspend fun process(input: GetAllAccountInput): ListOutput<GetAccountWithDetailOutput> {
         val condition = QueryExtendBuilder<Account>()
             .addCondition("userId", QueryComparator.Equal, getCurrentUser().id)
+
+        if (input.types.isNotEmpty())
+            condition.addCondition("type", QueryComparator.In, input.types.map { it.value }.toSet())
+
         val accounts = accountRepo.getAll(input.queryFilter, condition)
         val results = mutableListOf<GetAccountWithDetailOutput>()
 
         val conditionFund = QueryExtendBuilder<Fund>()
             .addCondition("accountId", QueryComparator.In, accounts.items.map { it.id }.toSet())
+
         val funds = fundRepo.getAll(
             QueryFilter(0,0, true), conditionFund)
 

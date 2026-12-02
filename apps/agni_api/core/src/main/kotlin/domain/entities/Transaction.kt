@@ -1,6 +1,7 @@
 package domain.entities
 
 import domain.exceptions.ValidationException
+import java.time.LocalDateTime
 import java.util.UUID
 
 class Transaction(
@@ -10,7 +11,10 @@ class Transaction(
     amount: Double,
     tagIds: MutableSet<UUID> = mutableSetOf(),
     budgetIds: MutableSet<UUID> = mutableSetOf(),
-    description: String): Entity(id = id) {
+    description: String,
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
 
     var tagIds by cleanObservable(tagIds, this)
 

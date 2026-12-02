@@ -315,7 +315,7 @@ useInfiniteScroll(
                 </div>
                 
                 <SlideOverQuickInvoicesViewHeader 
-                    v-if="!isAccountLoading"
+                    :isloading="isAccountLoading"
                     :account-info="account"
                     :gains="balance?.income ?? 0"
                     :spend="balance?.spend ?? 0"
@@ -323,7 +323,6 @@ useInfiniteScroll(
                     @transfer="() => openModalTransferAccount()"
                     @freeze="() => openModalEditFreeze()"
                 />
-                <LoadingIndicator v-else />
 
                 <div class="flex items-center gap-1 w-fit rounded-xl bg-neutral-100 dark:bg-neutral-800 p-1">
                     <button

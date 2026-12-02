@@ -22,49 +22,53 @@ const remainStatus = computed(() => {
 </script>
 
 <template>
-    <div class="space-y-1">
-        <div class="flex items-center justify-between">
-            <h4 class="text-lg text-primary font-bold">Reste de la periode</h4>
+    <AsyncView 
+        :loading="status === 'pending'"
+        :empty="false"
+    >
+        <div class="space-y-1">
+            <div class="flex items-center justify-between">
+                <h4 class="text-lg text-primary font-bold">Reste de la periode</h4>
 
-            <div v-if="period" class="text-[11px]">
-                <span>{{ formatDate(period.startDate) }} - {{ formatDate(period.endDate) }}</span>
-                <span
-                    v-if="daysRemaining !== undefined"
-                    class="px-2 py-0.5 rounded-full  font-medium"
-                    :class="daysRemaining > 0 ? ' text-gray-600' : 'text-danger'"
-                >
+                <div v-if="period" class="text-[11px]">
+                    <span>{{ formatDate(period.startDate) }} - {{ formatDate(period.endDate) }}</span>
+                    <span
+                        v-if="daysRemaining !== undefined"
+                        class="px-2 py-0.5 rounded-full  font-medium"
+                        :class="daysRemaining > 0 ? ' text-gray-600' : 'text-danger'"
+                    >
 
-                    {{ daysRemaining > 0 ? `${daysRemaining} j restants` : 'Periode terminee' }}
-                </span>
-            </div>
-            
-        </div>
-
-        <div v-if="status === 'pending'" class="flex justify-center p-4">
-            <UIcon name="i-lucide-loader-circle" class="w-5 h-5 animate-spin text-gray-400" />
-        </div>
-
-        <div v-else-if="!period" class="flex items-center gap-2 text-sm text-gray-400 py-2">
-            <UIcon name="i-lucide-calendar-range" class="w-4 h-4" />
-            Aucune periode en cours
-        </div>
-
-        <div v-else class="grid grid-cols-2 gap-4">
-            <div class="bg-neutral-100 rounded-3xl p-4">
-                <h4 class="text-neutral-400">Reste total</h4>
-                <h1 class="text-xl text-primary p-2">{{ formatCurrency(expectedRemain) }}</h1>
+                        {{ daysRemaining > 0 ? `${daysRemaining} j restants` : 'Periode terminee' }}
+                    </span>
+                </div>
+                
             </div>
 
-            <div class="bg-neutral-100 rounded-3xl p-4">
-                <h4 class="text-neutral-400">Reste actuel</h4>
-                <h1 :class="['text-xl p-2', remainStatus]">{{ formatCurrency(currentRemain) }}</h1>
+            <div v-if="!period" class="flex items-center gap-2 text-sm text-gray-400 py-2">
+                <UIcon name="i-lucide-calendar-range" class="w-4 h-4" />
+                Aucune periode en cours
+            </div>
+
+            <div v-else class="grid grid-cols-2 gap-4">
+                <div class="bg-neutral-100 rounded-3xl p-4">
+                    <h4 class="text-neutral-400">Reste total</h4>
+                    <h1 class="text-xl text-primary p-2">{{ formatCurrency(expectedRemain) }}</h1>
+                </div>
+
+                <div class="bg-neutral-100 rounded-3xl p-4">
+                    <h4 class="text-neutral-400">Reste actuel</h4>
+                    <h1 :class="['text-xl p-2', remainStatus]">{{ formatCurrency(currentRemain) }}</h1>
+                </div>
+            </div>
+
+            <div v-if="period" class="flex items-center justify-end text-xs text-gray-500 px-2">
+                <NuxtLink to="/spending-periods" class="text-neutral-500 hover:underline mt-1">
+                    Voir la periode
+                </NuxtLink>
             </div>
         </div>
-
-        <div v-if="period" class="flex items-center justify-end text-xs text-gray-500 px-2">
-            <NuxtLink to="/spending-periods" class="text-neutral-500 hover:underline mt-1">
-                Voir la periode
-            </NuxtLink>
-        </div>
-    </div>
+        <template #loading>
+            <UiOverviewSpendingPeriodRemainSkeleton />
+        </template>
+    </AsyncView> 
 </template>

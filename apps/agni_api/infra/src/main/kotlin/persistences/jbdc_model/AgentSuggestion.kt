@@ -7,6 +7,7 @@ import org.springframework.data.relational.core.mapping.Column
 import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("agent_suggestions")
@@ -23,7 +24,12 @@ data class JdbcAgentSuggestionModel(
     val description: String,
     @Column("confidence_score")
     val confidenceScore: Double,
-    val status: String
+    val status: String,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return agentSuggestionId
@@ -41,7 +47,9 @@ class JdbcAgentSuggestionModelMapper: IMapper<JdbcAgentSuggestionModel, AgentSug
             description = model.description,
             confidenceScore = model.confidenceScore,
             userId = model.userId,
-            status = AgentSuggestionStatusType.fromString(model.status)
+            status = AgentSuggestionStatusType.fromString(model.status),
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -54,7 +62,9 @@ class JdbcAgentSuggestionModelMapper: IMapper<JdbcAgentSuggestionModel, AgentSug
             description = entity.description,
             confidenceScore = entity.confidenceScore,
             userId = entity.userId,
-            status = entity.status.toString()
+            status = entity.status.toString(),
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -66,13 +76,15 @@ class JdbcAgentSuggestionModelMapper: IMapper<JdbcAgentSuggestionModel, AgentSug
         "title" to "title",
         "description" to "description",
         "confidenceScore" to "confidence_score",
-        "status" to "status"
+        "status" to "status",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "agent_suggestions"
 
     override fun getSortField(): Set<String> {
-        return setOf("agentId", "agentName", "confidenceScore", "status")
+        return setOf("agentId", "agentName", "confidenceScore", "status", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcAgentSuggestionModel> = JdbcAgentSuggestionModel::class.java

@@ -15,7 +15,9 @@ class ExternalTransaction(
     categoryPrimary: String,
     categoryDetail: String,
     isTreated: Boolean,
-): Entity(id) {
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id, createdAt = createdAt, updatedAt = updatedAt) {
     var accountId by cleanObservable(accountId, this)
     var amount by cleanObservable(amount, this)
     var dateTransaction by cleanObservable(dateTransaction, this)

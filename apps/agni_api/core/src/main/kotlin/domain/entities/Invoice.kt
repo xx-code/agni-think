@@ -20,7 +20,9 @@ class Invoice(
     date: LocalDateTime = LocalDateTime.now(),
     isFreeze: Boolean = false,
     moduleLinkers: MutableList<InvoiceModuleLinker> = mutableListOf(),
-    ): Entity(id = id) {
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+    ): Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
     var accountId: UUID by cleanObservable(accountId, this)
 
     var status: InvoiceStatusType by cleanObservable(status, this)

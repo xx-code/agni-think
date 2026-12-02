@@ -1,32 +1,37 @@
 <script setup lang="ts">
 import * as z from 'zod';
 import type { FormSubmitEvent } from '@nuxt/ui';
-import type { Account, AccountWithDetailType, EditAccount } from '~/types/ui/account';
+import type { AccountWithDetailType } from '~/types/ui/account';
 import { CalendarDate, DateFormatter, getLocalTimeZone } from '@internationalized/date';
-import type { GetAccountResponse, GetContributionTypeResponse, GetManagementTypeResponse } from '~/types/api/internal';
+import type { GetAccountTypeResponse, GetContributionTypeResponse, GetManagementTypeResponse } from '~/types/api/internal';
 import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder';
 import { API_ROUTES } from '~/shared/routes';
+import type { CreateAccountRequest } from '~/types/api/account';
+import type { CreatedRequest } from '~/types/api';
 
-const { account } = defineProps<{
-    account?: AccountWithDetailType
+const { accountId, initData } = defineProps<{
+    accountId?: string
+    initData?: AccountWithDetailType
 }>();
 
 const emit = defineEmits<{
-    (e: 'submit', value: EditAccount, oldValue?: AccountWithDetailType): void    
-    (e: 'close', close: boolean): void
+    (e: 'close', accountId?: string): void
 }>(); 
 
+const toast = useToast()
+const isLoading = ref(false)
+
 const { data: utils } = useAsyncData('utils+edit-account', async () => {
-    const [Accounts, managementTypes, contributionTypes] = await Promise.all(
+    const [accountTypes, managementTypes, contributionTypes] = await Promise.all(
         [ 
-            ApiLinkBuilder.route<GetAccountResponse[]>(API_ROUTES.INTERNALS.ACCOUNT_TYPE).execute(),
+            ApiLinkBuilder.route<GetAccountTypeResponse[]>(API_ROUTES.INTERNALS.ACCOUNT_TYPE).execute(),
             ApiLinkBuilder.route<GetManagementTypeResponse[]>(API_ROUTES.INTERNALS.MANAGEMENT_ACCOUNT_TYPE).execute(),
             ApiLinkBuilder.route<GetContributionTypeResponse[]>(API_ROUTES.INTERNALS.CONTRIBUTION_TYPE).execute()
         ]
     )
 
     return {
-        Accounts,
+        accountTypes,
         managementTypes,
         contributionTypes
     } 
@@ -41,46 +46,73 @@ const schema = z.object({
 type Schema = z.output<typeof schema>
 
 const form = reactive({
-    accountName: account?.title || '',
-    color: account?.color || '',
-    Account: account?.type || '',
-    managementType: account?.detail ? account.detail.detailForBroking?.managementType ?? undefined : undefined,
-    contributionType: account?.detail ? account.detail.detailForBroking?.contributionType ?? undefined : undefined,
-    creditLimit: account?.detail ? account.detail.detailForCreditCard?.creditCardLimit ?? 0 : undefined,
+    accountName: initData?.title ?? '',
+    color: initData?.color ?? '',
+    Account: initData?.type ?? '',
+    managementType: initData?.detail?.detailForBroking?.managementType,
+    contributionType: initData?.detail?.detailForBroking?.contributionType,
+    creditLimit: initData?.detail?.detailForCreditCard?.creditCardLimit ?? 0,
 })
 
 const df = new DateFormatter('en-Us', {
     dateStyle: 'medium'
 });
-let invoiceRawDate: Date|undefined = account?.detail?.detailForCreditCard?.nextInvoicePayment ?? new Date()
+const invoiceRawDate: Date | undefined = initData?.detail?.detailForCreditCard?.nextInvoicePayment ?? new Date()
 const invoiceDate = shallowRef(invoiceRawDate ? new CalendarDate(invoiceRawDate.getFullYear(), invoiceRawDate.getMonth() + 1, invoiceRawDate.getDate()) : undefined)
 
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
-    emit('submit', {
-        title: form.accountName,
-        type: form.Account,
-        color: form.color,
-        creditLimit: form.creditLimit,
-        contributionType: form.contributionType,
-        managementType: form.managementType,
-        invoiceDate: invoiceDate.value 
-    }, account);
-        
-    form.color = ""
-    form.accountName = ""
-    form.Account = ""
-    form.contributionType = ""
-    invoiceDate.value = undefined
+    const data = event.data
+    isLoading.value = true
+    try {
+        const request: CreateAccountRequest = {
+            title: data.accountName,
+            type: data.Account,
+            color: data.color,
+            detail: {
+                contributionType: form.contributionType,
+                managementAccount: form.managementType,
+                creditLimit: form.creditLimit,
+                invoiceDate: invoiceDate.value?.toDate(getLocalTimeZone()).toISOString()
+            }
+        }
 
-    emit('close', true)
+        let savedAccountId = accountId
+        if (accountId) {
+            await ApiLinkBuilder
+                .route(API_ROUTES.ACCOUNTS.UPDATE_ACCOUNT)
+                .params({ id: accountId })
+                .body(request)
+                .execute()
+        } else {
+            const response = await ApiLinkBuilder
+                .route<CreatedRequest>(API_ROUTES.ACCOUNTS.CREATE_ACCOUNT)
+                .body(request)
+                .execute()
+            savedAccountId = response.newId
+        }
+
+        toast.add({
+            title: 'Succès',
+            description: accountId ? 'Compte mis à jour' : 'Compte créé',
+            color: 'success'
+        })
+        emit('close', savedAccountId)
+    } catch (err) {
+        toast.add({
+            title: 'Erreur',
+            description: err instanceof Error ? err.message : 'Une erreur est survenue',
+            color: 'error'
+        });
+    } finally {
+        isLoading.value = false
+    }
 };
 
 </script>
 
 <template>
    <UModal 
-        :close="{ onClick: () => $emit('close', false)}"
         title="Editeur de compte">
     <template #body>
         <UForm :schema="schema" :state="form" class="space-y-4" @submit="onSubmit">
@@ -92,7 +124,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
                 <USelect 
                     v-model="form.Account" 
                     value-key="value" 
-                    :items="utils?.Accounts.map(i => ({ label: i.value, value: i.id}))" class="w-full">
+                    :items="utils?.accountTypes.map(i => ({ label: i.value, value: i.id}))" class="w-full">
                 </USelect>
             </UFormField>
 
@@ -142,7 +174,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
                 </UFormField> 
             </div>
 
-            <UButton type="submit" :label="account ? 'Mettre a jour' : 'Ajouter nouveau'"/>
+            <UButton type="submit" :loading="isLoading" :label="accountId ? 'Mettre a jour' : 'Ajouter nouveau'"/>
         </UForm>
     </template>
    </UModal> 

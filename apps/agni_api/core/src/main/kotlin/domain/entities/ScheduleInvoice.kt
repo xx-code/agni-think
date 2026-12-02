@@ -26,8 +26,10 @@ class ScheduleInvoice(
     freezeScheduler: Scheduler?,
     isPause: Boolean = false,
     tagIds: MutableSet<UUID> = mutableSetOf(),
-    endDate: LocalDateTime? = null
-): Entity(id = id) {
+    endDate: LocalDateTime? = null,
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
 
     var title: String by cleanObservable(title, this)
 

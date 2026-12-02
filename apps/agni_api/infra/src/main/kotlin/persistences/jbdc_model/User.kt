@@ -68,7 +68,7 @@ class JdbcUserModelMapper: IMapper<JdbcUserModel, User> {
 
     override fun getTableName(): String = "users"
 
-    override fun getSortField(): Set<String> = setOf()
+    override fun getSortField(): Set<String> = setOf("createdAt", "updatedAt")
 
     override fun getModelClass(): Class<JdbcUserModel> = JdbcUserModel::class.java
 }

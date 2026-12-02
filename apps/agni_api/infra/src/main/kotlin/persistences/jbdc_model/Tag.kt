@@ -71,7 +71,7 @@ class JdbcTagModelMapper: IMapper<JdbcTagModel, Tag> {
     override fun getTableName(): String = "tags"
 
     override fun getSortField(): Set<String> {
-        return setOf("value", "created_at", "updated_at")
+        return setOf("value", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcTagModel> = JdbcTagModel::class.java

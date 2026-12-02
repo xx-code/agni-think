@@ -1,38 +1,27 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { getSpendingPeriodAnalyticRange, useInProgressSpendingPeriod } from '~/composables/spendingPeriod';
-import type { Account, AccountWithDetailType, EditAccount } from "~/types/ui/account";
-import { getLocalTimeZone } from "@internationalized/date";
+import type { AccountWithDetailType } from "~/types/ui/account";
 import { ModalEditAccount, SlideOverQuickInvoicesView } from "#components";
 import { accountWithDetailResponseToAccountWithDetail, listAccountsResponseToListAccountWithDetail, toAccountBalance } from "~/mappers/account";
 import { savingAnalyticResponseToSavingAnalytic } from "~/mappers/analytics";
 import { goalResponseToGoal, goalToFundGoalCards } from "~/mappers/goal";
 import { AccountType, getOrderAccountType } from "~/types/constants/account";
-import type { CreatedRequest, ListResponse } from "~/types/api";
-import type { GetAccountWithDetailResponse } from "~/types/api/account";
+import type { ListResponse } from "~/types/api";
+import type { AccountQueryFilter, GetAccountWithDetailResponse } from "~/types/api/account";
 import type { GetSavingAnalysticResponse, GetSpendCategoryResponse } from "~/types/api/analytics";
 import type { GoalResponse } from "~/types/api/goal";
 import type { GetBalanceResponse } from "~/types/api/transaction";
-import type { FundCardGoal } from "~/types/ui/fund";
 import { ApiLinkBuilder } from "~/utils/ApiLinkBuilder";
 import { API_ROUTES } from "~/shared/routes";
 import type { TotalBalanceBufferIndicator } from "~/types/ui/overview";
 import { getBalanceBufferLevel } from "~/utils/getBalanceBufferLevel";
+import { useInfiniteScroll } from "@vueuse/core";
+import useLazyInifinteScroll from "~/composables/ui/useLazyInfiniteScroll";
 
-const isLoadingAccount = ref(false)
 const isKpiLoading = ref(false)
 const isLoadingTopSpend = ref(false)
 const isLoadingGoal = ref(false)
-
-function groupAndSortAccount(a: AccountWithDetailType, b: AccountWithDetailType) {
-    const typeDiff = getOrderAccountType(a.type) - getOrderAccountType(b.type);
-  
-    if (typeDiff !== 0) {
-        return typeDiff;
-    }
-
-  return a.title.localeCompare(b.title);
-}
 
 const { isLoading: isLoadingBalance, start: startLoadingBalance, stop: stopLoadingBalance } = useLoading()
 const { data: dataTotalBalance, refresh: refresTotalBalance } = useAsyncData(
@@ -50,42 +39,109 @@ const { data: dataTotalBalance, refresh: refresTotalBalance } = useAsyncData(
     }
 )
 
-const { data: accountData, refresh: refreshAccounts } = useAsyncData(
-    'accounts+categories+tags+budgets',
-    async () => {
-        isLoadingAccount.value = true
-        const res = await ApiLinkBuilder
-                        .route(API_ROUTES.ACCOUNTS.GET_ACCOUNTS)
-                        .mapper(listAccountsResponseToListAccountWithDetail)
-                        .query({offest: 0, limit: 0, queryAll: true, withDetail: true})
-                        .execute()
-
-        const accIds = res.items.map(account => account.id)
-
-        const dateFrom = new Date()
-        // dateFrom.setMonth(dateFrom.getMonth() - 4)
-
-        // const balancesByPeriod = await Promise.all(
-        //     accIds.map(id =>
-        //         ApiLinkBuilder.route<GetBalanceResponse[]>(API_ROUTES.INVOICES.GET_BALANCES_BY_PERIOD).query({
-        //             period: 'Month',
-        //             interval: 1,
-        //             dateFrom: dateFrom.toISOString(),
-        //             accountIds: [id]
-        //         }).execute()
-        //     )
-        // )
-
-        isLoadingAccount.value = false
-
-        return {
-            accounts: res.items.sort((a, b) => groupAndSortAccount(a, b)),
-            balanceHistories: accIds.map((id, index) => ({
-                id,
-                histories: [] // balancesByPeriod[index]?.map(i => i.balance) ?? []
-            }))
+const { 
+    data: checkingAccounts, loading: loadingCheckingAccounts, 
+    hasMore: checkingAccountHasMore, query: checkingAccountQuery,
+    reset: checkingAccountReset, loadData: loadCheckingAccountData
+ } = useLazyInifinteScroll<AccountQueryFilter, GetAccountWithDetailResponse, AccountWithDetailType>(
+    API_ROUTES.ACCOUNTS.GET_ACCOUNTS, 
+    API_ROUTES.ACCOUNTS.GET_ACCOUNT, 
+    listAccountsResponseToListAccountWithDetail,
+    accountWithDetailResponseToAccountWithDetail,
+    { 
+        offset: 0, 
+        limit: 2, 
+        types: [AccountType.Checking], 
+        withDetail: true, 
+        sortBy: {
+            by: 'updatedAt',
+            ascending: false
         }
-    }
+    } satisfies AccountQueryFilter
+)
+
+const { 
+    data: creditAccounts, loading: loadingCreditAccounts, 
+    hasMore: creditAccountHasMore, query: creditAccountQuery,
+    reset: creditAccountReset, loadData: loadCreditAccountData
+} = useLazyInifinteScroll<AccountQueryFilter, GetAccountWithDetailResponse, AccountWithDetailType>(
+    API_ROUTES.ACCOUNTS.GET_ACCOUNTS, 
+    API_ROUTES.ACCOUNTS.GET_ACCOUNT, 
+    listAccountsResponseToListAccountWithDetail,
+    accountWithDetailResponseToAccountWithDetail,
+    { 
+        offset: 0, 
+        limit: 2, 
+        types: [AccountType.CreditCard], 
+        withDetail: true,
+        sortBy: {
+            by: 'updatedAt',
+            ascending: false
+        }
+    } satisfies AccountQueryFilter
+)
+
+const { 
+    data: savingAccounts, loading: loadingSavingAccounts, 
+    hasMore: savingAccountHasMore, query: savingAccountQuery,
+    reset: savingAccountReset, loadData: loadSavingAccountData
+} = useLazyInifinteScroll<AccountQueryFilter, GetAccountWithDetailResponse, AccountWithDetailType>(
+    API_ROUTES.ACCOUNTS.GET_ACCOUNTS, 
+    API_ROUTES.ACCOUNTS.GET_ACCOUNT, 
+    listAccountsResponseToListAccountWithDetail,
+    accountWithDetailResponseToAccountWithDetail,
+    { 
+        offset: 0, 
+        limit: 2, 
+        types: [AccountType.Saving], 
+        withDetail: true,
+        sortBy: {
+            by: 'updatedAt',
+            ascending: false
+        }
+    } satisfies AccountQueryFilter
+)
+
+const { 
+    data: businessAccounts, loading: loadingBusinessAccounts, 
+    hasMore: businessAccountHasMore, query: businessAccountQuery, 
+    reset: businessAccountReset, loadData: loadBusinessAccountData
+} = useLazyInifinteScroll<AccountQueryFilter, GetAccountWithDetailResponse, AccountWithDetailType>(
+    API_ROUTES.ACCOUNTS.GET_ACCOUNTS, 
+    API_ROUTES.ACCOUNTS.GET_ACCOUNT, 
+    listAccountsResponseToListAccountWithDetail,
+    accountWithDetailResponseToAccountWithDetail,
+    { 
+        offset: 0, 
+        limit: 2, 
+        types: [AccountType.Business], 
+        withDetail: true,
+        sortBy: {
+            by: 'updatedAt',
+            ascending: false
+        }
+    } satisfies AccountQueryFilter
+)
+
+const { 
+    data: investAccounts, loading: loadingInvestAccounts, 
+    hasMore: investAccountHasMore, query: investAccountQuery, 
+    reset: investAccountReset, loadData: loadInvestAccountData
+} = useLazyInifinteScroll<AccountQueryFilter, GetAccountWithDetailResponse, AccountWithDetailType>(
+    API_ROUTES.ACCOUNTS.GET_ACCOUNTS, 
+    API_ROUTES.ACCOUNTS.GET_ACCOUNT, 
+    listAccountsResponseToListAccountWithDetail,
+    accountWithDetailResponseToAccountWithDetail,
+    { 
+        offset: 0, 
+        limit: 2, 
+        types: [AccountType.Broking],
+        withDetail: true,
+        sortBy: {
+            by: 'createdAt',
+            ascending: true
+        }
+     } satisfies AccountQueryFilter
 )
 
 const { data: inProgressSpendingPeriod } = useInProgressSpendingPeriod()
@@ -116,7 +172,7 @@ const { data: kpi } = useAsyncData('cashflow+savingrates', async () => {
         cashflow: currentBalance.income - currentBalance.spend,
         savingRate: (savingBalance.savingRates[0] ?? 0.0) * 100
     }
-}, { watch: [ accountData ]})
+})
 
 const { data: topSpendByCategories } = useAsyncData('top-spend-categories', async () => {
     isLoadingTopSpend.value = true
@@ -139,7 +195,7 @@ const { data: topSpendByCategories } = useAsyncData('top-spend-categories', asyn
             }))
             .filter(i => i.spend > 0).sort((a, b) => b.spend - a.spend).slice(0, 4)
 
-}, { watch: [ accountData ]})
+})
 
 const { data: goals } = useAsyncData('goal+overview', async () => {
     isLoadingGoal.value = true
@@ -158,74 +214,111 @@ const modalAccount = overlay.create(ModalEditAccount);
 const slideOverQuickInvoices = overlay.create(SlideOverQuickInvoicesView)
 
 const toast = useToast();
-const onSaveAccount = async (value: EditAccount, oldValue?: AccountWithDetailType) => {
-    try {
-        if (oldValue)
-            await ApiLinkBuilder.route(API_ROUTES.ACCOUNTS.UPDATE_ACCOUNT).params({id: oldValue.id}).body({
-                title: value.title,
-                type : value.type,
-                color: value.color,
-                detail: {
-                    contributionType: value.contributionType,
-                    managementAccount: value.managementType,
-                    creditLimit: value.creditLimit,
-                    invoiceDate: value.invoiceDate?.toDate(getLocalTimeZone()).toISOString()
-                }
-            }).execute();
-        else 
-            await ApiLinkBuilder.route<CreatedRequest>(API_ROUTES.ACCOUNTS.CREATE_ACCOUNT).body({
-                title: value.title,
-                type : value.type,
-                color: value.color,
-                detail: {
-                    contributionType: value.contributionType,
-                    managementAccount: value.managementType,
-                    creditLimit: value.creditLimit,
-                    invoiceDate: value.invoiceDate?.toDate(getLocalTimeZone()).toISOString()
-                }
-            }).execute();
-        
-        refreshAccounts();
-    } catch(err) {
-        toast.add({
-            title: 'Error',
-            description: `Error while ${oldValue ? 'Update' : 'Create'} account`,
-            color: 'error'
-        });
+
+async function loadData(type: AccountType) {
+    switch(type) {
+        case AccountType.Checking:
+            checkingAccountReset()
+            await loadCheckingAccountData()
+            break
+        case AccountType.CreditCard:
+            creditAccountReset()
+            await loadCreditAccountData()
+            break
+        case AccountType.Broking:
+            investAccountReset()
+            await loadInvestAccountData()
+            break
+        case AccountType.Business:
+            businessAccountReset()
+            await loadBusinessAccountData()
+            break
+        case AccountType.Saving:
+            savingAccountReset()
+            await loadSavingAccountData()
+            break
+        default: break
     }
 }
 
-const openAccountModal = async (accountId?: string) => {
+const openAccountModal = async (type?: AccountType, accountId?: string) => {
     let account: AccountWithDetailType |undefined;
-    if (accountId) {
-        account = await ApiLinkBuilder.route<GetAccountWithDetailResponse>(API_ROUTES.ACCOUNTS.GET_ACCOUNT).params({id: accountId}).query({withDetail: true}).mapper(accountWithDetailResponseToAccountWithDetail).execute();
+    try {
+        if (accountId) {
+            account = await ApiLinkBuilder.route<GetAccountWithDetailResponse>(API_ROUTES.ACCOUNTS.GET_ACCOUNT).params({id: accountId}).query({withDetail: true}).mapper(accountWithDetailResponseToAccountWithDetail).execute();
+        }
+    } catch (err) {
+        toast.add({
+            title: 'Erreur',
+            description: err instanceof Error ? err.message : 'Impossible de charger le compte',
+            color: 'error'
+        })
+        return
     }
         
     modalAccount.open({
-        account: account,
-        onSubmit: onSaveAccount 
+        accountId,
+        initData: account,
+        onClose: async savedAccountId => {
+            if (!savedAccountId)
+                return
+
+            try {
+                await refresTotalBalance()
+                const savedAccount = await ApiLinkBuilder
+                    .route<GetAccountWithDetailResponse>(API_ROUTES.ACCOUNTS.GET_ACCOUNT)
+                    .params({ id: savedAccountId })
+                    .query({ withDetail: true })
+                    .mapper(accountWithDetailResponseToAccountWithDetail)
+                    .execute()
+
+                const accountTypes = new Set([type, account?.type, savedAccount.type].filter(
+                    (accountType): accountType is AccountType => accountType !== undefined
+                ))
+                await Promise.all([...accountTypes].map(loadData))
+            } catch (err) {
+                toast.add({
+                    title: 'Erreur',
+                    description: err instanceof Error ? err.message : 'Impossible de rafraîchir les comptes',
+                    color: 'error'
+                })
+            }
+        }
     }); 
 }
 
 
-const onDeleteAccount = async (accountId: string) => {
+const onDeleteAccount = async (accountId: string, type: AccountType) => {
     const doDelete = confirm('Voulez vous supprimer cette page');
-    if (doDelete) {
+    if (!doDelete)
+        return
+
+    try {
         await ApiLinkBuilder.route(API_ROUTES.ACCOUNTS.DELETE_ACCOUNT).params({id: accountId}).execute();
-        refreshAccounts();
+        await Promise.all([refresTotalBalance(), loadData(type)])
+        toast.add({
+            title: 'Succès',
+            description: 'Compte supprimé',
+            color: 'success'
+        })
+    } catch (err) {
+        toast.add({
+            title: 'Erreur',
+            description: err instanceof Error ? err.message : 'Impossible de supprimer le compte',
+            color: 'error'
+        })
     }
 }
 
 
 
-const openTransactionViews = async (accountId: string) => {
+const openTransactionViews = async (accountId: string, type: AccountType) => {
     try {
         const instance = slideOverQuickInvoices.open({
             accountId: accountId,
-            onClose: (refresh) => {
+            onClose: async (refresh) => {
                 if (refresh) {
-                    refreshAccounts()
-                    refresTotalBalance()
+                    await Promise.all([refresTotalBalance(), loadData(type)])
                 } 
             } 
         })
@@ -270,18 +363,6 @@ const balanceBufferIndicator = computed<TotalBalanceBufferIndicator>(() => {
     }
 })
 
-function goalStatusBadge(goal: FundCardGoal) {
-    if (goal.status === 'EXPIRED') {
-        return { label: 'Expiré', class: 'bg-red-100 text-red-700', progressColor: 'bg-red-500' };
-    }
-    const daysLeft = getDaysRemaining(goal.dueDate);
-    const expectedProgress = 100;
-    if (goal.percentage < expectedProgress - 15 && daysLeft < 7) {
-        return { label: `dans ${daysLeft} j`, class: 'bg-amber-100 text-amber-700', progressColor: 'bg-amber-500' };
-    }
-    return { label: `${daysLeft} j`, class: 'bg-gray-100 text-gray-600', progressColor: 'bg-primary-500' };
-}
-
 </script>
 
 <template>
@@ -304,7 +385,7 @@ function goalStatusBadge(goal: FundCardGoal) {
         <div class="grid md:grid-cols-2 grid-cols-1 gap-5">
             <div>
                 <UiOverviewAccountSummary 
-                    v-if="!isLoadingBalance"
+                    :is-loading="isLoadingBalance"
                     :indicator-balance-buffer="balanceBufferIndicator"
                     :total-balance="dataTotalBalance?.totalBalance ?? 0"
                     :disponible="dataTotalBalance?.totalAvailable ?? 0"
@@ -312,14 +393,97 @@ function goalStatusBadge(goal: FundCardGoal) {
                     :lock="dataTotalBalance?.totalLock ?? 0"
                     :credit-usage="dataTotalBalance?.totalCreditUtilization ?? 0"
                 />
-                <LoadingIndicator v-else />
 
                 <UiOverviewAccounts 
                     class="mt-5"
-                    :accounts="accountData?.accounts ?? []"
-                    @open="id => openTransactionViews(id)"
-                    @update="id => openAccountModal(id)"
-                    @delete="id => onDeleteAccount(id)"
+                    :accounts="checkingAccounts ?? []"
+                    :is-loading="loadingCheckingAccounts"
+                    :has-more="checkingAccountHasMore"
+                    title="Compte courant"
+                    @open="id => {
+                        openTransactionViews(id, AccountType.Checking)
+                    }"
+                    @update="id => {
+                        openAccountModal(AccountType.Checking, id)
+                    }"
+                    @delete="id => {
+                        onDeleteAccount(id, AccountType.Checking)
+                    }"
+                    @load-more="() => { checkingAccountQuery.offset = checkingAccounts.length}"
+                />
+
+                <UiOverviewAccounts 
+                    class="mt-5"
+                    :accounts="creditAccounts ?? []"
+                    :is-loading="loadingCreditAccounts"
+                    :has-more="creditAccountHasMore"
+                    title="Carte de credit"
+                    @open="id => {
+                        openTransactionViews(id, AccountType.CreditCard)
+                    }"
+                    @update="id => {
+                        openAccountModal(AccountType.CreditCard, id)
+                    }"
+                    @delete="id => {
+                        onDeleteAccount(id, AccountType.CreditCard)
+                    }"
+                    @load-more="() => { 
+                        creditAccountQuery.offset = creditAccounts.length
+                    }"
+                />
+
+                <UiOverviewAccounts 
+                    class="mt-5"
+                    :accounts="savingAccounts ?? []"
+                    :is-loading="loadingSavingAccounts"
+                    :has-more="savingAccountHasMore"
+                    title="Compte epargne"
+                    @open="id => {
+                        openTransactionViews(id, AccountType.Saving)
+                    }"
+                    @update="id => {
+                        openAccountModal(AccountType.Saving, id)
+                    }"
+                    @delete="id => {
+                        onDeleteAccount(id, AccountType.Saving)
+                    }"
+                    @load-more="() => { savingAccountQuery.offset = savingAccounts.length}"
+                />
+
+                <UiOverviewAccounts 
+                    class="mt-5"
+                    :accounts="businessAccounts ?? []"
+                    :is-loading="loadingBusinessAccounts"
+                    :has-more="businessAccountHasMore"
+                    title="Compte Pro"
+                    @open="id => {
+                        openTransactionViews(id, AccountType.Business)
+                    }"
+                    @update="id => {
+                        openAccountModal(AccountType.Business, id)
+                    }"
+                    @delete="id => {
+                        onDeleteAccount(id, AccountType.Business)
+                    }"
+                    @load-more="() => { businessAccountQuery.offset = businessAccounts.length}"
+                />
+
+                <UiOverviewAccounts 
+                    class="mt-5"
+                    :accounts="investAccounts ?? []"
+                    :is-loading="loadingInvestAccounts"
+                    :has-more="investAccountHasMore"
+                    title="Compte investimessement"
+                    @open="id => {
+                        openTransactionViews(id, AccountType.Broking)
+                    }"
+                    @update="id => {
+                        openAccountModal(AccountType.Broking, id)
+                    }"
+                    @delete="id => {
+                        onDeleteAccount(id, AccountType.Broking)
+                    }"
+                    @load-more="() => { investAccountQuery.offset = investAccounts.length}"
                 />
             </div>
             
@@ -327,98 +491,23 @@ function goalStatusBadge(goal: FundCardGoal) {
             <div class="flex flex-col gap-4">
                 <UiOverviewSpendingPeriodRemain />
 
-                <div v-if="!isKpiLoading" class="grid grid-cols-2 gap-4">
-                    <div class="bg-neutral-100 p-4 rounded-3xl">
-                        <h4 class="text-neutral-400">
-                            {{ analyticRange.isSpendingPeriod ? 'Cashflow de la periode' : 'Cashflow ce mois' }}
-                        </h4>
-                        <h1 
-                            :class="[
-                                'text-xl p-2',
-                                (kpi?.cashflow ?? 0) > 0 ? 'text-primary' : 'text-danger'
-                            ]">
-                            <span>{{ (kpi?.cashflow ?? 0) > 0 ? '+' : '' }}</span>
-                            {{ formatCurrency(kpi?.cashflow ?? 0) }}
-                        </h1>
-                    </div>
+                <UiOverviewKpi
+                    :is-loading="isKpiLoading"
+                    :is-spending-period="analyticRange.isSpendingPeriod"
+                    :cashflow="kpi?.cashflow ?? 0"
+                    :saving-rate="kpi?.savingRate ?? 0"
+                />
 
-                    <div class="bg-neutral-100 p-4 rounded-3xl">
-                        <h4 class="text-neutral-400">
-                            Taux d'épargne
-                        </h4>
-                        <h1 class="text-primary text-xl p-2">{{ roundNumber(kpi?.savingRate ?? 0) }}%</h1>
-                    </div>
-                </div>
+                <UiOverviewTopSpend
+                    :is-loading="isLoadingTopSpend"
+                    :is-spending-period="analyticRange.isSpendingPeriod"
+                    :items="topSpendByCategories ?? []"
+                />
 
-                <LoadingIndicator v-else />
-
-                <div class="flex flex-col gap-2">
-                    <h1 class="text-primary text-lg font-bold">
-                        {{ analyticRange.isSpendingPeriod ? 'Top dépenses de la periode' : 'Top dépenses' }}
-                    </h1>
-                    <div v-if="!isLoadingTopSpend" class="flex flex-col gap-2 bg-neutral-100 rounded-3xl p-5">
-                        <div 
-                            v-for="catSpend in topSpendByCategories" 
-                            :key="catSpend.categoryId"
-                            class="flex items-center">
-                            <div class="flex-1 flex items-center">
-                                <UIcon :style="{color: catSpend.color}" :name="catSpend.icon" />
-                                <span class="ml-1">{{ catSpend.title }}</span>
-                            </div>
-                            <span class="text-primary">{{ formatCurrency(catSpend.spend) }}</span>
-                        </div>
-                    </div>
-                    <div class="flex justify-center p-4" v-else-if="!isLoadingTopSpend && topSpendByCategories?.length == 0">
-                        <div>
-                            <UIcon name="i-lucide-mop" />
-                            <p class="text-gray-500 font-semibold">Pas de dépense ce mois</p>
-                        </div>
-                    </div>
-                    <LoadingIndicator v-else />
-                </div>
-
-                <div class="flex flex-col gap-3">
-                    <h1 class="text-primary text-lg font-bold">
-                        Top but
-                    </h1>
-                    <div v-if="!isLoadingGoal">
-                        <div v-if="goals?.length" class="flex flex-col gap-4 bg-neutral-100 p-5 rounded-3xl">
-                            <div v-for="goal in goals" :key="goal.id" class="flex flex-col gap-1.5">
-
-                                <div class="flex items-center justify-between">
-                                    <h3 class="font-semibold">{{ goal.title }}</h3>
-                                    <span
-                                        class="px-2 py-0.5 rounded-full text-[11px] font-medium"
-                                        :class="goalStatusBadge(goal).class"
-                                    >
-                                        {{ goalStatusBadge(goal).label }}
-                                    </span>
-                                </div>
-                            <div class="flex items-center justify-between text-xs text-gray-500">
-                            <span>{{ formatCurrency(goal.currentBalance) }} / {{ formatCurrency(goal.targetAmount) }}</span>
-                            <span class="font-semibold">{{ roundNumber(goal.percentage) }}%</span>
-                        </div>
-
-                        <UProgress
-                            :model-value="goal.percentage"
-                            :ui="{
-                                indicator: goalStatusBadge(goal).progressColor 
-                            }" 
-                            size="sm"
-                        />
-                    </div>
-                </div>
-
-                <div v-else class="flex justify-center p-4">
-                    <div class="text-center">
-                        <UIcon name="i-lucide-target" />
-                        <p class="text-gray-500 font-semibold text-sm">Aucun objectif pour l'instant</p>
-                    </div>
-                </div>
-
-                </div>
-                    <LoadingIndicator v-else />
-                </div>
+                <UiOverviewTopGoal
+                    :is-loading="isLoadingGoal"
+                    :goals="goals ?? []"
+                />
             </div>
         </div>
     </UiPage> 

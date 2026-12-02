@@ -2,6 +2,7 @@ package domain.entities
 
 import domain.enums.AgentSuggestionStatusType
 import domain.exceptions.ValidationException
+import java.time.LocalDateTime
 import java.util.UUID
 
 class AgentSuggestion(
@@ -13,7 +14,9 @@ class AgentSuggestion(
     description: String,
     confidenceScore: Double,
     status: AgentSuggestionStatusType,
-): Entity(id) {
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    updatedAt: LocalDateTime = LocalDateTime.now()
+): Entity(id = id, createdAt = createdAt, updatedAt = updatedAt) {
     var title by cleanObservable(title, this)
     var description by cleanObservable(description, this)
     var confidenceScore by cleanObservable(confidenceScore, this, {

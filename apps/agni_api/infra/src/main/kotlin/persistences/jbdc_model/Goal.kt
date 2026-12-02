@@ -12,6 +12,7 @@ import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("goals")
@@ -31,6 +32,11 @@ data class JdbcGoalModel(
     val status: Int,
     val type: String,
     val recurrence: String?,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return goalId
@@ -61,6 +67,8 @@ class JdbcGoalModelMapper(
             status = GoalStatusType.fromInt(model.status),
             type = GoalEvaluationType.fromString(model.type),
             recurrence = recurrenceJson?.let { SchedulerRecurrence.fromMap(it) },
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -76,6 +84,8 @@ class JdbcGoalModelMapper(
             status = entity.status.ordinal,
             type = entity.type.value,
             recurrence = objectMapper.writeValueAsString(entity.recurrence?.toMap()),
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -90,13 +100,15 @@ class JdbcGoalModelMapper(
         "status" to "status",
         "type" to "type",
         "recurrence.period" to "'recurrence'->>'period'",
-        "recurrence.interval" to "'recurrence'->>'interval'"
+        "recurrence.interval" to "'recurrence'->>'interval'",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "goals"
 
     override fun getSortField(): Set<String> {
-        return setOf("due_date", "target_amount", "status", "type")
+        return setOf("dueDate", "targetAmount", "status", "type", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcGoalModel> = JdbcGoalModel::class.java

@@ -144,13 +144,15 @@ class JdbcSpendingPeriodMapper(
         "snapshot.saving" to "forcast_snapshot->>'saving'",
 
         "createdDate" to "created_date",
+        "createdAt" to "created_at",
         "updatedDate" to "updated_date",
+        "updatedAt" to "updated_at",
     )
 
     override fun getTableName(): String = "spending_periods"
 
     override fun getSortField(): Set<String> {
-        return setOf("state", "start_date", "end_date", "created_date", "updated_date")
+        return setOf("state", "startDate", "endDate", "createdDate", "updatedDate", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcSpendingPeriodModel> = JdbcSpendingPeriodModel::class.java

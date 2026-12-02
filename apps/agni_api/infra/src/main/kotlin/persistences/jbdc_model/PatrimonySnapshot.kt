@@ -8,6 +8,7 @@ import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("patrimony_snapshots")
@@ -21,7 +22,12 @@ data class JdbcPatrimonySnapshotModel(
 
     val balance: Double,
     val date: LocalDate,
-    val status: String
+    val status: String,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return patrimonySnapshotId
@@ -37,6 +43,8 @@ class JdbcPatrimonySnapshotMapper: IMapper<JdbcPatrimonySnapshotModel, Patrimony
             date = model.date,
             currentBalanceObserved = model.balance,
             status = PatrimonySnapshotStatusType.fromString(model.status),
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -47,6 +55,8 @@ class JdbcPatrimonySnapshotMapper: IMapper<JdbcPatrimonySnapshotModel, Patrimony
             date = entity.date,
             balance = entity.currentBalanceObserved,
             status = entity.status.value,
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -55,13 +65,15 @@ class JdbcPatrimonySnapshotMapper: IMapper<JdbcPatrimonySnapshotModel, Patrimony
         "patrimonyId" to "patrimony_id",
         "date" to "date",
         "currentBalanceObserved" to "balance",
-        "status" to "status"
+        "status" to "status",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "patrimony_snapshots"
 
     override fun getSortField(): Set<String> {
-        return setOf("date")
+        return setOf("date", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcPatrimonySnapshotModel> = JdbcPatrimonySnapshotModel::class.java

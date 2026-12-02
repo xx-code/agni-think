@@ -9,6 +9,7 @@ import org.springframework.data.relational.core.mapping.Column
 import org.springframework.data.relational.core.mapping.Table
 import org.springframework.stereotype.Component
 import persistences.IMapper
+import java.time.LocalDateTime
 import java.util.UUID
 
 @Table("patrimonies")
@@ -24,7 +25,12 @@ data class JdbcPatrimonyModel(
     val amount: Double,
 
     @Column("account_ids")
-    val accountIds: String
+    val accountIds: String,
+
+    @Column("created_at")
+    val createdAt: LocalDateTime,
+    @Column("updated_at")
+    val updatedAt: LocalDateTime
 ) : JdbcModel() {
     override fun getId(): UUID {
         return patrimonyId
@@ -46,7 +52,9 @@ class JdbcPatrimonyModelMapper(
             title = model.title,
             amount = model.amount,
             accountIds = accountIds.toMutableSet(),
-            type = PatrimonyType.fromString(model.type)
+            type = PatrimonyType.fromString(model.type),
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -58,6 +66,8 @@ class JdbcPatrimonyModelMapper(
             amount = entity.amount,
             accountIds = objectMapper.writeValueAsString(entity.accountIds.map { it.toString() }),
             type = entity.type.value,
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt
         )
     }
 
@@ -67,13 +77,15 @@ class JdbcPatrimonyModelMapper(
         "title" to "title",
         "type" to "type",
         "amount" to "amount",
-        "accountIds" to "jsonb_scalar_array:account_ids"
+        "accountIds" to "jsonb_scalar_array:account_ids",
+        "createdAt" to "created_at",
+        "updatedAt" to "updated_at"
     )
 
     override fun getTableName(): String = "patrimonies"
 
     override fun getSortField(): Set<String> {
-        return setOf()
+        return setOf("createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcPatrimonyModel> = JdbcPatrimonyModel::class.java

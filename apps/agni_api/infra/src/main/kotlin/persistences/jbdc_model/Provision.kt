@@ -106,6 +106,8 @@ class JdbcProvisionMapper(
             paymentInfo = paymentInfoJson?.let { ProvisionPayment.fromMap(it) },
             interestLoan = model.interestLoan,
             loanMonth = model.loanMonth,
+            createdAt = model.createdAt,
+            updatedAt = model.updatedAt
         )
     }
 
@@ -177,7 +179,7 @@ class JdbcProvisionMapper(
     override fun getTableName(): String = "provisions"
 
     override fun getSortField(): Set<String> {
-        return setOf("acquisition_date", "updated_at")
+        return setOf("acquisitionDate", "updatedAt", "createdAt")
     }
 
     override fun getModelClass(): Class<JdbcProvisionModel> = JdbcProvisionModel::class.java

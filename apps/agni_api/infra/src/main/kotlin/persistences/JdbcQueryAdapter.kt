@@ -31,7 +31,7 @@ const val JSON_SCALAR_ARRAY_PREFIX = "jsonb_scalar_array:"
  */
 const val JSON_OBJECT_ARRAY_PREFIX = "jsonb_array:"
 
-internal fun <M: JdbcModel, E> addPaginationSqlStringBuilder(
+internal fun <M : JdbcModel, E> addPaginationSqlStringBuilder(
     sql: StringBuilder,
     params: MapSqlParameterSource,
     queryFilter: QueryFilter,
@@ -40,25 +40,50 @@ internal fun <M: JdbcModel, E> addPaginationSqlStringBuilder(
     alias: String? = null
 ): StringBuilder {
 
-
+    val entityFields = mapper.getEntityModelFieldName()
     val allowedSortFields = mapper.getSortField()
 
-    if (queryFilter.sortBy.by in allowedSortFields) {
-        val sortField = queryFilter.sortBy.by
-        val direction = if (queryFilter.sortBy.ascending) "ASC" else "DESC"
-        // En jointure, les deux tables exposent souvent la meme colonne (date) : sans alias,
-        // Postgres leve "column reference date is ambiguous".
-        val qualifiedSortField = if (alias != null) "$alias.$sortField" else sortField
+    val idColumn = entityFields["id"] ?: "transaction_id"
+    val distinctKey = if (alias != null) "$alias.$idColumn" else idColumn
 
-        // DISTINCT ON impose que l'ORDER BY commence par les memes expressions
-        val idColumn = mapper.getEntityModelFieldName()["id"] ?: "transaction_id" // trans_id temp no need
-        val distinctKey = if (alias != null) "$alias.$idColumn" else idColumn // t temp no need
-        sql.append(" ORDER BY $distinctKey, $qualifiedSortField $direction")
+    val sortField = if (queryFilter.sortBy.by in allowedSortFields) {
+        entityFields[queryFilter.sortBy.by]
+    } else {
+        null
+    }
+
+    if (sortField != null) {
+        val direction = if (queryFilter.sortBy.ascending) "ASC" else "DESC"
+
+        val qualifiedSortField = if (alias != null) {
+            "$alias.$sortField"
+        } else {
+            sortField
+        }
+
+        val isDistinct = isDistinctTransaction == true
+
+        if (isDistinct) {
+            // PostgreSQL DISTINCT ON requires the distinct key first.
+            sql.append(" ORDER BY $distinctKey ASC")
+
+            if (qualifiedSortField != distinctKey) {
+                sql.append(", $qualifiedSortField $direction")
+            }
+        } else {
+            // Normal queries prioritize the requested sorting.
+            sql.append(" ORDER BY $qualifiedSortField $direction")
+
+            if (qualifiedSortField != distinctKey) {
+                sql.append(", $distinctKey ASC")
+            }
+        }
     }
 
     if (queryFilter.queryAll) return sql
 
     sql.append(" LIMIT :limit OFFSET :offset")
+
     params.addValue("limit", queryFilter.limit)
     params.addValue("offset", queryFilter.offset)
 
