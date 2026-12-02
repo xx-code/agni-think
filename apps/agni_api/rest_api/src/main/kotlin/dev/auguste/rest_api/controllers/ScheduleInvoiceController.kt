@@ -2,9 +2,11 @@ package dev.auguste.rest_api.controllers
 
 import adapters.dto.QueryFilter
 import dev.auguste.rest_api.controllers.models.ApiCreateScheduleInvoiceModel
+import dev.auguste.rest_api.controllers.models.ApiQueryScheduleInvoice
 import dev.auguste.rest_api.controllers.models.ApiUpdateScheduleInvoiceModel
 import dev.auguste.rest_api.controllers.models.mapApiCreateScheduleInvoice
 import dev.auguste.rest_api.controllers.models.mapApiUpdateScheduleInvoice
+import domain.enums.ScheduleInvoiceType
 import usecases.dto.CreatedOutput
 import usecases.dto.ListOutput
 import usecases.interfaces.IUseCase
@@ -16,6 +18,7 @@ import jakarta.validation.Valid
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.ModelAttribute
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.PutMapping
@@ -64,9 +67,9 @@ class ScheduleInvoiceController (
     }
 
     @GetMapping
-    suspend fun getAllScheduleInvoice(query: QueryFilter): ResponseEntity<ListOutput<GetScheduleInvoiceOutput>> {
+    suspend fun getAllScheduleInvoice(@ModelAttribute query: QueryFilter, @ModelAttribute extends: ApiQueryScheduleInvoice): ResponseEntity<ListOutput<GetScheduleInvoiceOutput>> {
         return ResponseEntity.ok(getAllScheduleInvoiceUseCase.execute(
-            GetAllScheduleInvoiceInput(query)
+            GetAllScheduleInvoiceInput(query, types = extends.types?.map { ScheduleInvoiceType.fromString(it)}?.toSet() ?: emptySet())
         ).getOrThrow())
     }
 }

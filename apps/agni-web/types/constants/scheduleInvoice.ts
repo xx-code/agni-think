@@ -5,12 +5,12 @@ export enum ScheduleInvoiceType {
 }
 
 export const SCHEDULE_INVOICE_TYPE_CONFIG: Record<ScheduleInvoiceType, string> = {
-    [ScheduleInvoiceType.Standard]: 'Normal',
-    [ScheduleInvoiceType.Saving]: 'Saving',
+    [ScheduleInvoiceType.Standard]: 'Fix/Variable',
+    [ScheduleInvoiceType.Saving]: 'Contribution',
     [ScheduleInvoiceType.Freeze]: 'Freeze',
 }
 
-export const getLabelInvoiceType = (type: string): string => {
+export const getLabelScheduleInvoiceType = (type: string): string => {
     if (!type) return 'Non spécifié'
     return SCHEDULE_INVOICE_TYPE_CONFIG[type as ScheduleInvoiceType] ?? 'Non spécifié'
 } 

@@ -27,6 +27,7 @@ export type CreateBudgetRequest = {
 export type UpdateBudgetRequest = {
     title?: string;
     target?: number;
+    archive?: boolean;
     schedule?: {
         repeater?: {
             period: string
@@ -39,4 +40,5 @@ export type UpdateBudgetRequest = {
 export type BudgetQueryFilterRequest = QueryFilterRequest & {
     periodTypes?: string[]
     loadBalance?: boolean
+    showArchived?: boolean
 }

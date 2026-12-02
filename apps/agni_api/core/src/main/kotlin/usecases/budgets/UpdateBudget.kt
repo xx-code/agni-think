@@ -40,6 +40,10 @@ class UpdateBudget(
             )
         }
 
+        if (input.archive != null) {
+            budget.isArchived = input.archive
+        }
+
         if (budget.hasChanged())
             budgetRepo.update(budget)
     }

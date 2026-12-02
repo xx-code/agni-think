@@ -66,13 +66,14 @@ class BudgetController(
     }
 
     @GetMapping
-    suspend fun getAllBudgets(query: QueryFilter, @RequestParam periodTypes: List<String>?, loadBalance: Boolean = true): ResponseEntity<ListOutput<GetBudgetOutput>> {
+    suspend fun getAllBudgets(query: QueryFilter, @RequestParam periodTypes: List<String>?, loadBalance: Boolean = true, showArchived: Boolean = false): ResponseEntity<ListOutput<GetBudgetOutput>> {
 
         return ResponseEntity.ok(
             getAllBudgets.execute(GetAllBudgetInput(
                 query,
                 periodTypes?.map { period -> PeriodType.fromString(period)}?.toSet(),
-                loadBalance
+                loadBalance,
+                showArchived
             )).getOrThrow()
         )
     }

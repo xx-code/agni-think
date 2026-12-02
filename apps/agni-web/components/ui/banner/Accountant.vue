@@ -8,11 +8,11 @@ const { icon, title, amount, isMoney = true } = defineProps<{
 </script>
 
 <template>
-    <div class="p-5 bg-white rounded-xl shadow-md border-solid border border-neutral-100 hover:shadow-lg transition-all ease delay-100">
+    <div class="p-5 bg-white rounded-xl border-solid border border-neutral-200 hover:shadow-lg transition-all ease delay-100">
         <div class="flex items-center gap-2 mb-4">
-            <UIcon :name="icon.name" class="text-[40px] p-2" :style="{backgroundColor: icon.backgroundColor, color: icon.fontColor}" />
+            <span class="w-2 h-2 rounded-2xl" :style="{backgroundColor: icon.fontColor}" />
             <span class="font-medium text-[0.875rem] text-neutral-500">{{ title }}</span>
         </div>
-        <div class="font-bold text-[2rem] tracking-tighter " :style="{color: icon.fontColor}">{{ isMoney ? formatCurrency(amount) : amount }}</div>
+        <div class="font-bold text-[1.5rem] tracking-tighter  text-primary">{{ isMoney ? formatCurrency(amount) : amount }}</div>
     </div>
 </template>

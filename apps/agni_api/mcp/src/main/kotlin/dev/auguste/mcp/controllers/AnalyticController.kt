@@ -16,6 +16,7 @@ import usecases.analystics.dto.GetBudgetingRuleAnalyticOutput
 import usecases.analystics.dto.GetFinanceProfileOutput
 import usecases.analystics.dto.GetSavingAnalyticInput
 import usecases.analystics.dto.GetSavingAnalyticOutput
+import usecases.analystics.dto.GetScheduleInvoiceSummaryInput
 import usecases.analystics.dto.GetScheduleInvoiceSummaryOutput
 import usecases.analystics.dto.GetSpendByCategoryInput
 import usecases.analystics.dto.GetSpendByCategoryOutput
@@ -29,7 +30,7 @@ class AnalyticController(
     private val getSavingAnalytic: IUseCase<GetSavingAnalyticInput, GetSavingAnalyticOutput>,
     private val getBudgetingRuleAnalytic: IUseCase<GetBudgetingRuleAnalyticInput, GetBudgetingRuleAnalyticOutput>,
     private val getAnnualOutlook: IUseCase<Unit, GetAnnualOutlookOutput>,
-    private val getScheduleInvoiceSummary: IUseCase<Unit, GetScheduleInvoiceSummaryOutput>,
+    private val getScheduleInvoiceSummary: IUseCase<GetScheduleInvoiceSummaryInput, GetScheduleInvoiceSummaryOutput>,
     private val forcastSpending: IUseCase<ForcastSpendingInput, ForcastSpendingOutput>,
 ) {
 
@@ -129,7 +130,7 @@ class AnalyticController(
         ),
     )
     fun getScheduleInvoiceSummary(): GetScheduleInvoiceSummaryOutput {
-        return runBlocking { getScheduleInvoiceSummary.execute(Unit).getOrThrow() }
+        return runBlocking { getScheduleInvoiceSummary.execute(GetScheduleInvoiceSummaryInput()).getOrThrow() }
     }
 
     @McpTool(

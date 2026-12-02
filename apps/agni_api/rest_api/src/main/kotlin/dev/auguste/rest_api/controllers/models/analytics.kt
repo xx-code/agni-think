@@ -25,6 +25,15 @@ data class ApiGetSavingAnalyticModel(
     val startDate: LocalDateTime = LocalDateTime.now()
 )
 
+data class ApiGetScheduleInvoiceSummaryModel(
+    @field:DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
+    val startDate: LocalDate? = null,
+
+    @field:DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
+    val endDate: LocalDate? = null,
+    val types: Set<String>? = emptySet()
+)
+
 data class ApiGetCategoryAnalyticModel(
     val period: String,
     val interval: Int,

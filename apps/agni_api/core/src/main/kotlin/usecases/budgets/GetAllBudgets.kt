@@ -32,9 +32,12 @@ class GetAllBudgets(
         )
 
         val conditionBudget = QueryExtendBuilder<Budget>()
-            conditionBudget.addCondition("userId", QueryComparator.Equal, userId)
+        conditionBudget.addCondition("userId", QueryComparator.Equal, userId)
+        conditionBudget.addCondition("isArchived", QueryComparator.Equal, input.showArchived)
+
         if (input.periodTypes != null)
             conditionBudget.addCondition("scheduler.repeater", QueryComparator.In, input.periodTypes.map { it.value }.toSet())
+
 
         val budgets = budgetRepo.getAll(
             query = query,

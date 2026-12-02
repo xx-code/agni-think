@@ -8,14 +8,15 @@ import { listScheduleInvoicesResponseToListScheduleInvoices, scheduleInvoiceResp
 import { listTagsResponseToListTags } from '~/mappers/tag';
 import type { CreatedRequest, ListResponse, QueryFilterRequest } from '~/types/api';
 import type { GetCategoryResponse } from '~/types/api/category';
-import type { CreateScheduleInvoiceRequest, GetScheduleInvoiceResponse, UpdateScheduleInvoiceRequest } from '~/types/api/scheduleTransaction';
+import type { CreateScheduleInvoiceRequest, GetScheduleInvoiceResponse, ScheduleInvoiceQueryFilter, UpdateScheduleInvoiceRequest } from '~/types/api/scheduleTransaction';
 import type { GetTagResponse } from '~/types/api/tag';
 import type { EditScheduleInvoice, ScheduleInvoice } from '~/types/ui/scheduleTransaction';
-import type { GetScheduleInvoiceSummaryResponse } from '~/types/api/analytics';
+import type {  GetScheduleInvoiceSummaryResponse, QueryScheduleInvoiceSummary } from '~/types/api/analytics';
 import { scheduleInvoiceSummaryResponseToScheduleInvoiceSummary } from '~/mappers/analytics';
 import useLazyInifinteScroll from '~/composables/ui/useLazyInfiniteScroll';
 import { useInfiniteScroll } from '@vueuse/core';
 import useConfirmModal from '~/composables/modal/useConfirmModal';
+import { getLabelScheduleInvoiceType, SCHEDULE_INVOICE_TYPE_CONFIG, ScheduleInvoiceType } from '~/types/constants/scheduleInvoice';
 
 const MAX_ITEMS_TO_DISPLAY=100
 
@@ -25,12 +26,36 @@ const el = useTemplateRef('el')
 const { open } = useConfirmModal(overlay)
 const modalScheduleInvoice = overlay.create(ModalEditScheduleInvoice);
 
+const { data: period, status } = useInProgressSpendingPeriod()
+
+const scheduleInvoiceTypes = [
+    { label: SCHEDULE_INVOICE_TYPE_CONFIG[ScheduleInvoiceType.Standard], value: ScheduleInvoiceType.Standard },
+    { label: SCHEDULE_INVOICE_TYPE_CONFIG[ScheduleInvoiceType.Saving], value: ScheduleInvoiceType.Saving },
+    { label: SCHEDULE_INVOICE_TYPE_CONFIG[ScheduleInvoiceType.Freeze], value: ScheduleInvoiceType.Freeze },
+]
+
+const { data, query: querySchedules, loadData, loading, hasMore, totalData, reset, removeData, updateData } = useLazyInifinteScroll<ScheduleInvoiceQueryFilter, GetScheduleInvoiceResponse, ScheduleInvoice>(
+    API_ROUTES.SCHEDULE_INVOICES.GET_SCHEDULE_INVOICES,
+    API_ROUTES.SCHEDULE_INVOICES.GET_SCHEDULE_INVOICE,
+    listScheduleInvoicesResponseToListScheduleInvoices,
+    scheduleInvoiceResponseToScheduleInvoice,
+    {limit: 8, offset: 0, queryAll: false, types: []}
+)
+
+const summaryQuery = computed<QueryScheduleInvoiceSummary>(() => ({
+  startDate: period.value?.startDate.toISOString(),
+  endDate: period.value?.endDate.toISOString(),
+  types: querySchedules.types,
+}))
+
 const { data: utils } = useAsyncData('utils+schedule-invoices', async () => {
     const query = { offset: 0, limit: 0, queryAll: true}
     const [categories, tags, scheduleInvoiceSummary] = await Promise.all([
         ApiLinkBuilder.route<ListResponse<GetCategoryResponse>>(API_ROUTES.CATEGORIES.GET_CATEGORIES).query(query).mapper(listCategoriesResponseToListCategories).execute(),
         ApiLinkBuilder.route<ListResponse<GetTagResponse>>(API_ROUTES.TAGS.GET_TAGS).query(query).mapper(listTagsResponseToListTags).execute(), 
-        ApiLinkBuilder.route<GetScheduleInvoiceSummaryResponse>(API_ROUTES.ANALYTICS.SCHEDULE_INVOICE).mapper(scheduleInvoiceSummaryResponseToScheduleInvoiceSummary).execute()
+        ApiLinkBuilder.route<GetScheduleInvoiceSummaryResponse>(API_ROUTES.ANALYTICS.SCHEDULE_INVOICE)
+            .query({ startDate: summaryQuery.value?.startDate, endDate: summaryQuery.value?.endDate, types: summaryQuery.value.types } satisfies QueryScheduleInvoiceSummary)
+            .mapper(scheduleInvoiceSummaryResponseToScheduleInvoiceSummary).execute()
     ])
 
     return {
@@ -38,15 +63,8 @@ const { data: utils } = useAsyncData('utils+schedule-invoices', async () => {
         tags,
         scheduleInvoiceSummary
     }
-})
+}, { watch: [ summaryQuery ]})
 
-const { data, query, loadData, loading, hasMore, totalData, reset, removeData, updateData } = useLazyInifinteScroll<QueryFilterRequest, GetScheduleInvoiceResponse, ScheduleInvoice>(
-    API_ROUTES.SCHEDULE_INVOICES.GET_SCHEDULE_INVOICES,
-    API_ROUTES.SCHEDULE_INVOICES.GET_SCHEDULE_INVOICE,
-    listScheduleInvoicesResponseToListScheduleInvoices,
-    scheduleInvoiceResponseToScheduleInvoice,
-    {limit: 8, offset: 0, queryAll: false}    
-)
 
 
 async function togglePauseSchedule(id:string, isPause: boolean) {
@@ -155,7 +173,7 @@ useInfiniteScroll(
     el, 
     () => {
         if (!loading.value && hasMore.value && data.value.length < MAX_ITEMS_TO_DISPLAY ) {
-            query.offset = data.value.length
+            querySchedules.offset = data.value.length
         }
     }, {
         distance: 5,
@@ -181,25 +199,40 @@ useInfiniteScroll(
             @click-button="openInvoice()"
         />
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 lg:grid-cols-2 gap-4">
             <UiBannerAccountant 
-                title="Total montant active planifié"
-                :amount="utils?.scheduleInvoiceSummary.totalAmountActive ?? 0"
+                title="Total active planifié"
+                :amount="utils?.scheduleInvoiceSummary.totalPlan ?? 0"
+                :is-money="false"
                 :icon="{ name: 'i-lucide-shield-check', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7' }"
             /> 
 
             <UiBannerAccountant 
-                title="Total montant planifier"
-                :amount="utils?.scheduleInvoiceSummary.totalAmountSchedule ?? 0 "
+                :title="`Total montant - Period: ${period ? `${formatDate(period.startDate)} - ${formatDate(period.endDate)}` : 'Mois'} `"
+                :amount="utils?.scheduleInvoiceSummary.totalAmount ?? 0 "
                 :is-money="true"
                 :icon="{ name: 'i-lucide-pause-circle', backgroundColor: 'rgb(255, 115, 4, 0.1)', fontColor: '#ff7304' }"
             />
+        </div>
 
-            <UiBannerAccountant 
-                title="Total montant de contributions"
-                :amount="utils?.scheduleInvoiceSummary.totalAmountContribution ?? 0"
-                :icon="{ name: 'i-lucide-play-circle', backgroundColor: 'rgba(16, 185, 129, 0.1)', fontColor: '#10b981' }"
+        <div class="flex items-center gap-2">
+            <UiInvoiceSelectMenu 
+                :items="scheduleInvoiceTypes"
+                title="Type"
+                v-model="querySchedules.types"
+                v-on:update:model-value="ids => {
+                    reset()
+                    Object.assign(querySchedules, querySchedules, { offset: 0, types: ids })
+                }"
             />
+
+            <USeparator orientation="vertical" />
+
+            <div class="flex gap-2 items-center">
+                <UButton disabled variant="outline" v-for="typeValue in querySchedules.types">
+                    {{ getLabelScheduleInvoiceType(typeValue) }}
+                </UButton>
+            </div>
         </div>
 
         <div class="flex flex-col gap-4" >
@@ -219,7 +252,7 @@ useInfiniteScroll(
                     :has-more="hasMore"
                     :max-to-display="MAX_ITEMS_TO_DISPLAY"
                     :loading="loading"
-                    @show-more="() => { query.offset = data.length }"
+                    @show-more="() => { querySchedules.offset = data.length }"
                 />
             </div>
             

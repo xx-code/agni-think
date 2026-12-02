@@ -73,3 +73,7 @@ export type UpdateScheduleInvoiceRequest = {
         dueDate: string
     }
 }
+
+export type ScheduleInvoiceQueryFilter = QueryFilterRequest & {
+    types: string[] 
+}
