@@ -105,11 +105,7 @@ export type GetProvisionSummaryResponse = {
 
 export type GetScheduleInvoiceSummaryResponse = {
     totalPlan: number,
-    totalActives: number,
-    totalPause: number
-    totalAmountSchedule: number
-    totalAmountContribution: number
-    totalAmountActive: number
+    totalAmount: number
 }
 
 export type ForcastSpendingRequest = {
@@ -177,3 +173,8 @@ export type GetBudgetingRuleResponse = {
     income: number
 }
 
+export type QueryScheduleInvoiceSummary = {
+    startDate?: string
+    endDate?: string,
+    types?: string[]
+}

@@ -268,6 +268,9 @@ sealed class ValidationException(errorKey: String, metadata: Map<String, Any>) :
     class SchedulerInvoiceAmountShouldGreaterThanZero(amount: Double) :
         ValidationException("SCHEDULE_INVOICE_AMOUNT_SHOULD_BE_GREATER_THAN_ZERO", mapOf("amount" to amount))
 
+    class SchedulerInvoiceTotalStartDateMustBeLessOfEndDate :
+        ValidationException("SCHEDULER_INVOICE_TOTAL_START_DATE_MUST_BE_LESS_OF_END_DATE", mapOf())
+
     // --- Spending period ---
 
     class SpendingPeriodStartDateMustBeLesserThanEndDate(startDate: LocalDate, endDate: LocalDate) : ValidationException(

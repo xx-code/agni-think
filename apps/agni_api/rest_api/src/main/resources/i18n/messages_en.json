@@ -125,5 +125,6 @@
   "COMPLETE_INVOICE_FUND_INVALID_NOT_FOUND": "The complete invoice fund is invalid or not found.",
   "FUND_MUST_HAVE_TARGET": "The fund must have a target.",
   "CANNOT_DELETE_FUND_WITH_INVOICE_IN_PENDING": "You cannot dlete fund with invoice in pending",
-  "INVOICE_ALREADY_COMPLETE": "Invoice already complete"
+  "INVOICE_ALREADY_COMPLETE": "Invoice already complete",
+  "SCHEDULER_INVOICE_TOTAL_START_DATE_MUST_BE_LESS_OF_END_DATE": "Start date must less tan end date"
 }

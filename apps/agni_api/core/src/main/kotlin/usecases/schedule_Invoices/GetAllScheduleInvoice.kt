@@ -8,6 +8,7 @@ import adapters.repositories.IRepository
 import adapters.repositories.QueryExtendBuilder
 import adapters.repositories.QueryComparator
 import domain.entities.ScheduleInvoice
+import domain.enums.ScheduleInvoiceType
 import usecases.dto.ListOutput
 import usecases.schedule_Invoices.dto.GetAllScheduleInvoiceInput
 import usecases.schedule_Invoices.dto.GetScheduleInvoiceOutput
@@ -21,6 +22,10 @@ class GetAllScheduleInvoice(
         val currentUser = getCurrentUser()
         val condition = QueryExtendBuilder<ScheduleInvoice>()
             .addCondition("userId", QueryComparator.Equal, currentUser.id)
+
+        if (input.types.isNotEmpty())
+            condition.addCondition("type", QueryComparator.In, input.types.map {it.value})
+
         val query = QueryFilter(
             offset = input.queryFilter.offset,
             limit = input.queryFilter.limit,

@@ -53,6 +53,10 @@ data class ApiUpdateScheduleInvoiceModel(
     val endDate: LocalDateTime?
 )
 
+data class ApiQueryScheduleInvoice(
+    val types: Set<String>? = emptySet(),
+)
+
 fun mapApiCreateScheduleInvoice(model: ApiCreateScheduleInvoiceModel): CreateScheduleInvoiceInput {
     return CreateScheduleInvoiceInput(
         accountId = model.accountId,

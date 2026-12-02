@@ -65,6 +65,7 @@ import org.springframework.context.annotation.Configuration
 import persistences.AccountRepository
 import usecases.UseCase
 import usecases.analystics.dto.FundSummaryInput
+import usecases.analystics.dto.GetScheduleInvoiceSummaryInput
 import usecases.patrimonies.dto.GetAllPatrimonyInput
 
 
@@ -228,7 +229,7 @@ class AnalyticConfig {
     @Bean fun getScheduleInvoiceSummary(
         auth: IAuthenticateAdapter,
         invoiceSummaryRepo: IRepository<ScheduleInvoice>
-    ) : UseCase<Unit, GetScheduleInvoiceSummaryOutput> {
+    ) : UseCase<GetScheduleInvoiceSummaryInput, GetScheduleInvoiceSummaryOutput> {
         return GetScheduleInvoiceSummary(invoiceSummaryRepo, auth)
     }
 

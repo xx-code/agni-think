@@ -125,5 +125,6 @@
   "COMPLETE_INVOICE_FUND_INVALID_NOT_FOUND": "Le fonds de la facture complète est invalide ou introuvable.",
   "FUND_MUST_HAVE_TARGET": "Le fonds doit définir une cible ou un objectif.",
   "CANNOT_DELETE_FUND_WITH_INVOICE_IN_PENDING": "Vous ne pouvez pas supprimer un fond qui a une facture en attend",
-  "INVOICE_ALREADY_COMPLETE": "Facture est deja complete"
+  "INVOICE_ALREADY_COMPLETE": "Facture est deja complete",
+  "SCHEDULER_INVOICE_TOTAL_START_DATE_MUST_BE_LESS_OF_END_DATE": "Date de debut doit etre inferieur a la date de fin"
 }

@@ -7,9 +7,11 @@ import dev.auguste.rest_api.controllers.models.ApiGetBudgetingRuleModel
 import dev.auguste.rest_api.controllers.models.ApiGetCategoryAnalyticModel
 import dev.auguste.rest_api.controllers.models.ApiGetPatrimonyEvolutionModel
 import dev.auguste.rest_api.controllers.models.ApiGetSavingAnalyticModel
+import dev.auguste.rest_api.controllers.models.ApiGetScheduleInvoiceSummaryModel
 import dev.auguste.rest_api.controllers.models.ApiGetTagAnalyticModel
 import domain.enums.FundType
 import domain.enums.PeriodType
+import domain.enums.ScheduleInvoiceType
 import usecases.dto.ListOutput
 import usecases.analystics.dto.ForcastSpendingInput
 import usecases.analystics.dto.ForcastSpendingOutput
@@ -35,11 +37,13 @@ import usecases.interfaces.IUseCase
 import jakarta.validation.Valid
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.ModelAttribute
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 import usecases.analystics.dto.FundSummaryInput
+import usecases.analystics.dto.GetScheduleInvoiceSummaryInput
 
 @RestController
 @RequestMapping("/v2/analytics")
@@ -55,7 +59,7 @@ class AnalyticController(
     private val getPatrimonySummary: IUseCase<Unit, GetPatrimonySummaryOutput>,
     private val getPatrimonyEvolution: IUseCase<GetPatrimonyEvolutionInput, GetPatrimonyEvolutionOutput>,
     private val getProvisionSummary: IUseCase<Unit, GetProvisionSummaryOutput>,
-    private val getScheduleInvoiceSummary: IUseCase<Unit, GetScheduleInvoiceSummaryOutput>,
+    private val getScheduleInvoiceSummary: IUseCase<GetScheduleInvoiceSummaryInput, GetScheduleInvoiceSummaryOutput>,
     private val forcastSpending: IUseCase<ForcastSpendingInput, ForcastSpendingOutput>,
 ) {
     @GetMapping("/spend-categories")
@@ -157,8 +161,16 @@ class AnalyticController(
     }
 
     @GetMapping("/schedule-invoice-summary")
-    suspend fun getScheduleInvoiceSummary() : ResponseEntity<GetScheduleInvoiceSummaryOutput> {
-        return ResponseEntity.ok(getScheduleInvoiceSummary.execute(Unit).getOrThrow())
+    suspend fun getScheduleInvoiceSummary(@ModelAttribute input: ApiGetScheduleInvoiceSummaryModel) : ResponseEntity<GetScheduleInvoiceSummaryOutput> {
+        return ResponseEntity.ok(
+            getScheduleInvoiceSummary.execute(
+                GetScheduleInvoiceSummaryInput(
+                    startDate = input.startDate,
+                    endDate = input.endDate,
+                    types = input.types?.map { ScheduleInvoiceType.fromString(it)}?.toSet() ?: emptySet()
+                )
+            ).getOrThrow()
+        )
     }
 
     @PostMapping("/forcast-spending")
