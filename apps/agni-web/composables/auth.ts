@@ -3,10 +3,11 @@ import { toUserToken } from "~/mappers/auth"
 import { toUser } from "~/mappers/user"
 import { API_ROUTES } from "~/shared/routes"
 import type { LoginRequest } from "~/types/api/auth"
+import { toBoolean } from "~/utils/env"
 
 export const useAuth = () => {
     const config = useRuntimeConfig().public
-    const isLocalAuth = Boolean(config.isLocalAuth ?? true)
+    const isLocalAuth = toBoolean(config.isLocalAuth)
 
     const user = useState<User | null>('auth_user', () => null)
 
@@ -14,6 +15,7 @@ export const useAuth = () => {
     async function fetchCurrentUserLocal(): Promise<User | null> {
         try {
             user.value = await ApiLinkBuilder.route(API_ROUTES.USER.CURRENT_USER)
+                .skipUnauthorizedHandler()
                 .mapper(toUser)
                 .execute()
         } catch (e: any) {
@@ -101,15 +103,18 @@ export const useAuth = () => {
             return false
         }
 
-        // Synchroniser l'état user si absent
-        if (!user.value && oidcUser) {
-            user.value = {
-                userId: oidcUser.profile?.sub ?? '',
-                userName: oidcUser.profile?.preferred_username ?? oidcUser.profile?.name ?? '',
-                email: oidcUser.profile?.email ?? ''
+        // The OIDC user only proves that tokens exist in this tab. The backend session
+        // (the httpOnly access_token cookie) is the source of truth: it can have expired
+        // even though oidc-client-ts silently renewed the browser tokens.
+        if (!(await fetchCurrentUserLocal())) {
+            try {
+                await $oidc.removeUser()
+            } catch (error) {
+                console.error('Failed to clear the OIDC session', error)
             }
+            return false
         }
-        return !!user.value
+        return true
     }
 
     async function getAccessTokenOidc(): Promise<string | null> {

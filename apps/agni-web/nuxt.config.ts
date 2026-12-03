@@ -26,7 +26,7 @@ export default defineNuxtConfig({
       redirectUri: process.env.NUXT_PUBLIC_REDIRECT_URI || '',
       postLogoutRedirectUri: process.env.NUXT_PUBLIC_POST_LOGOUT_REDIRECT_URI || '',
       oidcScope: 'openid profile email offline_access',
-      isLocalAuth: process.env.NUXT_PUBLIC_IS_LOCAL_AUTH || false
+      isLocalAuth: process.env.NUXT_PUBLIC_IS_LOCAL_AUTH || 'false'
     } 
   }
 })

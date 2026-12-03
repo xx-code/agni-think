@@ -11,6 +11,25 @@ const COOKIE_OPTIONS = {
     path:'/'
 }
 
+/**
+ * Keeps the cookie alive for as long as the token it contains. Using a fixed one-hour
+ * maxAge made the browser drop the cookie while the local token (24h) was still valid.
+ */
+function getTokenMaxAge(token: string): number {
+    const fallback = 60 * 60
+    const payload = token.split('.')[1]
+    if (!payload) return fallback
+
+    try {
+        const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))
+        const expiration = Number(claims.exp)
+        if (!Number.isFinite(expiration)) return fallback
+        return Math.max(0, Math.floor(expiration - Date.now() / 1000))
+    } catch {
+        return fallback
+    }
+}
+
 export default defineNitroPlugin((nitroApp) => {
     const mainApiBase = getApiBase()
     const routes: ApiRouteDefinition[] = Object.values(API_ROUTES).flatMap(group => Object.values(group))
@@ -41,7 +60,7 @@ export default defineNitroPlugin((nitroApp) => {
                         })
                         setCookie(event, TOKEN_COOKIE, body.token, {
                             ...COOKIE_OPTIONS,
-                            maxAge: 60 * 60, // same as backend
+                            maxAge: getTokenMaxAge(body.token),
                         })
                         return { ok: true }
                     }
@@ -54,7 +73,7 @@ export default defineNitroPlugin((nitroApp) => {
                         })
                         setCookie(event, TOKEN_COOKIE, res._data!.token, {
                             ...COOKIE_OPTIONS,
-                            maxAge: 60 * 60, // same as backend
+                            maxAge: getTokenMaxAge(res._data!.token),
                         })
                         return { ok: true }
                     }
@@ -80,11 +99,15 @@ export default defineNitroPlugin((nitroApp) => {
                         headers: !config.public && token
                             ? { authorization: `Bearer ${token}` }
                             : undefined,
+                        // Headers are not sent yet at this point: this is the only place
+                        // where deleting the cookie actually reaches the browser.
+                        onResponse: (_proxyEvent, response) => {
+                            if (response.status === 401) {
+                                deleteCookie(event, TOKEN_COOKIE, COOKIE_OPTIONS)
+                            }
+                        },
                     })
 
-                    if (getResponseStatus(event) === 401) {
-                        deleteCookie(event, TOKEN_COOKIE, COOKIE_OPTIONS)
-                    }
                     return result 
                 } catch (err: any) {
                     if (err?.statusCode === 401)

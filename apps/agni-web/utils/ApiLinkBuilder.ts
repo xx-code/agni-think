@@ -1,4 +1,5 @@
 import type { ApiRouteDefinition } from "~/types/shared/routes"
+import { notifyUnauthorized } from "./authEvents"
 
 export class ApiLinkBuilder<TResponse = any, TMapped = TResponse>{
     private url: string
@@ -6,6 +7,7 @@ export class ApiLinkBuilder<TResponse = any, TMapped = TResponse>{
     private bodyData?: any
     private queryData?: any
     private mapperFn?: (data: TResponse) => TMapped
+    private notifyOnUnauthorized = true
 
     constructor(route: ApiRouteDefinition) {
         this.url = route.serverPath
@@ -43,6 +45,15 @@ export class ApiLinkBuilder<TResponse = any, TMapped = TResponse>{
         return this as any
     }
 
+    /**
+     * Lets the caller handle a 401 instead of triggering the global session-expired
+     * redirect. Used by the auth middleware, which redirects on its own.
+     */
+    public skipUnauthorizedHandler(): this {
+        this.notifyOnUnauthorized = false
+        return this
+    }
+
     public buildOptions() {
         return {
             url: this.url,
@@ -53,13 +64,21 @@ export class ApiLinkBuilder<TResponse = any, TMapped = TResponse>{
     }
 
     public async execute(): Promise<TMapped> {
-        const options = this.buildOptions()
-        const res = await $fetch<TResponse>(options.url, {
-            method: options.method,
-            body: options.body,
-            query: options.query
-        })
+        try {
+            const options = this.buildOptions()
+            const res = await $fetch<TResponse>(options.url, {
+                method: options.method,
+                body: options.body,
+                query: options.query
+            })
 
-        return this.mapperFn ? this.mapperFn(res) : (res as unknown as TMapped)
+            return this.mapperFn ? this.mapperFn(res) : (res as unknown as TMapped)
+        } catch (error: any) {
+            const status = error?.statusCode ?? error?.status ?? error?.response?.status
+            if (status === 401 && this.notifyOnUnauthorized) {
+                await notifyUnauthorized()
+            }
+            throw error
+        }
     }
 }  
