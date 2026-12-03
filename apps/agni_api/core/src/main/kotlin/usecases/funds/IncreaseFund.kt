@@ -22,6 +22,8 @@ import domain.enums.InvoiceStatusType
 import domain.enums.InvoiceType
 import usecases.UseCase
 import usecases.funds.dto.IncreaseFundInput
+import java.math.BigDecimal
+import java.math.RoundingMode
 
 class IncreaseFund(
     private val fundRepo: IRepository<Fund>,
@@ -47,7 +49,11 @@ class IncreaseFund(
         if (input.amount > account.balance)
             throw ValidationException.SavingGoalBalanceMustBeLesserThanAmount()
 
-        if (input.amount > (fund.target - fund.balance))
+        val fundRest = BigDecimal(fund.target - fund.balance)
+            .setScale(2, RoundingMode.HALF_UP)
+            .toDouble()
+
+        if (input.amount > fundRest)
             throw ValidationException.FundIncreaseMustBeLesserOrEqualToFundAmount(input.amount)
 
         createInvoice.processDirect(CreateInvoiceInput(
