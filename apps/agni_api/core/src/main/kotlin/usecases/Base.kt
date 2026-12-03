@@ -68,7 +68,14 @@ abstract class UseCase<Tin, Tout>(
         } catch (e: BaseException) {
             Result.fail(e)
         } catch (e: Exception) {
-            Result.fail(UnExpectedException(e.message ?: "An unexpected error occurred"))
+            val cause = when (e) {
+                is java.lang.reflect.UndeclaredThrowableException -> e.cause ?: e
+                else -> e
+            }
+            when (cause) {
+                is BaseException -> Result.fail(cause)
+                else -> Result.fail(UnExpectedException(cause.message ?: "An unexpected error occurred"))
+            }
         }
     }
 }
