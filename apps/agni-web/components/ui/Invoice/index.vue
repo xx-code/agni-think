@@ -20,7 +20,7 @@ import type { ListResponse } from "~/types/api";
 import useLazyInifinteScroll from "~/composables/ui/useLazyInfiniteScroll";
 import { useInfiniteScroll } from "@vueuse/core";
 import useConfirmModal from "~/composables/modal/useConfirmModal";
-import { InvoiceModuleLinkerType } from "~/types/constants/invoice";
+import { InvoiceModuleLinkerType, InvoiceType as Type } from "~/types/constants/invoice";
 
 const MAX_ITEMS_TO_DISPLAY=250
 
@@ -208,8 +208,12 @@ async function valid(id: string) {
     try {
         const index = data.value.findIndex(i => i.id === id)
         if (index >= 0) {
+            const invoice = data.value.at(index)
             await ApiLinkBuilder.route(API_ROUTES.INVOICES.COMPLETE_INVOICE).params({id}).execute()
-            updateData(index, id)
+            if (invoice?.type === Type.Other && invoice?.isFreeze === false )
+                removeData(index)
+            else 
+                updateData(index, id)
         } 
     } catch(err: any) {
         if (err.status == 404) {
@@ -221,7 +225,7 @@ async function valid(id: string) {
             }
         } else {
             toast.add({
-                title: 'Error Freeze',
+                title: 'Erreur fond',
                 description: err?.message,
                 color: 'error'
             });

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder'
 import type { ApiRouteDefinition } from '~/types/shared/routes'
+import { registerUnauthorizedHandler } from '~/utils/authEvents'
 
 const GET_ROUTE: ApiRouteDefinition = {
     serverPath: '/api/accounts/:id',
@@ -10,6 +11,7 @@ const GET_ROUTE: ApiRouteDefinition = {
 
 describe('ApiLinkBuilder', () => {
     afterEach(() => {
+        registerUnauthorizedHandler(() => {})
         vi.unstubAllGlobals()
         vi.restoreAllMocks()
     })
@@ -196,6 +198,44 @@ describe('ApiLinkBuilder', () => {
             await expect(
                 ApiLinkBuilder.route(GET_ROUTE).execute()
             ).rejects.toThrow('Network error')
+        })
+
+        it('notifies the session handler on a 401', async () => {
+            const unauthorized = vi.fn()
+            registerUnauthorizedHandler(unauthorized)
+            vi.stubGlobal('$fetch', vi.fn().mockRejectedValue(
+                Object.assign(new Error('Unauthorized'), { statusCode: 401 })
+            ))
+
+            await expect(ApiLinkBuilder.route(GET_ROUTE).execute()).rejects.toThrow('Unauthorized')
+
+            expect(unauthorized).toHaveBeenCalledOnce()
+        })
+
+        it('does not notify the session handler when the caller opts out', async () => {
+            const unauthorized = vi.fn()
+            registerUnauthorizedHandler(unauthorized)
+            vi.stubGlobal('$fetch', vi.fn().mockRejectedValue(
+                Object.assign(new Error('Unauthorized'), { statusCode: 401 })
+            ))
+
+            await expect(
+                ApiLinkBuilder.route(GET_ROUTE).skipUnauthorizedHandler().execute()
+            ).rejects.toThrow('Unauthorized')
+
+            expect(unauthorized).not.toHaveBeenCalled()
+        })
+
+        it('does not notify the session handler for non-401 errors', async () => {
+            const unauthorized = vi.fn()
+            registerUnauthorizedHandler(unauthorized)
+            vi.stubGlobal('$fetch', vi.fn().mockRejectedValue(
+                Object.assign(new Error('Server error'), { statusCode: 500 })
+            ))
+
+            await expect(ApiLinkBuilder.route(GET_ROUTE).execute()).rejects.toThrow('Server error')
+
+            expect(unauthorized).not.toHaveBeenCalled()
         })
     })
 })
