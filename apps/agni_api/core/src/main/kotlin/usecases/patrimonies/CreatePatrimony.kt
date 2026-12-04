@@ -14,6 +14,7 @@ import domain.exceptions.NotFoundException
 import usecases.UseCase
 import usecases.patrimonies.dto.CreatePatrimonyInput
 import java.time.LocalDate
+import java.time.LocalDateTime
 
 class CreatePatrimony(
     private val patrimonyRepo: IRepository<Patrimony>,

@@ -16,7 +16,6 @@ data class ApiCreatePatrimonyModel(
     @field:NotEmpty("title must not be empty")
     val title: String,
 
-    @field:NotEmpty("amount not be empty")
     @field:Min(0,"amount not be empty")
     val amount: Double,
     val accountIds: Set<UUID>,
