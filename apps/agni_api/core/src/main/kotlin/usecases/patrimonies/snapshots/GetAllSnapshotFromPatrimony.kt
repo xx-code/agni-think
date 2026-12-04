@@ -20,7 +20,6 @@ import usecases.invoices.dto.GetInvoiceOutput
 import usecases.patrimonies.dto.SourcePatrimonyType
 import usecases.patrimonies.snapshots.dto.GetAllSnapshotPatrimonyInput
 import usecases.patrimonies.snapshots.dto.GetSnapshotPatrimonyOutput
-import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
@@ -29,6 +28,7 @@ import domain.enums.InvoiceModuleLinkerType
 import domain.enums.InvoiceStatusType
 import domain.enums.PatrimonySnapshotStatusType
 import domain.enums.PeriodType
+import java.time.LocalDate
 
 class GetAllSnapshotFromPatrimony(
     private val snapshotPatrimonyRepo: IRepository<PatrimonySnapshot>,
@@ -65,7 +65,7 @@ class GetAllSnapshotFromPatrimony(
             SourcePatrimonyType.FUND -> {
                 val numMonth: Long = 6
 
-                val startDate = LocalDateTime.now().minusMonths(numMonth).with(TemporalAdjusters.firstDayOfMonth())
+                val startDate = LocalDate.now().minusMonths(numMonth).with(TemporalAdjusters.firstDayOfMonth())
 
                 val periodBuckets = (0 until numMonth).map { step ->
                     startDate.plusMonths(step).with(TemporalAdjusters.firstDayOfMonth())
@@ -76,7 +76,7 @@ class GetAllSnapshotFromPatrimony(
                         userId = currentUser.id,
                         period = PeriodType.MONTH,
                         interval = numMonth.toInt(),
-                        dateFrom = startDate,
+                        dateFrom = startDate.atStartOfDay(),
                         categoryIds = setOf(SAVING_CATEGORY_ID),
                         status = InvoiceStatusType.COMPLETED
                     )
@@ -84,7 +84,7 @@ class GetAllSnapshotFromPatrimony(
 
                 var runningBalance = 0.0
                 val chronologicalBalances = periodBuckets.map { bucketDate ->
-                    val record = savingBalancesByDate[bucketDate.toLocalDate()]
+                    val record = savingBalancesByDate[bucketDate]
                     val savingIn = record?.spend ?: 0.0
                     val savingOut = record?.income ?: 0.0
                     val delta = savingIn - savingOut
@@ -101,7 +101,7 @@ class GetAllSnapshotFromPatrimony(
                             id = UUID.randomUUID(),
                             patrimonyId = UUID.randomUUID(),
                             balance = it.value,
-                            date = it.key.toLocalDate(),
+                            date = it.key,
                             status = PatrimonySnapshotStatusType.COMPLETED.value
                         )
                     },
@@ -131,9 +131,11 @@ class GetAllSnapshotFromPatrimony(
                         conditionInvoice
                     )
 
-                    val firstInvoiceMonthStart = invoices.items.minOf{ it.date }.with(TemporalAdjusters.firstDayOfMonth())
+                    val firstInvoiceMonthStart = invoices.items
+                        .minOfOrNull { it.date.toLocalDate() }
+                        ?.with(TemporalAdjusters.firstDayOfMonth())
                     val notRegisterAmount = provision.paymentInfo?.let { paymentInfo ->
-                        val occurrencePayment = paymentInfo.scheduler.repeater?.computeOccurrences(provision.acquisitionDate, firstInvoiceMonthStart.toLocalDate()) ?: 0
+                        val occurrencePayment = paymentInfo.scheduler.repeater?.computeOccurrences(provision.acquisitionDate, firstInvoiceMonthStart?: LocalDate.now()) ?: 0
                         return@let occurrencePayment * paymentInfo.paymentAmount
                     } ?: 0.0
 
@@ -152,7 +154,7 @@ class GetAllSnapshotFromPatrimony(
                             id = UUID.randomUUID(),
                             patrimonyId = provision.id,
                             balance = notRegisterAmount,
-                            date = firstInvoiceMonthStart.toLocalDate(),
+                            date = firstInvoiceMonthStart ?: LocalDate.now(),
                             status = PatrimonySnapshotStatusType.COMPLETED.value
                         ))
 
@@ -174,7 +176,7 @@ class GetAllSnapshotFromPatrimony(
                         }
                     }
                 } else {
-                    val monthsBetween = ChronoUnit.MONTHS.between(provision.acquisitionDate, LocalDate.now())
+                    val monthsBetween = ChronoUnit.MONTHS.between(provision.acquisitionDate, java.time.LocalDate.now())
                     for (i in 0..monthsBetween) {
                         val date = provision.acquisitionDate.plusMonths(i)
                         snapshots.add(GetSnapshotPatrimonyOutput(

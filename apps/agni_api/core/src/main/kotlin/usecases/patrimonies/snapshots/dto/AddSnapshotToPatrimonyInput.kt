@@ -2,6 +2,7 @@ package usecases.patrimonies.snapshots.dto
 
 import domain.enums.PatrimonySnapshotStatusType
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.UUID
 
 data class AddSnapshotToPatrimonyInput(

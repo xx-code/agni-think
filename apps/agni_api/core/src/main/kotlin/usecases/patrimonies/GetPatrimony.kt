@@ -29,6 +29,7 @@ import domain.enums.InvoiceModuleLinkerType
 import domain.enums.InvoiceStatusType
 import domain.enums.PatrimonyType
 import domain.enums.PeriodType
+import java.time.LocalDate
 
 class GetPatrimony(
     private val patrimonyRepo: IRepository<Patrimony>,
@@ -68,9 +69,11 @@ class GetPatrimony(
                 val now = LocalDateTime.now()
                 val currentMonthStart = now.with(TemporalAdjusters.firstDayOfMonth())
                 val previousMonthStart = currentMonthStart.minusMonths(1)
-                val firstInvoiceMonthStart = invoices.items.minOf{ it.date }.with(TemporalAdjusters.firstDayOfMonth())
+                val firstInvoiceMonthStart = invoices.items
+                    .minOfOrNull { it.date }
+                    ?.with(TemporalAdjusters.firstDayOfMonth())
                 val notRegisterAmount = provision.paymentInfo?.let { paymentInfo ->
-                    val occurrencePayment = paymentInfo.scheduler.repeater?.computeOccurrences(provision.acquisitionDate, firstInvoiceMonthStart.toLocalDate()) ?: 0
+                    val occurrencePayment = paymentInfo.scheduler.repeater?.computeOccurrences(provision.acquisitionDate, firstInvoiceMonthStart?.toLocalDate() ?: LocalDate.now()) ?: 0
                     return@let occurrencePayment * paymentInfo.paymentAmount
                 } ?: 0.0
                 val lastMonthInvoices = invoices.items

@@ -29,7 +29,10 @@ class UpdateScheduleInvoiceSinkingFund(
                 val sinkingFundRecurrence = input.sinkingFundDetail?.contributionRecurrence
                 val fundSchedule = input.sinkingFundDetail?.fundSchedule
                 if (startDate != null && sinkingFundRecurrence != null && fundSchedule != null) {
-                    val target = input.target - input.balance
+                    val target = BigDecimal(input.target - input.balance)
+                        .setScale(2, RoundingMode.HALF_UP)
+                        .toDouble()
+
                     val occurrence = sinkingFundRecurrence.computeOccurrences(
                         startDate,
                         fundSchedule.date.toLocalDate(),
