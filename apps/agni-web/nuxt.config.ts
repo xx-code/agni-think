@@ -9,7 +9,6 @@ export default defineNuxtConfig({
     '@nuxt/icon', 
     '@nuxt/fonts', 
     '@nuxt/ui', 
-    'nuxt-lucide-icons',
     (process.env.NODE_ENV !== 'production' ? '@nuxt/test-utils/module' : '')
   ],
   css: [
