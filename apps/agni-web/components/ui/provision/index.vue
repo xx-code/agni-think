@@ -149,6 +149,13 @@ watch(filter, () => {
 
         <!-- Cards grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <template v-if="isLoading">
+                <UiProvisionCardSkeleton
+                    v-for="skeleton in (provisions.length ? 1 : 3)"
+                    :key="`provision-skeleton-${skeleton}`"
+                />
+            </template>
+
             <UiProvisionCard
                 v-for="provision of provisions"
                 :key="provision.id"
@@ -158,7 +165,7 @@ watch(filter, () => {
             />
 
             <div 
-                v-if="provisions.length < totalProvision"
+                v-if="!isLoading && provisions.length < totalProvision"
                 class="p-5 rounded-xl bg-gray-50 border border-dashed border-gray-300 h-full flex justify-center cursor-pointer hover:shadow-xs"
                 @click="showMoreProvision()" >
                 <div class="flex items-center my-8">
@@ -168,7 +175,7 @@ watch(filter, () => {
             </div>
 
             <UiEmptyState 
-                v-if="provisions?.length === 0 && totalProvision == 0"
+                v-if="!isLoading && provisions?.length === 0 && totalProvision == 0"
                 icon="i-lucide-package"
                 title="Aucune provision trouvée"
                 description="Ajoutez un équipement pour commencer le suivi"

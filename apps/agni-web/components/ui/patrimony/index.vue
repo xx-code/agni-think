@@ -139,37 +139,66 @@ async function deletePatrimony(patrimonyId: string) {
             @click-button="openPatrimony()"
         />
 
-        <UiPatrimonyHeader 
-            :networth="patrimonySummary?.networth ?? 0"
-            :monthly-evolution="patrimonySummary?.monthlyEvolutionPerc ?? 0"
-            :total-asset="patrimonySummary?.totalAsset ?? 0"
-            :total-liability="patrimonySummary?.totalLiability ?? 0"
-        />
+        <AsyncView
+            :loading="!patrimonySummary"
+            :empty="false"
+        >
+            <UiPatrimonyHeader 
+                :networth="patrimonySummary?.networth ?? 0"
+                :monthly-evolution="patrimonySummary?.monthlyEvolutionPerc ?? 0"
+                :total-asset="patrimonySummary?.totalAsset ?? 0"
+                :total-liability="patrimonySummary?.totalLiability ?? 0"
+            />
 
-        <UiPatrimonyGraph 
-            :net-worth-dates="patrimonyEvolutions?.networthByPeriod.map(i => i.date) ?? []"
-            :net-worth-evolutions="patrimonyEvolutions?.networthByPeriod.map(i => i.networth) ?? []"
-            :asset-labels="patrimonies?.assets.map(i => i.title) ?? []"
-            :asset-amounts="patrimonies?.assets.map(i => Math.abs(i.currentBalance)) ?? []"
-            :liability-labels="patrimonies?.liabilities.map(i => i.title) ?? []"
-            :liability-amounts="patrimonies?.liabilities.map(i => Math.abs(i.currentBalance)) ?? []"
-        />
+            <template #loading>
+                <UiPatrimonyHeaderSkeleton />
+            </template>
+        </AsyncView>
+
+        <AsyncView
+            :loading="!patrimonyEvolutions || !patrimonies"
+            :empty="false"
+        >
+            <UiPatrimonyGraph 
+                :net-worth-dates="patrimonyEvolutions?.networthByPeriod.map(i => i.date) ?? []"
+                :net-worth-evolutions="patrimonyEvolutions?.networthByPeriod.map(i => i.networth) ?? []"
+                :asset-labels="patrimonies?.assets.map(i => i.title) ?? []"
+                :asset-amounts="patrimonies?.assets.map(i => Math.abs(i.currentBalance)) ?? []"
+                :liability-labels="patrimonies?.liabilities.map(i => i.title) ?? []"
+                :liability-amounts="patrimonies?.liabilities.map(i => Math.abs(i.currentBalance)) ?? []"
+            />
+
+            <template #loading>
+                <UiPatrimonyGraphSkeleton />
+            </template>
+        </AsyncView>
 
         <div>
             <div class="mb-5">
                 <span class="text-lg font-bold">Actifs</span>
                 <span class="ml-1">{{ formatCurrency(patrimonySummary?.totalAsset ?? 0) }}</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <UiPatrimonyCard 
-                    v-for="asset in patrimonies?.assets"
-                    :key="asset.id"
-                    :patrimony="patrimonyToPatrimonyCard(asset)"
-                    @click="onClickPatrimonyCard(asset.id, asset.sourceType, true)"
-                    @update="openPatrimony(asset.id)"
-                    @delete="deletePatrimony(asset.id)"
-                />
-            </div>
+            <AsyncView
+                :loading="!patrimonies"
+                :empty="false"
+            >
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+                    <UiPatrimonyCard 
+                        v-for="asset in patrimonies?.assets"
+                        :key="asset.id"
+                        :patrimony="patrimonyToPatrimonyCard(asset)"
+                        @click="onClickPatrimonyCard(asset.id, asset.sourceType, true)"
+                        @update="openPatrimony(asset.id)"
+                        @delete="deletePatrimony(asset.id)"
+                    />
+                </div>
+
+                <template #loading>
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+                        <UiPatrimonyCardSkeleton v-for="card in 3" :key="`asset-skeleton-${card}`" />
+                    </div>
+                </template>
+            </AsyncView>
         </div> 
 
         <div>
@@ -178,16 +207,27 @@ async function deletePatrimony(patrimonyId: string) {
                 <span class="ml-1">{{ formatCurrency(patrimonySummary?.totalLiability ?? 0) }}</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <UiPatrimonyCard 
-                    v-for="liability in patrimonies?.liabilities"
-                    :key="liability.id"
-                    :patrimony="patrimonyToPatrimonyCard(liability)"
-                    @click="onClickPatrimonyCard(liability.id, liability.sourceType, false)"
-                    @update="openPatrimony(liability.id)"
-                    @delete="deletePatrimony(liability.id)"
-                />
-            </div>
+            <AsyncView
+                :loading="!patrimonies"
+                :empty="false"
+            >
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+                    <UiPatrimonyCard 
+                        v-for="liability in patrimonies?.liabilities"
+                        :key="liability.id"
+                        :patrimony="patrimonyToPatrimonyCard(liability)"
+                        @click="onClickPatrimonyCard(liability.id, liability.sourceType, false)"
+                        @update="openPatrimony(liability.id)"
+                        @delete="deletePatrimony(liability.id)"
+                    />
+                </div>
+
+                <template #loading>
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+                        <UiPatrimonyCardSkeleton v-for="card in 3" :key="`liability-skeleton-${card}`" />
+                    </div>
+                </template>
+            </AsyncView>
         </div>
     </UiPage>
 </template>
