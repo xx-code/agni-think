@@ -785,6 +785,13 @@
     "@floating-ui/utils" "^0.2.10"
     vue-demi ">=0.13.0"
 
+"@iconify-json/lucide@^1.2.166":
+  version "1.2.166"
+  resolved "https://registry.yarnpkg.com/@iconify-json/lucide/-/lucide-1.2.166.tgz#05047ca9767b967c51dfb9926dab75db210bac77"
+  integrity sha512-PTGV6/FqmU+9aNHZJpsSnoNqFgOa65B3q2M4zdjWMyoVKi0FhxPev268OeK2jpWDLYM2cfdxIEsAVBYRDIt6Qg==
+  dependencies:
+    "@iconify/types" "*"
+
 "@iconify/collections@^1.0.641":
   version "1.0.650"
   resolved "https://registry.yarnpkg.com/@iconify/collections/-/collections-1.0.650.tgz#bc9f69fce818c7d7f1f218d47a3deebff3d7dbaa"
