@@ -21,6 +21,7 @@ const emit = defineEmits<{
 }>();
 
 const toast = useToast()
+const isSubmitting = ref(false)
 
 const { data: utils } = useAsyncData('principle-types', async () => {
     const res = await Promise.all([
@@ -107,7 +108,7 @@ const form = reactive<Partial<EditIncomeSourceType>>({
 
 async function onSubmit(event: FormSubmitEvent<EditIncomeSourceType>) {
     const data = event.data
-
+    isSubmitting.value = true
     try {
         if (incomeSource) {
             await ApiLinkBuilder.route(API_ROUTES.INCOME_SOURCES.UPDATE_INCOME_SOURCE).params({id: incomeSource.id}).body({
@@ -144,6 +145,8 @@ async function onSubmit(event: FormSubmitEvent<EditIncomeSourceType>) {
             description: err?.message, 
             color: 'error'
         });
+    } finally {
+        isSubmitting.value = false
     }
 
     emit('close', true)
@@ -270,7 +273,7 @@ async function onSubmit(event: FormSubmitEvent<EditIncomeSourceType>) {
                 </UFormField>
                
                 <UFormField>
-                    <UButton label="Submit" type="submit"/>
+                    <UButton :label="incomeSource ? 'Mettre à jour' : 'Créer'" type="submit" :loading="isSubmitting" :disabled="isSubmitting"/>
                 </UFormField>
             </UForm>
         </template>

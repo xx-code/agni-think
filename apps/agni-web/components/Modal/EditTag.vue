@@ -13,6 +13,7 @@ const emit = defineEmits<{
 }>();
 
 const toast = useToast()
+const isSubmitting = ref(false)
 
 
 function validate(data: Partial<EditTagType>): FormError[] {
@@ -31,6 +32,7 @@ const form = reactive<Partial<EditTagType>>({
 
 async function onSubmit(event: FormSubmitEvent<EditTagType>) {
     const data = event.data;
+    isSubmitting.value = true
     try {
         if(tag) {
             await ApiLinkBuilder.route(API_ROUTES.TAGS.UPDATE_TAG).params({id: tag.id}).body({
@@ -49,6 +51,8 @@ async function onSubmit(event: FormSubmitEvent<EditTagType>) {
             description:`Error while submit tag`, 
             color: 'error'
         });
+    } finally {
+        isSubmitting.value = false
     }
 
     form.value = ''
@@ -78,7 +82,7 @@ async function onSubmit(event: FormSubmitEvent<EditTagType>) {
                 </UFormField>
                 
                 <UFormField>
-                    <UButton label="Submit" type="submit"/>
+                    <UButton :label="tag ? 'Mettre à jour' : 'Créer'" type="submit" :loading="isSubmitting" :disabled="isSubmitting"/>
                 </UFormField>
             </UForm>
         </template>

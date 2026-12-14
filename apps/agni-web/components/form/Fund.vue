@@ -7,10 +7,13 @@ import { CalendarDate, DateFormatter, getLocalTimeZone } from '@internationalize
 import { ref, watch, shallowRef } from 'vue';
 
 const form = defineModel<Partial<FundForm>>()
-const { accounts, validate } = defineProps<{
+const { accounts, validate, isLoading } = withDefaults(defineProps<{
     accounts: Account[]
     validate: (state: Partial<FundForm>) => FormError[]
-}>()
+    isLoading?: boolean
+}>(), {
+    isLoading: false
+})
 const emit = defineEmits<{
     submit: [event: FormSubmitEvent<FundForm>],
     close: []
@@ -204,6 +207,6 @@ if (form.value?.type === FundType.SinkingFund && !form.value.sinkingFundDetail) 
             </template>
         </div>
 
-        <UButton label="Submit" type="submit" />
+        <UButton label="Enregistrer" type="submit" :loading="isLoading" :disabled="isLoading" />
     </UForm>
 </template>

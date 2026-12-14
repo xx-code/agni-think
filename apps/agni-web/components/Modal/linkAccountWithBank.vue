@@ -22,7 +22,7 @@ const form = ref<Partial<EditAddBankRegister>>({
     accountId: accountId,
     bankRegisterAccountId: undefined
 })
-const { start, stop } = useLoading()
+const { isLoading, start, stop } = useLoading()
 
 const { data, refresh } = useAsyncData("banking+all+register+link+bank", async () => {
     const [ bankRegisters, accounts ] = await Promise.all([
@@ -150,6 +150,8 @@ async function onSubmit(event: FormSubmitEvent<EditAddBankRegister>) {
                     <UButton  
                         label="Ajouter"
                         type="submit"
+                        :loading="isLoading"
+                        :disabled="isLoading"
                     />
                 </div>
             </UForm> 

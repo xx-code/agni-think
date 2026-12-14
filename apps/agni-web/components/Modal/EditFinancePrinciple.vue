@@ -17,6 +17,7 @@ const emit = defineEmits<{
 }>();
 
 const toast = useToast()
+const isSubmitting = ref(false)
 
 const { data: principleTypes } = useAsyncData('principle-types', async () => {
     return await ApiLinkBuilder
@@ -46,6 +47,7 @@ const form = reactive<Partial<EditFinancePrincipleType>>({
 
 async function onSubmit(event: FormSubmitEvent<FinancePrincipleType>) {
     const data = event.data;
+    isSubmitting.value = true
     try {
         if (financePrinciple) {
             await ApiLinkBuilder.route(API_ROUTES.FINANCE_PRINCIPLES.UPDATE_FINANCE_PRINCIPLE).params({id: financePrinciple.id}).body({
@@ -71,6 +73,8 @@ async function onSubmit(event: FormSubmitEvent<FinancePrincipleType>) {
             description: err?.message, 
             color: 'error'
         });
+    } finally {
+        isSubmitting.value = false
     }
     form.name = ''
     form.description = ''
@@ -114,7 +118,7 @@ async function onSubmit(event: FormSubmitEvent<FinancePrincipleType>) {
                 </UFormField>
                
                 <UFormField>
-                    <UButton label="Submit" type="submit"/>
+                    <UButton :label="financePrinciple ? 'Mettre à jour' : 'Créer'" type="submit" :loading="isSubmitting" :disabled="isSubmitting"/>
                 </UFormField>
             </UForm>
         </template>

@@ -21,6 +21,7 @@ const emit = defineEmits<{
 }>(); 
 
 const toast = useToast()
+const isSubmitting = ref(false)
 
 const schema = z.object({
     accountId: z.string().nonempty("Vous devez selectionner un compte crediteur ou debiteur"),
@@ -46,6 +47,7 @@ type Schema = z.output<typeof schema>
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
     const data = event.data
+    isSubmitting.value = true
     try {
         const body = {
             id: fund.id,
@@ -71,6 +73,8 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             description: "Erreur lors de la mise à jour: " + err.message,
             color: 'error'
         })
+    } finally {
+        isSubmitting.value = false
     }
 }
 
@@ -97,7 +101,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
                     <UInput v-model="form.amount" type="number" />
                 </UFormField>
                 <UFormField>
-                    <UButton label="Envoyer" type="submit"/>
+                    <UButton label="Envoyer" type="submit" :loading="isSubmitting" :disabled="isSubmitting"/>
                 </UFormField>
             </UForm>
         </template>
