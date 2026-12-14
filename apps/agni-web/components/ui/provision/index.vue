@@ -115,30 +115,35 @@ watch(filter, () => {
                 :is-money="false"
                 :amount="provisionSummary?.activesProvision ?? 0"
                 :icon="{ name: 'i-lucide-shield-check', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7' }"
+                :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Valeur initiale totale"
                 :amount="provisionSummary?.initialValue ?? 0"
                 :icon="{ name: 'i-lucide-vault', backgroundColor: 'rgba(59, 130, 246, 0.1)', fontColor: '#3b82f6' }"
+                :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Valeur comptable actuelle"
                 :amount="provisionSummary?.accountingTotalValue ?? 0"
                 :icon="{ name: 'i-lucide-scale', backgroundColor: 'rgba(16, 185, 129, 0.1)', fontColor: '#10b981' }"
+                :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Cout mensuelle"
                 :amount="provisionSummary?.costByMonth ?? 0"
                 :icon="{ name: 'i-lucide-trending-down', backgroundColor: 'rgba(239, 68, 68, 0.1)', fontColor: '#ef4444' }"
+                :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Payment mensuelle"
                 :amount="provisionSummary?.monthlyPayment ?? 0"
                 :icon="{ name: 'i-lucide-calendar-check', backgroundColor: 'rgba(14, 165, 233, 0.1)', fontColor: '#0ea5e9' }"
+                :is-loading="isLoadingSummary"
             />
         </div>
 

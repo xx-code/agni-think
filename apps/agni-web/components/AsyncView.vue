@@ -31,13 +31,15 @@ defineProps<{
 <style scoped>
 .async-view-enter-active,
 .async-view-leave-active {
-    transition: opacity 180ms ease, transform 180ms ease;
+    transition:
+        opacity 300ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .async-view-enter-from,
 .async-view-leave-to {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(4px) scale(0.99);
 }
 
 @media (prefers-reduced-motion: reduce) {

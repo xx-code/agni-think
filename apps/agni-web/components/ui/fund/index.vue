@@ -268,18 +268,21 @@ watch(filterGoal, () => {
                 title="Objectif Total"
                 :icon="{ name: 'i-lucide-target', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7'}"
                 :amount="summary?.totalTarget ?? 0"
+                :is-loading="loadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Économisé"
                 :icon="{ name: 'i-lucide-piggy-bank', backgroundColor: 'rgba(34, 197, 94, 0.1)', fontColor: '#22c55e'}"
                 :amount="summary?.totalBalance ?? 0"
+                :is-loading="loadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Restant"
                 :icon="{ name: 'i-lucide-trending-up', backgroundColor: 'rgba(59, 130, 246, 0.1)', fontColor: '#3b82f6'}"
                 :amount="summary?.remain ?? 0"
+                :is-loading="loadingSummary"
             />
         </div>
 

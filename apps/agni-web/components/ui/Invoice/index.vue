@@ -277,18 +277,21 @@ useInfiniteScroll(
                 title="Solde actuel"
                 :amount="invoiceBalance?.balance ?? 0"
                 :icon="{ name: 'i-lucide-scale', backgroundColor: 'rgba(59, 130, 246, 0.1)', fontColor: '#3b82f6' }"
+                :is-loading="isLoadingBalance"
             />
 
             <UiBannerAccountant 
                 title="Revenus"
                 :amount="invoiceBalance?.income ?? 0"
                 :icon="{ name: 'i-lucide-trending-up', backgroundColor: 'rgba(16, 185, 129, 0.1)', fontColor: '#10b981' }"
+                :is-loading="isLoadingBalance"
             />
 
             <UiBannerAccountant 
                 title="Dépenses"
                 :amount="invoiceBalance?.spend ?? 0"
                 :icon="{ name: 'i-lucide-trending-down', backgroundColor: 'rgba(239, 68, 68, 0.1)', fontColor: '#ef4444' }"
+                :is-loading="isLoadingBalance"
             />
         </div>
 
