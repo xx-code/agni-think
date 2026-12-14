@@ -7,19 +7,24 @@ import type { CategoryType } from '~/types/ui/category';
 import type { DeductionType } from '~/types/ui/deduction';
 import type { TagType } from '~/types/ui/tag';
 
-const { accounts, invoiceTypes, 
-        deductions, categories, tags,
-        validate, initSwitchMore = false } = defineProps<{
-    isUpdate: boolean
-    accounts: Account[]
-    categories: CategoryType[]
-    budgets: BudgetType[]
-    tags: TagType[]
-    deductions: DeductionType[]
-    invoiceTypes: {label: string, value: string}[]
-    initSwitchMore: boolean
-    validate: (state: Partial<EditInvoiceType>) => FormError[]
-}>()
+const props = withDefaults(
+        defineProps<{
+            isUpdate: boolean
+            isLoading: boolean
+            accounts: Account[]
+            categories: CategoryType[]
+            budgets: BudgetType[]
+            tags: TagType[]
+            deductions: DeductionType[]
+            invoiceTypes: {label: string, value: string}[]
+            initSwitchMore: boolean
+            validate: (state: Partial<EditInvoiceType>) => FormError[]
+        }>(),
+        {
+            initSwitchMore: false
+        }
+    ) 
+    
 
 const model = defineModel<Partial<EditInvoiceType>>()
 
@@ -76,6 +81,7 @@ const emit = defineEmits<{
                 />
                 <UButton 
                     type="submit"
+                    :loading="isLoading"
                     :label="isUpdate ? 'Mettre à jour' : 'Créer'"
                     icon="i-lucide-check"
                     size="lg"

@@ -30,6 +30,7 @@ const emit = defineEmits<{
 const toast = useToast()
 const switchMoreState = ref(false)
 const isLoading = ref(false)
+const { start: startSaving, stop: stopSaving, isLoading:isSaving } = useLoading()
 
 const { data: utils } = useAsyncData('utils+deduction+edit-invoices', async () => {
     isLoading.value = true
@@ -142,6 +143,7 @@ function validate(state: Partial<EditInvoiceType>): FormError[] {
 
 // Soumission
 async function onSubmit(event: FormSubmitEvent<EditInvoiceType>) {
+    startSaving()
     const data = event.data;
     let isSuccess = false
     let resError: ErrorResponse | undefined = undefined
@@ -215,6 +217,7 @@ async function onSubmit(event: FormSubmitEvent<EditInvoiceType>) {
         }
     }
 
+    stopSaving()
     if (isSuccess) {
         toast.add({
             title: "Success",
@@ -266,6 +269,7 @@ async function onSubmit(event: FormSubmitEvent<EditInvoiceType>) {
                 :validate="validate"
                 :init-switch-more="switchMoreState"
                 v-model="form"
+                :is-loading="isSaving"
                 @submit="onSubmit"
                 @close="emit('close', true)"
                 @switch-more="state => switchMoreState = state"

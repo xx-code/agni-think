@@ -268,18 +268,21 @@ watch(filterGoal, () => {
                 title="Objectif Total"
                 :icon="{ name: 'i-lucide-target', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7'}"
                 :amount="summary?.totalTarget ?? 0"
+                :is-loading="loadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Économisé"
                 :icon="{ name: 'i-lucide-piggy-bank', backgroundColor: 'rgba(34, 197, 94, 0.1)', fontColor: '#22c55e'}"
                 :amount="summary?.totalBalance ?? 0"
+                :is-loading="loadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Restant"
                 :icon="{ name: 'i-lucide-trending-up', backgroundColor: 'rgba(59, 130, 246, 0.1)', fontColor: '#3b82f6'}"
                 :amount="summary?.remain ?? 0"
+                :is-loading="loadingSummary"
             />
         </div>
 
@@ -318,6 +321,13 @@ watch(filterGoal, () => {
 
         <!-- Cards View -->
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(340px,1fr))] md:gap-6">
+            <template v-if="isLoading">
+                <UiFundCardSkeleton
+                    v-for="skeleton in (funds.length ? 1 : 3)"
+                    :key="`fund-skeleton-${skeleton}`"
+                />
+            </template>
+
             <UiFundCard 
                 v-for="fund in funds" 
                 :key="fund.id"
@@ -336,7 +346,7 @@ watch(filterGoal, () => {
             />
 
             <div 
-                v-if="funds.length < totalFund"
+                v-if="!isLoading && funds.length < totalFund"
                 class="p-5 rounded-xl bg-gray-50 border border-dashed border-gray-300 h-full flex justify-center cursor-pointer hover:shadow-xs"
                 @click="showMoreFund()" >
                 <div class="flex items-center my-8">
@@ -345,7 +355,7 @@ watch(filterGoal, () => {
                 </div>                
             </div>
             <UiEmptyState 
-                v-if="funds.length === 0 && totalFund == 0"
+                v-if="!isLoading && funds.length === 0 && totalFund == 0"
                 icon="i-lucide-target"
                 title="Aucun fond"
                 :description="selectedType ? `Aucun fond de type ${getLabelFundType(selectedType)}` : 'Commencez par créer votre premier fond'"

@@ -13,6 +13,7 @@ const emit = defineEmits<{
 }>();
 
 const toast = useToast()
+const isSubmitting = ref(false)
 
 const form = reactive<Partial<EditDeduction>>({
     title: deductionType?.title || undefined,
@@ -38,7 +39,7 @@ function validation(state: Partial<EditDeduction>): FormError[]  {
 
 async function onSubmit(event: FormSubmitEvent<EditDeduction>) {
     const data = event.data;
-
+    isSubmitting.value = true
     try {
         if(deductionType) {
             await ApiLinkBuilder.route(API_ROUTES.DEDUCTIONS.UPDATE_DEDUCTION).params({id: deductionType.id}).body({
@@ -59,6 +60,8 @@ async function onSubmit(event: FormSubmitEvent<EditDeduction>) {
             description:`Error while submit deduction type`, 
             color: 'error'
         });
+    } finally {
+        isSubmitting.value = false
     }
 
     emit('close', true);
@@ -100,7 +103,7 @@ async function onSubmit(event: FormSubmitEvent<EditDeduction>) {
 
                 
                 <UFormField>
-                    <UButton label="Submit" type="submit"/>
+                    <UButton :label="deductionType ? 'Mettre à jour' : 'Créer'" type="submit" :loading="isSubmitting" :disabled="isSubmitting"/>
                 </UFormField>
             </UForm>
         </template>

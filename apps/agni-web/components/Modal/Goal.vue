@@ -199,7 +199,7 @@ const calendarValue = computed({
                     </template>
                 </div>
 
-                <UButton label="Submit" type="submit" />
+                <UButton :label="goalId ? 'Mettre à jour' : 'Créer'" type="submit" :loading="isloading" :disabled="isloading" />
             </UForm>
         </template> 
     </UModal>

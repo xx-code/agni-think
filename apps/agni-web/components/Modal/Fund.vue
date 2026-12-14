@@ -113,6 +113,7 @@ async function onSubmit(event: FormSubmitEvent<FundForm>) {
                 v-model="form"
                 :accounts="accounts ?? []"
                 :validate="validate"
+                :is-loading="isloading"
                 @submit="onSubmit"
             />
         </template>

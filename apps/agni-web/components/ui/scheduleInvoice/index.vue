@@ -20,6 +20,7 @@ import { getLabelScheduleInvoiceType, SCHEDULE_INVOICE_TYPE_CONFIG, ScheduleInvo
 
 const MAX_ITEMS_TO_DISPLAY=100
 
+const { start, stop, isLoading } = useLoading()
 const toast = useToast();
 const overlay = useOverlay()
 const el = useTemplateRef('el')
@@ -49,6 +50,7 @@ const summaryQuery = computed<QueryScheduleInvoiceSummary>(() => ({
 }))
 
 const { data: utils } = useAsyncData('utils+schedule-invoices', async () => {
+    start()
     const query = { offset: 0, limit: 0, queryAll: true}
     const [categories, tags, scheduleInvoiceSummary] = await Promise.all([
         ApiLinkBuilder.route<ListResponse<GetCategoryResponse>>(API_ROUTES.CATEGORIES.GET_CATEGORIES).query(query).mapper(listCategoriesResponseToListCategories).execute(),
@@ -57,6 +59,7 @@ const { data: utils } = useAsyncData('utils+schedule-invoices', async () => {
             .query({ startDate: summaryQuery.value?.startDate, endDate: summaryQuery.value?.endDate, types: summaryQuery.value.types } satisfies QueryScheduleInvoiceSummary)
             .mapper(scheduleInvoiceSummaryResponseToScheduleInvoiceSummary).execute()
     ])
+    stop()
 
     return {
         categories,
@@ -205,6 +208,7 @@ useInfiniteScroll(
                 :amount="utils?.scheduleInvoiceSummary.totalPlan ?? 0"
                 :is-money="false"
                 :icon="{ name: 'i-lucide-shield-check', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7' }"
+                :is-loading="isLoading"
             /> 
 
             <UiBannerAccountant 
@@ -212,6 +216,7 @@ useInfiniteScroll(
                 :amount="utils?.scheduleInvoiceSummary.totalAmount ?? 0 "
                 :is-money="true"
                 :icon="{ name: 'i-lucide-pause-circle', backgroundColor: 'rgb(255, 115, 4, 0.1)', fontColor: '#ff7304' }"
+                :is-loading="isLoading"
             />
         </div>
 

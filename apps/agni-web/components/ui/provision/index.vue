@@ -115,35 +115,47 @@ watch(filter, () => {
                 :is-money="false"
                 :amount="provisionSummary?.activesProvision ?? 0"
                 :icon="{ name: 'i-lucide-shield-check', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7' }"
+                :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Valeur initiale totale"
                 :amount="provisionSummary?.initialValue ?? 0"
                 :icon="{ name: 'i-lucide-vault', backgroundColor: 'rgba(59, 130, 246, 0.1)', fontColor: '#3b82f6' }"
+                :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Valeur comptable actuelle"
                 :amount="provisionSummary?.accountingTotalValue ?? 0"
                 :icon="{ name: 'i-lucide-scale', backgroundColor: 'rgba(16, 185, 129, 0.1)', fontColor: '#10b981' }"
+                :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Cout mensuelle"
                 :amount="provisionSummary?.costByMonth ?? 0"
                 :icon="{ name: 'i-lucide-trending-down', backgroundColor: 'rgba(239, 68, 68, 0.1)', fontColor: '#ef4444' }"
+                :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Payment mensuelle"
                 :amount="provisionSummary?.monthlyPayment ?? 0"
                 :icon="{ name: 'i-lucide-calendar-check', backgroundColor: 'rgba(14, 165, 233, 0.1)', fontColor: '#0ea5e9' }"
+                :is-loading="isLoadingSummary"
             />
         </div>
 
         <!-- Cards grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <template v-if="isLoading">
+                <UiProvisionCardSkeleton
+                    v-for="skeleton in (provisions.length ? 1 : 3)"
+                    :key="`provision-skeleton-${skeleton}`"
+                />
+            </template>
+
             <UiProvisionCard
                 v-for="provision of provisions"
                 :key="provision.id"
@@ -153,7 +165,7 @@ watch(filter, () => {
             />
 
             <div 
-                v-if="provisions.length < totalProvision"
+                v-if="!isLoading && provisions.length < totalProvision"
                 class="p-5 rounded-xl bg-gray-50 border border-dashed border-gray-300 h-full flex justify-center cursor-pointer hover:shadow-xs"
                 @click="showMoreProvision()" >
                 <div class="flex items-center my-8">
@@ -163,7 +175,7 @@ watch(filter, () => {
             </div>
 
             <UiEmptyState 
-                v-if="provisions?.length === 0 && totalProvision == 0"
+                v-if="!isLoading && provisions?.length === 0 && totalProvision == 0"
                 icon="i-lucide-package"
                 title="Aucune provision trouvée"
                 description="Ajoutez un équipement pour commencer le suivi"

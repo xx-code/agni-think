@@ -7,7 +7,7 @@ import { API_ROUTES } from '~/shared/routes';
 import type { EditBankLinker } from '~/types/ui/bank-register';
 
 
-const { start, stop } = useLoading()
+const { isLoading, start, stop } = useLoading()
 const { data } = defineProps<{
     data: EditBankLinker
 }>()
@@ -91,8 +91,8 @@ async function saveBank() {
                         />
                     </div>
                 </div>
-                <div >
-                    <UButton label="Enregistrer" @click="saveBank"/>
+                <div>
+                    <UButton label="Enregistrer" :loading="isLoading" :disabled="isLoading" @click="saveBank"/>
                 </div>
             </div>
         </template> 

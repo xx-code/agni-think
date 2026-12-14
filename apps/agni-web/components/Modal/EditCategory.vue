@@ -13,6 +13,7 @@ const emit = defineEmits<{
 }>();
 
 const toast = useToast()
+const isSubmitting = ref(false)
 
 const form = reactive<Partial<EditCategoryType>>({
     title: category?.title,
@@ -31,6 +32,7 @@ function validate(data: Partial<EditCategoryType>): FormError[] {
 
 async function onSubmit(event: FormSubmitEvent<EditCategoryType>) {
     const data = event.data
+    isSubmitting.value = true
     try {
         if(category) {
             await ApiLinkBuilder.route(API_ROUTES.CATEGORIES.UPDATE_CATEGORY).params({id: category.id}).body({
@@ -52,6 +54,8 @@ async function onSubmit(event: FormSubmitEvent<EditCategoryType>) {
             description:`Error while submit category`, 
             color: 'error'
         });
+    } finally {
+        isSubmitting.value = false
     }
 
     Object.assign(form, {
@@ -87,7 +91,7 @@ async function onSubmit(event: FormSubmitEvent<EditCategoryType>) {
                 </UFormField>
                 
                 <UFormField>
-                    <UButton label="Submit" type="submit"/>
+                    <UButton :label="category ? 'Mettre à jour' : 'Créer'" type="submit" :loading="isSubmitting" :disabled="isSubmitting"/>
                 </UFormField>
             </UForm>
         </template>

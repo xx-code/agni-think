@@ -2,7 +2,7 @@
 import type { DropdownMenuItem } from '@nuxt/ui';
 import type { BudgetCard } from '~/types/ui/budget';
 
-const { budget, isArchived } = withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
     budget: BudgetCard
     isArchived?: boolean
 }>(), {
@@ -15,17 +15,17 @@ const emit = defineEmits<{
     archive: [id: string, archive: boolean]
 }>()
 
-const percEv = computed(() => roundNumber(computePercentage(budget.target, budget.balance, false))) 
+const percEv = computed(() => roundNumber(computePercentage(props.budget.target, props.budget.balance, false))) 
 
 const isClosed = computed(() => {
-    if (budget.dueDate.getTime() < (new Date()).getTime() && (budget.repeater === undefined || budget.repeater === null))
+    if (props.budget.dueDate.getTime() < (new Date()).getTime() && (props.budget.repeater === undefined || props.budget.repeater === null))
         return true
 
     return false
 })
 
 const budgetColorMap = computed(() => {
-    if (budget.balance > budget.target)
+    if (props.budget.balance > props.budget.target)
         return { textColor: 'text-red-600', progressColor: 'bg-red-500', bgColor: 'rgb(237, 28, 36, 0.1)', title: 'depasse'}
     else if (percEv.value === 100)
         return { textColor: 'text-amber-600', progressColor: 'bg-amber-500', bgColor: 'rgb(255, 185, 0, 0.1)', title: 'atteint'}
@@ -39,23 +39,23 @@ const actionItems = computed<DropdownMenuItem[][]>(() => [
             class: 'items-center',
             label: 'Modifier',
             icon: 'i-lucide-square-pen',
-            onSelect: () => emit('update', budget.id)
+            onSelect: () => emit('update', props.budget.id)
         },
     ],
     [
         {
             class: 'items-center',
-            label: isArchived ? 'Désarchiver' : 'Archiver',
-            icon: isArchived ? 'i-lucide-archive-restore' : 'i-lucide-archive',
+            label: props.isArchived ? 'Désarchiver' : 'Archiver',
+            icon: props.isArchived ? 'i-lucide-archive-restore' : 'i-lucide-archive',
             color: 'warning',
-            onSelect: () => emit('archive', budget.id, !isArchived)
+            onSelect: () => emit('archive', props.budget.id, !props.isArchived)
         },
         {
             class: 'items-center',
             label: 'Supprimer',
             icon: 'i-lucide-trash',
             color: 'error',
-            onSelect: () => emit('delete', budget.id)
+            onSelect: () => emit('delete', props.budget.id)
         }
     ]
 ])

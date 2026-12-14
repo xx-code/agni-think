@@ -240,18 +240,21 @@ async function showMoreBudget() {
                 title="Budget Total"
                 :icon="{ name: 'i-lucide-target', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7'}"
                 :amount="summary?.total ?? 0"
+                :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Dépensé"
                 :icon="{ name: 'i-lucide-piggy-bank', backgroundColor: 'rgba(242, 65, 71, 0.1)', fontColor: '#fb2c36'}"
                 :amount="summary?.spend ?? 0"
+                :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Restant"
                 :icon="{ name: 'i-lucide-trending-up', backgroundColor: 'rgba(34, 197, 94, 0.1)', fontColor: '#22c55e'}"
                 :amount="summary?.remain ?? 0"
+                :is-loading="isLoadingSummary"
             />
         </div>
 
@@ -322,9 +325,12 @@ async function showMoreBudget() {
                 />
             </TransitionGroup>
 
-            <div v-if="isLoading">
-                <LoadingIndicator />
-            </div>
+            <template v-if="isLoading">
+                <UiBudgetCardSkeleton
+                    v-for="skeleton in (budgets.length ? 1 : 3)"
+                    :key="`budget-skeleton-${skeleton}`"
+                />
+            </template>
 
             <div 
                 v-if="!isLoading && hasMore"
