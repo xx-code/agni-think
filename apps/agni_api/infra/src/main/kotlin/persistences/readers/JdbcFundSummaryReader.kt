@@ -25,7 +25,7 @@ class JdbcFundSummaryReader(
         params["userId"] = userId
 
         if (type != null) {
-            sql.append(" WHERE type = :type")
+            sql.append(" AND type = :type")
             params["type"] = type.value
         }
 
