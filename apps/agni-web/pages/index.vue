@@ -18,6 +18,8 @@ import type { TotalBalanceBufferIndicator } from "~/types/ui/overview";
 import { getBalanceBufferLevel } from "~/utils/getBalanceBufferLevel";
 import { useInfiniteScroll } from "@vueuse/core";
 import useLazyInifinteScroll from "~/composables/ui/useLazyInfiniteScroll";
+import type { SpendingPeriod } from "~/types/ui/spending-period";
+import { data } from "happy-dom/lib/PropertySymbol";
 
 const isKpiLoading = ref(false)
 const isLoadingTopSpend = ref(false)
@@ -144,9 +146,9 @@ const {
      } satisfies AccountQueryFilter
 )
 
-const { data: inProgressSpendingPeriod } = useInProgressSpendingPeriod()
+const { data: period } = useInProgressSpendingPeriod()
 
-const analyticRange = computed(() => getSpendingPeriodAnalyticRange(inProgressSpendingPeriod.value))
+const analyticRange = computed(() => getSpendingPeriodAnalyticRange(period.value))
 
 const { data: kpi } = useAsyncData('cashflow+savingrates', async () => {
     isKpiLoading.value = true
@@ -172,7 +174,7 @@ const { data: kpi } = useAsyncData('cashflow+savingrates', async () => {
         cashflow: currentBalance.income - currentBalance.spend,
         savingRate: (savingBalance.savingRates[0] ?? 0.0) * 100
     }
-})
+}, { watch: [ period ]})
 
 const { data: topSpendByCategories } = useAsyncData('top-spend-categories', async () => {
     isLoadingTopSpend.value = true
@@ -195,7 +197,7 @@ const { data: topSpendByCategories } = useAsyncData('top-spend-categories', asyn
             }))
             .filter(i => i.spend > 0).sort((a, b) => b.spend - a.spend).slice(0, 4)
 
-})
+}, { watch: [ period ]})
 
 const { data: goals } = useAsyncData('goal+overview', async () => {
     isLoadingGoal.value = true
@@ -207,7 +209,6 @@ const { data: goals } = useAsyncData('goal+overview', async () => {
 
     return items.map(i => (goalToFundGoalCards(i))) 
 })
-
 
 const overlay = useOverlay();
 const modalAccount = overlay.create(ModalEditAccount);
@@ -489,11 +490,10 @@ const balanceBufferIndicator = computed<TotalBalanceBufferIndicator>(() => {
             
             
             <div class="flex flex-col gap-4">
-                <UiOverviewSpendingPeriodRemain />
-
                 <UiOverviewKpi
                     :is-loading="isKpiLoading"
                     :is-spending-period="analyticRange.isSpendingPeriod"
+                    :period="period ?? { startDate: new Date(), endDate: new Date() } as SpendingPeriod"
                     :cashflow="kpi?.cashflow ?? 0"
                     :saving-rate="kpi?.savingRate ?? 0"
                 />

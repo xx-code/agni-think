@@ -103,17 +103,13 @@ class SpendingPeriodTemplateConfig {
     fun applySpendingPeriodTemplate(
         spendingPeriodTemplateRepo: IRepository<SpendingPeriodTemplate>,
         spendingPeriodRepo: IRepository<SpendingPeriod>,
-        profileRepo: IRepository<Profile>,
-        scheduleInvoicesRepo: IRepository<ScheduleInvoice>,
         eventRegister: IEventRegister,
         unitOfWork: IUnitOfWork,
     ): UseCase<Unit, BackgroundTaskOut> {
         return ApplySpendingPeriodTemplate(
             spendingPeriodTemplateRepo = spendingPeriodTemplateRepo,
             spendingPeriodRepo = spendingPeriodRepo,
-            profileRepo = profileRepo,
             unitOfWork = unitOfWork,
-            scheduleInvoiceRepo = scheduleInvoicesRepo,
             eventRegister = eventRegister,
         )
     }

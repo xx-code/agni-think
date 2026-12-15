@@ -19,23 +19,23 @@ const { period } = defineProps<{
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="rounded-xl bg-gray-50 p-3">
                 <p class="text-xs text-gray-400 mb-0.5">Revenus</p>
-                <p class="text-sm font-semibold text-gray-800">{{ formatCurrency(period.totalExpectedIncome) }}</p>
+                <!-- <p class="text-sm font-semibold text-gray-800">{{ formatCurrency(period.totalExpectedIncome) }}</p> -->
             </div>
             <div class="rounded-xl bg-gray-50 p-3">
                 <p class="text-xs text-gray-400 mb-0.5">Depenses</p>
-                <p class="text-sm font-semibold text-gray-800">{{ formatCurrency(period.totalExpectedExpenses) }}</p>
+                <!-- <p class="text-sm font-semibold text-gray-800">{{ formatCurrency(period.totalExpectedExpenses) }}</p> -->
             </div>
             <div class="rounded-xl bg-gray-50 p-3">
                 <p class="text-xs text-gray-400 mb-0.5">Montant libre</p>
-                <p class="text-sm font-semibold text-gray-800">{{ formatCurrency(period.freeAmount) }}</p>
+                <!-- <p class="text-sm font-semibold text-gray-800">{{ formatCurrency(period.freeAmount) }}</p> -->
             </div>
             <div class="rounded-xl bg-gray-50 p-3">
                 <p class="text-xs text-gray-400 mb-0.5">Epargne visee</p>
-                <p class="text-sm font-semibold text-gray-800">{{ period.savingRateTarget }}%</p>
+                <!-- <p class="text-sm font-semibold text-gray-800">{{ period.savingRateTarget }}%</p> -->
             </div>
         </div>
 
-        <div v-if="period.wishlistItems.length > 0" class="space-y-2">
+        <div  class="space-y-2">
             <h3 class="text-sm font-medium text-gray-500">Achats souhaites</h3>
             <!-- <div
                 v-for="(item, index) in period.wishlistItems"

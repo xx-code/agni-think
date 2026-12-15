@@ -3,10 +3,6 @@ import type { TabsItem } from '@nuxt/ui';
 
 const items = ref<TabsItem[]>([
     {
-        label: 'Periode de depense',
-        slot: 'spending-period' as const
-    },
-    {
         label: 'Trends',
         slot: 'trends' as const
     },
@@ -27,10 +23,6 @@ const items = ref<TabsItem[]>([
             trigger: 'rounded-full px-6 py-2 text-muted font-semibold transition-colors duration-300 data-[state=active]:text-highlighted',
             content: 'data-[state=active]:animate-[tab-content-in_300ms_ease-out]'
         }">
-        <template #spending-period>
-            <UiSpendingPeriod />
-        </template>
-
         <template #trends>
             <UiTrends />
         </template>

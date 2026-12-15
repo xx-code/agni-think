@@ -43,20 +43,7 @@ export type GetSpendingPeriodResponse = {
     spendingPeriodTemplateId: string
     startDate: string
     endDate: string
-    freeAmount: number
-    savingRateTarget: number
-    totalExpectedIncome: number
-    totalExpectedExpenses: number
-    state: string
-    wishlistItems: string[]
-    scheduleIncomesSelected: string[]
-    scheduleExpensesSelected: string[]
-    budgetsSelected: string[]
-    snapshot: GetSpendingPeriodSnapshotResponse 
-    forcast?: GetForcastSpendingPeriodResponse | null
 }
-
-export type GetAllSpendingPeriodResponse = Omit<GetSpendingPeriodResponse, 'totalExpectedExpenses' | 'totalExpectedIncome'  | 'forcast'>
 
 export type UpdateSpendingPeriodItemRequest = {
     description: string

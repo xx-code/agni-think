@@ -24,12 +24,9 @@ export interface SpendingPeriodItem extends GetSpendingPeriodItemResponse {}
 type GetSpendingPeriod = Omit<GetSpendingPeriodResponse, 'startDate' | 'endDate' | 'state' |'forcast' >& {
     startDate: Date
     endDate: Date
-    state: SpendingPeriodType
-    forcast?: ForcastSpendingPeriod
 }
 export interface SpendingPeriod extends GetSpendingPeriod {}
 
-export interface AllSpendingPeriod extends Omit<SpendingPeriod, 'totalExpectedExpenses' | 'totalExpectedIncome' | 'forcast'> {}
 
 export interface FormSpendingPeriod  extends Omit{
     savingRateTarget: number

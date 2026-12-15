@@ -1,9 +1,8 @@
 import { toListSpendingPeriods, toSpendingPeriod } from '~/mappers/spending-period'
 import { API_ROUTES } from '~/shared/routes'
 import type { ListResponse } from '~/types/api'
-import type { GetAllSpendingPeriodResponse, GetSpendingPeriodResponse } from '~/types/api/spending-period'
-import { isInProgressSpendingPeriodStateType } from '~/types/constants/spendingPeriod'
-import type { AllSpendingPeriod, SpendingPeriod } from '~/types/ui/spending-period'
+import type { GetSpendingPeriodResponse } from '~/types/api/spending-period'
+import type { SpendingPeriod } from '~/types/ui/spending-period'
 import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder'
 
 export type SpendingPeriodAnalyticRange = {
@@ -17,7 +16,7 @@ export type SpendingPeriodAnalyticRange = {
 export function useInProgressSpendingPeriod() {
     return useAsyncData('overview+spending-period', async () => {
         const list = await ApiLinkBuilder
-            .route<ListResponse<GetAllSpendingPeriodResponse>>(API_ROUTES.SPENDING_PERIOD.GET_ALL_SPENDING_PERIOD)
+            .route<ListResponse<GetSpendingPeriodResponse>>(API_ROUTES.SPENDING_PERIOD.GET_ALL_SPENDING_PERIOD)
             .query({
                 'queryFilter.offset': 0,
                 'queryFilter.limit': 0,
@@ -28,7 +27,8 @@ export function useInProgressSpendingPeriod() {
             .mapper(toListSpendingPeriods)
             .execute()
 
-        const inProgress = list.items.find(i => isInProgressSpendingPeriodStateType(i.state))
+        const now = new Date()
+        const inProgress = list.items.find(i => i.startDate <= now && i.endDate >= now)
 
         if (!inProgress)
             return undefined
@@ -43,7 +43,7 @@ export function useInProgressSpendingPeriod() {
 
 // Analytic endpoints only support startDate, so the interval covers the whole spending period
 // to get a single bucket from its start date up to now
-export function getSpendingPeriodAnalyticRange(period?: SpendingPeriod | AllSpendingPeriod): SpendingPeriodAnalyticRange {
+export function getSpendingPeriodAnalyticRange(period?: SpendingPeriod): SpendingPeriodAnalyticRange {
     if (period) {
         const now = new Date()
         const effectiveEnd = period.endDate.getTime() < now.getTime() ? period.endDate : now

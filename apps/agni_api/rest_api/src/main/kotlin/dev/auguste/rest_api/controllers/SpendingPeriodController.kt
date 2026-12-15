@@ -9,7 +9,6 @@ import usecases.dto.ListOutput
 import usecases.interfaces.IUseCase
 import usecases.spending_period.dto.CreateSpendingPeriodInput
 import usecases.spending_period.dto.GetAllSpendingPeriodInput
-import usecases.spending_period.dto.GetAllSpendingPeriodOutput
 import usecases.spending_period.dto.GetSpendingPeriodOutput
 import usecases.spending_period.dto.UpdateSpendingPeriodInput
 import jakarta.validation.Valid
@@ -23,6 +22,7 @@ import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
+import usecases.spending_period.GetAllSpendingPeriod
 import java.util.UUID
 
 @RestController
@@ -31,7 +31,7 @@ class SpendingPeriodController(
     val createSpendingPeriodUc: IUseCase<CreateSpendingPeriodInput, CreatedOutput>,
     val updateSpendingPeriodUc: IUseCase<UpdateSpendingPeriodInput, Unit>,
     val getSpendingPeriodUc: IUseCase<UUID, GetSpendingPeriodOutput>,
-    val getAllSpendingPeriodUc: IUseCase<GetAllSpendingPeriodInput, ListOutput<GetAllSpendingPeriodOutput>>,
+    val getAllSpendingPeriodUc: IUseCase<GetAllSpendingPeriodInput, ListOutput<GetSpendingPeriodOutput>>,
     @Qualifier("completeSpendingPeriod") val completeSpendingPeriodUc: IUseCase<UUID, Unit>,
     @Qualifier("deleteSpendingPeriod") val deleteSpendingPeriodUc: IUseCase<UUID, Unit>
 ) {
@@ -63,7 +63,7 @@ class SpendingPeriodController(
     }
 
     @GetMapping
-    suspend fun getAllSpendingPeriods(query: GetAllSpendingPeriodInput): ResponseEntity<ListOutput<GetAllSpendingPeriodOutput>> {
+    suspend fun getAllSpendingPeriods(query: GetAllSpendingPeriodInput): ResponseEntity<ListOutput<GetSpendingPeriodOutput>> {
         return ResponseEntity.ok(getAllSpendingPeriodUc.execute(
             query
         ).getOrThrow())

@@ -7,52 +7,34 @@ import domain.entities.Budget
 import domain.entities.ScheduleInvoice
 import domain.exceptions.NotFoundException
 import domain.entities.SpendingPeriod
+import domain.entities.SpendingPeriodTemplate
 import domain.enums.InvoiceType
 import domain.exceptions.ValidationException
+import domain.value_objects.Scheduler
 import usecases.spending_period.dto.UpdateSpendingPeriodInput
-import domain.value_objects.SpendingPeriodItem
 
 class UpdateSpendingPeriod(
     private val spendingPeriodRepo: IRepository<SpendingPeriod>,
-    private val scheduleInvoiceRepo: IRepository<ScheduleInvoice>,
-    private val budgetRepo: IRepository<Budget>,
+    private val spendingPeriodTemplateRepo: IRepository<SpendingPeriodTemplate>,
     auth: IAuthenticateAdapter
 ): UseCase<UpdateSpendingPeriodInput, Unit>(auth = auth) {
     override suspend fun process(input: UpdateSpendingPeriodInput) {
         val spendPeriod = spendingPeriodRepo.get(input.id) ?: throw NotFoundException.SingleEntity(input.id, "spending_period")
 
-        input.startDate?.let { spendPeriod.startDate = it }
-        input.endDate?.let { spendPeriod.endDate = it }
-        input.savingRateTarget?.let { spendPeriod.savingRateTarget = it }
-        input.state?.let { spendPeriod.state = it }
-        input.scheduleIncomesSelected?.let {
-            val scheduleIncomes = scheduleInvoiceRepo.getManyByIds(input.scheduleIncomesSelected)
-            if (input.scheduleIncomesSelected.size != scheduleIncomes.size)
-                throw NotFoundException.EntitiesByOtherField(mapOf("ids" to input.scheduleIncomesSelected.joinToString()), "schedule_invoice")
+        if (input.spendingPeriodTemplateId != null && input.spendingPeriodTemplateId != spendPeriod.spendingPeriodTemplateId) {
+            val spendPeriodTemp = spendingPeriodTemplateRepo.get(input.id) ?: throw NotFoundException.SingleEntity(input.id, "spending_period_template")
 
-            if (scheduleIncomes.any {it.invoiceType != InvoiceType.INCOME })
-                throw ValidationException.SpendingPeriodIncomeMustBeOnlyScheduleIncome()
-            spendPeriod.scheduleIncomesSelected = it
+            val scheduler = Scheduler(
+                spendPeriodTemp.startDate.atStartOfDay(),
+                spendPeriodTemp.recurrence
+            )
+
+            spendPeriod.spendingPeriodTemplateId = input.spendingPeriodTemplateId
+            spendPeriod.startDate = scheduler.date.toLocalDate()
+            spendPeriod.endDate = scheduler.upgradeDate().toLocalDate()
+
+            if (spendPeriod.hasChanged())
+                spendingPeriodRepo.update(spendPeriod)
         }
-
-        input.scheduleExpensesSelected?.let {
-            val scheduleExpenses = scheduleInvoiceRepo.getManyByIds(input.scheduleExpensesSelected)
-            if (input.scheduleExpensesSelected.size != scheduleExpenses.size)
-                throw NotFoundException.EntitiesByOtherField(mapOf("ids" to input.scheduleExpensesSelected.joinToString()), "schedule_invoice")
-
-            if (scheduleExpenses.any {it.invoiceType == InvoiceType.INCOME })
-                throw ValidationException.SpendingPeriodIncomeMustBeOnlyScheduleExpense()
-
-            spendPeriod.scheduleExpensesSelected = it
-        }
-
-        input.budgetsSelected?.let {
-            if (input.budgetsSelected.size != budgetRepo.getManyByIds(input.budgetsSelected).size)
-                throw NotFoundException.EntitiesByOtherField(mapOf("ids" to input.budgetsSelected.joinToString()), "budget")
-            spendPeriod.budgetsSelected = it
-        }
-
-        if (spendPeriod.hasChanged())
-            spendingPeriodRepo.update(spendPeriod)
     }
 }

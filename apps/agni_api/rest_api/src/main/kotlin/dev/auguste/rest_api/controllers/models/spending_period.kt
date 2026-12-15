@@ -15,38 +15,15 @@ import java.util.UUID
 data class ApiCreateSpendingPeriodModel(
     @field:NotNull("Spending period template id must be defined")
     val spendingPeriodTemplateId: UUID,
-    @field:NotNull("Savings target must be defined")
-    @field:Min(0, "Savings target must be greater than or equal to 0")
-    val savingRateTarget: Double,
-    @field:NotNull("State must be defined")
-    val state: String,
-    val scheduleIncomeSelectedIds: Set<UUID>,
-    val scheduleExpenseSelectedIds: Set<UUID>,
-    val budgetsSelectedIds: Set<UUID>,
-    val wishlistSelectedIds: Set<UUID>
 )
 
 data class ApiUpdateSpendingPeriodModel(
     val spendingPeriodTemplateId: UUID?,
-    val savingRateTarget: Double?,
-    val state: String?,
-    val scheduleIncomesSelected: Set<UUID>?,
-    val scheduleExpensesSelected: Set<UUID>?,
-    val budgetsSelected: Set<UUID>?,
-    val wishlistSelected: Set<UUID>?
 )
 
 fun mapApiCreateSpendingPeriodToSpendingPeriod(request: ApiCreateSpendingPeriodModel): CreateSpendingPeriodInput {
     return CreateSpendingPeriodInput(
         spendingPeriodTemplateId = request.spendingPeriodTemplateId,
-        startDate = LocalDate.now(),
-        endDate = LocalDate.now(),
-        savingRateTarget = request.savingRateTarget,
-        state = SpendingPeriodStateType.fromString(request.state),
-        scheduleIncomesSelected = request.scheduleIncomeSelectedIds,
-        scheduleExpensesSelected = request.scheduleExpenseSelectedIds,
-        budgetsSelected = request.budgetsSelectedIds,
-        wishlistItemSelected = request.wishlistSelectedIds
     )
 }
 
@@ -54,11 +31,5 @@ fun mapApiUpdateSpendingPeriodToSpendingPeriod(id: UUID, request: ApiUpdateSpend
     return UpdateSpendingPeriodInput(
         id = id,
         spendingPeriodTemplateId = request.spendingPeriodTemplateId,
-        savingRateTarget = request.savingRateTarget,
-        state = request.state?.let { SpendingPeriodStateType.fromString(it) },
-        budgetsSelected = request.budgetsSelected,
-        scheduleExpensesSelected = request.scheduleExpensesSelected,
-        scheduleIncomesSelected = request.scheduleIncomesSelected,
-        wishlistItemSelected = request.wishlistSelected,
     )
 }

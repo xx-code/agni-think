@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { getClassSpendingPeriodStateType, getLabelSpendingPeriodStateType, isInProgressSpendingPeriodStateType, SpendingPeriodStateType } from '~/types/constants/spendingPeriod';
-import type { AllSpendingPeriod } from '~/types/ui/spending-period';
+import type { SpendingPeriod } from '~/types/ui/spending-period';
 
 const { period } = defineProps<{
-    period: AllSpendingPeriod
+    period: SpendingPeriod
 }>()
 
 const emit = defineEmits<{
@@ -13,11 +12,11 @@ const emit = defineEmits<{
 }>()
 
 
-const expense = computed(() => period.snapshot.fixExpenses + period.snapshot.variableExpenses + period.snapshot.saving + period.snapshot.budgetExpenses)
+// const expense = computed(() => period.snapshot.fixExpenses + period.snapshot.variableExpenses + period.snapshot.saving + period.snapshot.budgetExpenses)
 
-const expenseRatio = computed(() => {
-    return roundNumber(computePercentage(period.snapshot.income, (expense.value), false))
-})
+// const expenseRatio = computed(() => {
+//     return roundNumber(computePercentage(period.snapshot.income, (expense.value), false))
+// })
 
 
 function getBarColor(percent: number): string {
@@ -50,16 +49,16 @@ function getStatusColor(percent: number): string {
             </div>
 
             <!-- State badge -->
-            <span
+            <!-- <span
                 class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold"
                 :class="getClassSpendingPeriodStateType(period.state)"
             >
                 {{ getLabelSpendingPeriodStateType(period.state) }}
-            </span>
+            </span> -->
         </div>
 
         <!-- Expenses ratio -->
-        <div class="space-y-1.5">
+        <!-- <div class="space-y-1.5">
             <div class="flex justify-between items-center">
                 <span class="text-xs text-gray-500">Dépenses sur revenus</span>
                 <span class="text-xs font-medium text-gray-500">{{ expenseRatio }}%</span>
@@ -71,10 +70,10 @@ function getStatusColor(percent: number): string {
                     :style="{ width: Math.min(expenseRatio, 100) + '%' }"
                 />
             </div>
-        </div>
+        </div> -->
 
         <!-- Key metrics -->
-        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-gray-50">
+        <!-- <div class="grid grid-cols-3 gap-2 pt-2 border-t border-gray-50">
             <div class="text-center">
                 <p class="text-xs text-gray-400 mb-0.5">Revenus</p>
                 <p class="text-sm font-semibold text-gray-700">{{ formatCurrency(period.snapshot.income) }}</p>
@@ -89,10 +88,10 @@ function getStatusColor(percent: number): string {
                 <p class="text-xs text-gray-400 mb-0.5">Montant libre</p>
                 <p class="text-sm font-semibold text-gray-700">{{ formatCurrency((period.freeAmount)) }}</p>
             </div>
-        </div>
+        </div> -->
 
         <!-- Footer -->
-        <div class="flex items-center justify-between">
+        <!-- <div class="flex items-center justify-between">
             <div class="flex items-center gap-1.5 text-xs text-gray-400">
                 <UIcon name="i-lucide-target" class="w-3.5 h-3.5" />
                 <span>{{ period.savingRateTarget }}% d'épargne · {{ period.wishlistItems.length }} achats</span>
@@ -107,7 +106,6 @@ function getStatusColor(percent: number): string {
                     @click="emit('update', period.id)"
                 />
                 <UButton
-                    v-if="isInProgressSpendingPeriodStateType(period.state)"
                     variant="ghost"
                     color="success"
                     icon="i-lucide-check"
@@ -122,6 +120,6 @@ function getStatusColor(percent: number): string {
                     @click="emit('open', period.id)"
                 />
             </div>
-        </div>
+        </div> -->
     </UiCard>
 </template>

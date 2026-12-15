@@ -9,11 +9,9 @@ import type { ListResponse } from '~/types/api'
 import type { GetAnnualOutlookResponse, GetBudgetingRuleRequest, GetBudgetingRuleResponse } from '~/types/api/analytics'
 import type { GetCategoryResponse } from '~/types/api/category'
 import type { GetProfileResponse } from '~/types/api/profile'
-import type { GetAllSpendingPeriodResponse } from '~/types/api/spending-period'
-import type { AllSpendingPeriod } from '~/types/ui/spending-period'
 import { periodOptions } from '~/utils/constant'
 import { toListSpendingPeriods } from '~/mappers/spending-period'
-import { getLabelSpendingPeriodStateType, SpendingPeriodStateType } from '~/types/constants/spendingPeriod'
+import type { GetSpendingPeriod, SpendingPeriod } from '~/types/ui/spending-period'
 
 const DAY_IN_MS = 86400000
 
@@ -71,7 +69,7 @@ const spendingPeriodId = ref<string | undefined>(undefined)
 
 const { data: spendingPeriods } = await useAsyncData('analytics+spending-periods', async () => {
   const res = await ApiLinkBuilder
-    .route<ListResponse<GetAllSpendingPeriodResponse>>(API_ROUTES.SPENDING_PERIOD.GET_ALL_SPENDING_PERIOD)
+    .route<ListResponse<GetSpendingPeriod>>(API_ROUTES.SPENDING_PERIOD.GET_ALL_SPENDING_PERIOD)
     .query({
       'queryFilter.offset': 0,
       'queryFilter.limit': 0,
@@ -86,13 +84,13 @@ const { data: spendingPeriods } = await useAsyncData('analytics+spending-periods
 })
 
 // A draft has no real spending behind it, so it cannot produce a meaningful rule
-const selectableSpendingPeriods = computed<AllSpendingPeriod[]>(() =>
-  (spendingPeriods.value ?? []).filter(i => i.state !== SpendingPeriodStateType.Draft)
+const selectableSpendingPeriods = computed<SpendingPeriod[]>(() =>
+  (spendingPeriods.value ?? [])
 )
 
 const spendingPeriodItems = computed(() =>
   selectableSpendingPeriods.value.map(period => ({
-    label: `${formatDate(period.startDate)} → ${formatDate(period.endDate)} · ${getLabelSpendingPeriodStateType(period.state)}`,
+    label: `${formatDate(period.startDate)} → ${formatDate(period.endDate)}`,
     value: period.id
   }))
 )
