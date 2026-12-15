@@ -28,7 +28,6 @@ import usecases.spending_period.dto.CreateSpendingPeriodInput
 import usecases.spending_period.dto.ForcastSpendingPeriodInput
 import usecases.spending_period.dto.ForcastSpendingPeriodOutput
 import usecases.spending_period.dto.GetAllSpendingPeriodInput
-import usecases.spending_period.dto.GetAllSpendingPeriodOutput
 import usecases.spending_period.dto.GetSpendingPeriodOutput
 import usecases.spending_period.dto.UpdateSpendingPeriodInput
 import org.springframework.context.annotation.Bean
@@ -51,35 +50,29 @@ class SpendingPeriodConfig {
             spendingPeriodRepo = spendingPeriodRepo,
             spendingPeriodTemplateRepo = spendingPeriodTemplateRepo,
             auth = auth,
-            scheduleInvoiceRepo = scheduleInvoiceRepo,
-            budgetRepo = budgetRepo
         )
     }
 
     @Bean
     fun updateSpendingPeriod(
         spendingPeriodRepo: IRepository<SpendingPeriod>,
-        scheduleInvoiceRepo: IRepository<ScheduleInvoice>,
-        budgetRepo: IRepository<Budget>,
+        spPdTmpRepo: IRepository<SpendingPeriodTemplate>,
         auth: IAuthenticateAdapter
     ): UseCase<UpdateSpendingPeriodInput, Unit> {
         return UpdateSpendingPeriod(
             spendingPeriodRepo = spendingPeriodRepo,
+            spendingPeriodTemplateRepo = spPdTmpRepo,
             auth = auth,
-            scheduleInvoiceRepo = scheduleInvoiceRepo,
-            budgetRepo = budgetRepo
         )
     }
 
     @Bean
     fun getSpendingPeriod(
         spendingPeriodRepo: IRepository<SpendingPeriod>,
-        forcastSpendingPeriod: IUseCase<ForcastSpendingPeriodInput, ForcastSpendingPeriodOutput>,
         auth: IAuthenticateAdapter
     ): UseCase<UUID, GetSpendingPeriodOutput> {
         return GetSpendingPeriod(
             spendingPeriodRepo = spendingPeriodRepo,
-            forcastSpendingPeriod = forcastSpendingPeriod,
             auth = auth
         )
     }
@@ -114,7 +107,7 @@ class SpendingPeriodConfig {
     fun getAllSpendingPeriod(
         spendingPeriodRepo: IRepository<SpendingPeriod>,
         auth: IAuthenticateAdapter
-    ): UseCase<GetAllSpendingPeriodInput, ListOutput<GetAllSpendingPeriodOutput>> {
+    ): UseCase<GetAllSpendingPeriodInput, ListOutput<GetSpendingPeriodOutput>> {
         return GetAllSpendingPeriod(
             spendingPeriodRepo = spendingPeriodRepo,
             auth = auth
@@ -136,13 +129,11 @@ class SpendingPeriodConfig {
     fun completeSpendingPeriod(
         spendingPeriodRepo: IRepository<SpendingPeriod>,
         spendingPeriodTemplateRepo: IRepository<SpendingPeriodTemplate>,
-        forcastSpendingPeriod: IUseCase<ForcastSpendingPeriodInput, ForcastSpendingPeriodOutput>,
         auth: IAuthenticateAdapter
     ): UseCase<UUID, Unit> {
         return CompleteSpendingPeriod(
             spendingPeriodRepo = spendingPeriodRepo,
             spendingPeriodTemplateRepo = spendingPeriodTemplateRepo,
-            forcastSpendingPeriod = forcastSpendingPeriod,
             auth = auth
         )
     }

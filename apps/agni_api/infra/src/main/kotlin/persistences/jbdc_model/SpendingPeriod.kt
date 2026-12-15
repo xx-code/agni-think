@@ -27,18 +27,6 @@ data class JdbcSpendingPeriodModel(
     val startDate: LocalDate,
     @Column("end_date")
     val endDate: LocalDate,
-
-    val closeBalance: Double,
-
-    val savingRateTarget: Double,
-    val state: String,
-    val forcastSnapshot: String,
-
-    val scheduleIncomesSelected: String,
-    val scheduleExpensesSelected: String,
-    val budgetsSelected: String,
-    val wishlistItemSelected: String,
-
     @Column("created_date")
     var createdDate: LocalDateTime,
     @Column("updated_date")
@@ -76,26 +64,12 @@ class JdbcSpendingPeriodMapper(
 
 
     override fun toDomain(model: JdbcSpendingPeriodModel): SpendingPeriod {
-        val snapshotJson = objectMapper.readValue<Map<String, Any>>(model.forcastSnapshot)
-        val scheduleExpensesSelectedIds: Set<UUID> = parseUuidSet(model.scheduleExpensesSelected)
-        val scheduleIncomeSelectedIds: Set<UUID> = parseUuidSet(model.scheduleIncomesSelected)
-        val budgetsSelectedIds: Set<UUID> = parseUuidSet(model.budgetsSelected)
-        val wishlistItemIds: Set<UUID> = parseUuidSet(model.wishlistItemSelected)
-
         val entity = SpendingPeriod(
             id = model.spendingPeriodId,
             userId = model.userId,
             spendingPeriodTemplateId = model.spendingPeriodTemplateId,
             startDate = model.startDate,
-            endDate = model.endDate,
-            closeBalance = model.closeBalance,
-            savingRateTarget = model.savingRateTarget,
-            state = SpendingPeriodStateType.fromString(model.state),
-            snapshot = SnapshotForcastSpendingPeriod.fromMap(snapshotJson),
-            scheduleIncomesSelected = scheduleIncomeSelectedIds,
-            scheduleExpensesSelected = scheduleExpensesSelectedIds,
-            budgetsSelected = budgetsSelectedIds,
-            wishlistItemSelected = wishlistItemIds
+            endDate = model.endDate
         )
         entity.initDate(model.createdDate, model.updatedDate)
 
@@ -109,16 +83,8 @@ class JdbcSpendingPeriodMapper(
             spendingPeriodTemplateId = entity.spendingPeriodTemplateId,
             startDate = entity.startDate,
             endDate = entity.endDate,
-            savingRateTarget = entity.savingRateTarget,
-            state = entity.state.value,
-            closeBalance = entity.closedBalance,
             createdDate = entity.createdAt,
-            updatedDate = entity.updatedAt,
-            forcastSnapshot = objectMapper.writeValueAsString(entity.snapshot.toMap()),
-            scheduleIncomesSelected = objectMapper.writeValueAsString(entity.scheduleIncomesSelected.map { it.toString() }),
-            scheduleExpensesSelected = objectMapper.writeValueAsString(entity.scheduleExpensesSelected.map { it.toString() }),
-            budgetsSelected = objectMapper.writeValueAsString(entity.budgetsSelected.map { it.toString() }),
-            wishlistItemSelected = objectMapper.writeValueAsString(entity.wishlistItemSelected.map { it.toString() })
+            updatedDate = entity.updatedAt
         )
     }
 
@@ -126,22 +92,8 @@ class JdbcSpendingPeriodMapper(
         "id" to "spending_period_id",
         "userId" to "user_id",
         "spendingPeriodTemplateId" to "spending_period_template_id",
-        "closeBalance" to "close_balance",
-        "savingRateTarget" to "saving_rate_target",
-        "state" to "state",
         "startDate" to "start_date",
         "endDate" to "end_date",
-
-        "scheduleIncomesSelected" to "schedule_incomes_selected",
-        "scheduleExpensesSelected" to "schedule_expenses_selected",
-        "budgetsSelected" to "budgets_selected",
-        "wishlistItemSelected" to "wishlist_item_selected",
-
-        "snapshot.income" to "forcast_snapshot->>'income'",
-        "snapshot.fixExpenses" to "forcast_snapshot->>'fixedExpenses'",
-        "snapshot.variableExpenses" to "forcast_snapshot->>'variableExpenses'",
-        "snapshot.budgetExpenses" to "forcast_snapshot->>'budgetExpenses'",
-        "snapshot.saving" to "forcast_snapshot->>'saving'",
 
         "createdDate" to "created_date",
         "createdAt" to "created_at",
@@ -152,7 +104,7 @@ class JdbcSpendingPeriodMapper(
     override fun getTableName(): String = "spending_periods"
 
     override fun getSortField(): Set<String> {
-        return setOf("state", "startDate", "endDate", "createdDate", "updatedDate", "createdAt", "updatedAt")
+        return setOf("startDate", "endDate", "createdDate", "updatedDate", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcSpendingPeriodModel> = JdbcSpendingPeriodModel::class.java

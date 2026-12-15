@@ -8,15 +8,13 @@ import adapters.repositories.QueryComparator
 import domain.entities.SpendingPeriod
 import usecases.dto.ListOutput
 import usecases.spending_period.dto.GetAllSpendingPeriodInput
-import usecases.spending_period.dto.GetAllSpendingPeriodOutput
-import usecases.spending_period.dto.SpendingPeriodItemOutput
-import usecases.spending_period.dto.SpendingPeriodSnapShotOutput
+import usecases.spending_period.dto.GetSpendingPeriodOutput
 
 class GetAllSpendingPeriod(
     private val spendingPeriodRepo: IRepository<SpendingPeriod>,
     auth: IAuthenticateAdapter
-): UseCase<GetAllSpendingPeriodInput, ListOutput<GetAllSpendingPeriodOutput>>(auth = auth) {
-    override suspend fun process(input: GetAllSpendingPeriodInput): ListOutput<GetAllSpendingPeriodOutput> {
+): UseCase<GetAllSpendingPeriodInput, ListOutput<GetSpendingPeriodOutput>>(auth = auth) {
+    override suspend fun process(input: GetAllSpendingPeriodInput): ListOutput<GetSpendingPeriodOutput> {
         val currentUser = getCurrentUser()
         val condition = QueryExtendBuilder<SpendingPeriod>()
             .addCondition("userId", QueryComparator.Equal, currentUser.id)
@@ -30,22 +28,11 @@ class GetAllSpendingPeriod(
 
         return ListOutput(
             items = spendingPeriods.items.map {
-                GetAllSpendingPeriodOutput(
+                GetSpendingPeriodOutput(
                     id = it.id,
                     spendingPeriodTemplateId = it.spendingPeriodTemplateId,
                     startDate = it.startDate,
-                    endDate = it.endDate,
-                    savingRateTarget = it.savingRateTarget,
-                    freeAmount = it.closedBalance,
-                    state = it.state,
-                    snapshot = SpendingPeriodSnapShotOutput(
-                        income = it.snapshot.income,
-                        fixExpenses = it.snapshot.fixExpenses,
-                        variableExpenses = it.snapshot.variableExpenses,
-                        budgetExpenses = it.snapshot.budgetExpenses,
-                        saving = it.snapshot.saving
-                    ),
-                    wishlistItems = listOf(),
+                    endDate = it.endDate
                 )
             },
             total = spendingPeriods.total

@@ -22,7 +22,7 @@ const items: NavigationMenuItem[][] = [
         },
         {
             label: 'Analyse',
-            icon: 'i-lucide-landmark',
+            icon: 'i-lucide-chart-candlestick',
             to: '/analytics'
         },
         {

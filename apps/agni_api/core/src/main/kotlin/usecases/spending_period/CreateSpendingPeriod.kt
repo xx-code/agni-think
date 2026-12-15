@@ -20,8 +20,6 @@ import kotlin.collections.map
 class CreateSpendingPeriod(
     private val spendingPeriodRepo: IRepository<SpendingPeriod>,
     private val spendingPeriodTemplateRepo: IRepository<SpendingPeriodTemplate>,
-    private val scheduleInvoiceRepo: IRepository<ScheduleInvoice>,
-    private val budgetRepo: IRepository<Budget>,
     auth: IAuthenticateAdapter
 ): UseCase<CreateSpendingPeriodInput, CreatedOutput>(auth = auth) {
     override suspend fun process(input: CreateSpendingPeriodInput): CreatedOutput {
@@ -32,47 +30,11 @@ class CreateSpendingPeriod(
             template.recurrence
         )
 
-        if (input.scheduleIncomesSelected.isNotEmpty()) {
-            val scheduleIncomes = scheduleInvoiceRepo.getManyByIds(input.scheduleIncomesSelected)
-            if (input.scheduleIncomesSelected.size != scheduleIncomes.size)
-                throw NotFoundException.EntitiesByOtherField(mapOf("ids" to input.scheduleIncomesSelected.joinToString()), "schedule_invoice")
-
-            if (scheduleIncomes.any {it.invoiceType != InvoiceType.INCOME })
-                throw ValidationException.SpendingPeriodIncomeMustBeOnlyScheduleIncome()
-        }
-
-        if (input.scheduleExpensesSelected.isNotEmpty()) {
-            val scheduleExpenses = scheduleInvoiceRepo.getManyByIds(input.scheduleExpensesSelected)
-            if (input.scheduleExpensesSelected.size != scheduleExpenses.size)
-                throw NotFoundException.EntitiesByOtherField(mapOf("ids" to input.scheduleExpensesSelected.joinToString()), "schedule_invoice")
-
-            if (scheduleExpenses.any {it.invoiceType == InvoiceType.INCOME })
-                throw ValidationException.SpendingPeriodIncomeMustBeOnlyScheduleExpense()
-        }
-
-        if (input.budgetsSelected.isNotEmpty()) {
-            if (input.budgetsSelected.size != budgetRepo.getManyByIds(input.budgetsSelected).size)
-                throw NotFoundException.EntitiesByOtherField(mapOf("ids" to input.budgetsSelected.joinToString()), "budget")
-        }
-
         val newSpendingPeriod = SpendingPeriod(
             userId = template.userId,
             spendingPeriodTemplateId = input.spendingPeriodTemplateId,
             startDate = template.startDate,
             endDate = scheduler.upgradeDate().toLocalDate(),
-            savingRateTarget = input.savingRateTarget,
-            state = input.state,
-            scheduleIncomesSelected = input.scheduleIncomesSelected,
-            scheduleExpensesSelected = input.scheduleExpensesSelected,
-            budgetsSelected = input.budgetsSelected,
-            wishlistItemSelected = input.wishlistItemSelected,
-            snapshot = SnapshotForcastSpendingPeriod(
-                income = 0.0,
-                fixExpenses = 0.0,
-                variableExpenses = 0.0,
-                budgetExpenses = 0.0,
-                saving = 0.0
-            )
         )
 
         spendingPeriodRepo.create(newSpendingPeriod)

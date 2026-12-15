@@ -32,6 +32,7 @@ import domain.enums.ScheduleInvoiceModuleLinkerType
 import java.math.BigDecimal
 import java.math.RoundingMode
 
+// Obsolete
 class ForcastSpendingPeriod(
     private val scheduleInvoiceRepo: IRepository<ScheduleInvoice>,
     private val budgetRepo: IRepository<Budget>,
