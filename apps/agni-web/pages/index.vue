@@ -6,7 +6,7 @@ import { ModalEditAccount, SlideOverQuickInvoicesView } from "#components";
 import { accountWithDetailResponseToAccountWithDetail, listAccountsResponseToListAccountWithDetail, toAccountBalance } from "~/mappers/account";
 import { savingAnalyticResponseToSavingAnalytic } from "~/mappers/analytics";
 import { goalResponseToGoal, goalToFundGoalCards } from "~/mappers/goal";
-import { AccountType, getOrderAccountType } from "~/types/constants/account";
+import { AccountType } from "~/types/constants/account";
 import type { ListResponse } from "~/types/api";
 import type { AccountQueryFilter, GetAccountWithDetailResponse } from "~/types/api/account";
 import type { GetSavingAnalysticResponse, GetSpendCategoryResponse } from "~/types/api/analytics";
@@ -16,10 +16,8 @@ import { ApiLinkBuilder } from "~/utils/ApiLinkBuilder";
 import { API_ROUTES } from "~/shared/routes";
 import type { TotalBalanceBufferIndicator } from "~/types/ui/overview";
 import { getBalanceBufferLevel } from "~/utils/getBalanceBufferLevel";
-import { useInfiniteScroll } from "@vueuse/core";
 import useLazyInifinteScroll from "~/composables/ui/useLazyInfiniteScroll";
 import type { SpendingPeriod } from "~/types/ui/spending-period";
-import { data } from "happy-dom/lib/PropertySymbol";
 
 const isKpiLoading = ref(false)
 const isLoadingTopSpend = ref(false)
