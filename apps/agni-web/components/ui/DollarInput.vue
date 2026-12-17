@@ -18,10 +18,8 @@ const amountText = computed({
         Math.max(model.value ?? 0, 0)
         .toLocaleString('en-US', { maximumFractionDigits: 0 }),
     set: (value: string) => {
-        if (!model.value) return
-
         const digits = String(value).replace(/\D/g, '')
-        model.value = Number(digits)
+        model.value = digits === '' ? 0 : Number(digits)
     }
 })
 

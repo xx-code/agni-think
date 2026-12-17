@@ -13,13 +13,6 @@ const model = defineModel<{
     amount: number
     maxAmount: number
 }>()
-
-
-function clampAmount() {
-    if (!model.value) return
-
-    model.value.amount = Math.min(model.value.amount, model.value.maxAmount)
-}
 </script>
 
 <template>
@@ -37,12 +30,12 @@ function clampAmount() {
             />
 
             <UiDollarInput 
-                v-model="model.maxAmount"
+                v-model="model.amount"
                 :is-editable="maxEditable"
                 class="w-35 shrink-0"
-                :aria-label="`maxAmount-${label}`"
-                @change="clampAmount"
+                :aria-label="`amount-${label}`"
             />
+
         </div>
     </div>
 </template>
