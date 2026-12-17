@@ -70,7 +70,7 @@ jobs:
           cache: gradle
 
       - name: Build API
-        run: ./gradlew assemble
+        run: bash ./gradlew assemble
 
       - name: Run API tests
-        run: ./gradlew test
+        run: bash ./gradlew test
