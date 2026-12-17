@@ -7,7 +7,6 @@ import usecases.analystics.dto.GetBudgetingRuleAnalyticInput
 import usecases.analystics.dto.GetSavingAnalyticInput
 import usecases.analystics.dto.GetSpendByCategoryInput
 import usecases.analystics.dto.SavingAdditionalIncomeInput
-import usecases.analystics.dto.WantItemOutput
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
@@ -108,22 +107,6 @@ data class BudgetingRuleAnalyticModel(
     }
 }
 
-data class ForecastWantItemModel(
-    @field:McpToolParam(
-        description = "Human-readable name of the optional purchase or expense to evaluate, for example \"New laptop\".",
-    )
-    val description: String,
-
-    @field:McpToolParam(
-        description = "Cost of the item in the account currency. Must be greater than or equal to 0.",
-    )
-    val amount: Double,
-) {
-    fun toDomain(): WantItemOutput {
-        return WantItemOutput(description = description, amount = amount)
-    }
-}
-
 data class ForecastSavingAdditionalIncomeModel(
     @field:McpToolParam(
         description = "UUID of the saving account that receives the additional income.",
@@ -150,12 +133,6 @@ data class ForecastSpendingModel(
         description = "Last day of the forecast window in ISO-8601 date format, for example \"2026-11-30\".",
     )
     val endDate: LocalDate,
-
-    @field:McpToolParam(
-        description = "Optional purchases to test against the remaining budget. Send an empty list to only forecast income and expenses.",
-        required = false,
-    )
-    val wantItems: List<ForecastWantItemModel> = emptyList(),
 
     @field:McpToolParam(
         description = "Optional extra income to add to saving accounts during the forecast. Send an empty list when not applicable.",
@@ -185,7 +162,6 @@ data class ForecastSpendingModel(
         return ForcastSpendingInput(
             startDate = startDate,
             endDate = endDate,
-            wantItems = wantItems.map { it.toDomain() },
             savingAdditionalIncome = savingAdditionalIncome.map { it.toDomain() },
             budgetIds = budgetIds,
             overrideAccountsBalance = overrideAccountsBalance,
