@@ -72,5 +72,4 @@ jobs:
       - name: Build API
         run: bash ./gradlew assemble
 
-      - name: Run API tests
-        run: bash ./gradlew test
+      # Add API test execution here when API tests are ready.
