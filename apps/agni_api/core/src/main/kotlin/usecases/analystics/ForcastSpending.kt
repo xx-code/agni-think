@@ -233,20 +233,21 @@ class ForcastSpending(
                     budget.isArchived) {
                     continue
                 }
-                val spend = getBalance.processDirect(GetBalanceInput(
-                    userId = budget.userId,
-                    startDate = startDate.atStartOfDay(),
-                    endDate = endDate.atStartOfDay(),
-                    budgetIds = setOf(budget.id)
-                )).spend
-
-                val currentBalance = abs(spend)
 
                 val debutCountDate = if (budget.scheduler.date.toLocalDate() >= startDate) {
                     startDate
                 } else {
                     budget.scheduler.date.toLocalDate()
                 }
+
+                val spend = getBalance.processDirect(GetBalanceInput(
+                    userId = budget.userId,
+                    startDate = budget.scheduler.downgradeDate(),
+                    endDate = endDate.atStartOfDay(),
+                    budgetIds = setOf(budget.id)
+                )).spend
+
+                val currentBalance = abs(spend)
 
                 val numberOfDayBudget = ChronoUnit.DAYS.between(debutCountDate, endDate).toDouble()
                 val repeater = budget.scheduler.repeater
@@ -264,12 +265,14 @@ class ForcastSpending(
                     budget.target
                 }
 
+                val remaining = (target - currentBalance).coerceAtLeast(0.0)
+
                 totals.add(ForcastBudget(
                     budgetId = budget.id,
                     title = budget.title,
                     target = target,
                     balance = currentBalance,
-                    remaining = (target - currentBalance)
+                    remaining = remaining
                 ))
             }
 

@@ -158,7 +158,7 @@ const adjustedSpending = computed<ForcastSpending | undefined>(() => {
         budgetExpenses: toItems(adjustments.budgetExpenses),
         contributions: toItems(adjustments.contributions),
         expectedIncome: roundNumber(income.value),
-        totalExpectedIncome: roundNumber(income.value),
+        totalExpectedIncome: roundNumber(income.value) + roundNumber(balance.value),
         expectedFixExpense: roundNumber(fixed),
         expectedVariableExpense: roundNumber(variable),
         expectedPlanFreezeExpense: roundNumber(freeze),
@@ -173,7 +173,7 @@ const adjustedSpending = computed<ForcastSpending | undefined>(() => {
 const adjustedPercentage = computed<AdjustedPrecentage>(() => {
     const spending = adjustedSpending.value
     const percentage = (amount = 0) =>
-        spending?.expectedIncome ? computePercentage(spending.expectedIncome, amount) : 0
+        spending?.totalExpectedIncome ? computePercentage(spending.totalExpectedIncome, amount) : 0
 
     return {
         fixSpend: percentage(spending?.expectedFixExpense),
