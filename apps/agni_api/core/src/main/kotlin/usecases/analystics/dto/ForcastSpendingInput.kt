@@ -11,9 +11,9 @@ data class SavingAdditionalIncomeInput(
 data class ForcastSpendingInput(
     val startDate: LocalDate,
     val endDate: LocalDate,
-    val wantItems: List<WantItemOutput>,
     val savingAdditionalIncome: List<SavingAdditionalIncomeInput>,
     val budgetIds: List<UUID>,
+    val computeWithContributions: Boolean = false,
     val overrideAccountsBalance: Double? = null,
     val savingRate: Double? = null,
 )

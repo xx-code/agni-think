@@ -63,19 +63,19 @@ async function runForecast() {
     errorMessage.value = undefined
     isLoading.value = true
     try {
-        result.value = await ApiLinkBuilder
-            .route<ForcastSpendingResponse>(API_ROUTES.ANALYTICS.FORCAST_SPENDING)
-            .body({
-                startDate: startDate.value.toDate(getLocalTimeZone()).toISOString(),
-                endDate: endDate.value.toDate(getLocalTimeZone()).toISOString(),
-                wantItems: wantItems.map(i => ({ ...i })),
-                savingAdditionalIncome: savingAdditionalIncome.map(i => ({ ...i })),
-                overrideAccountsBalance: overrideAccountsBalance.value,
-                savingRate: savingRate.value,
-                budgetIds: addBudgets.value
-            } as ForcastSpendingRequest)
-            .mapper(forcastSpendingResponseToForcastSpending)
-            .execute()
+        // result.value = await ApiLinkBuilder
+        //     .route<ForcastSpendingResponse>(API_ROUTES.ANALYTICS.FORCAST_SPENDING)
+        //     .body({
+        //         startDate: startDate.value.toDate(getLocalTimeZone()).toISOString(),
+        //         endDate: endDate.value.toDate(getLocalTimeZone()).toISOString(),
+        //         wantItems: wantItems.map(i => ({ ...i })),
+        //         savingAdditionalIncome: savingAdditionalIncome.map(i => ({ ...i })),
+        //         overrideAccountsBalance: overrideAccountsBalance.value,
+        //         savingRate: savingRate.value,
+        //         budgetIds: addBudgets.value
+        //     } as ForcastSpendingRequest)
+        //     .mapper(forcastSpendingResponseToForcastSpending)
+        //     .execute()
         step.value = 'results'
     } catch(err: any) {
         errorMessage.value = 'La simulation a échoué. Réessayez. Erreur: ' + (err.message  ?? "")
@@ -275,7 +275,7 @@ function reset() {
                     </div>
                 </div>
 
-                <template v-if="result.itemsApproved.length > 0 || result.itemsRejected.length > 0">
+                <!-- <template v-if="result.itemsApproved.length > 0 || result.itemsRejected.length > 0">
                     <USeparator />
                     <div class="space-y-3">
                         <div v-if="result.itemsApproved.length > 0">
@@ -295,7 +295,7 @@ function reset() {
                             </div>
                         </div>
                     </div>
-                </template>
+                </template> -->
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-default">
                     <UButton label="Nouvelle simulation" variant="outline" color="neutral" @click="() => {step = 'form'}" />

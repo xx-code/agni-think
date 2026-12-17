@@ -7,12 +7,13 @@ import org.springframework.ai.mcp.annotation.McpToolParam
 import org.springframework.stereotype.Component
 import usecases.dto.ListOutput
 import usecases.interfaces.IUseCase
+import usecases.spending_period.GetSpendingPeriod
 import usecases.spending_period.dto.GetAllSpendingPeriodInput
-import usecases.spending_period.dto.GetAllSpendingPeriodOutput
+import usecases.spending_period.dto.GetSpendingPeriodOutput
 
 @Component
 class SpendingPeriodController(
-    private val getAllSpendingPeriodUseCase: IUseCase<GetAllSpendingPeriodInput, ListOutput<GetAllSpendingPeriodOutput>>,
+    private val getAllSpendingPeriodUseCase: IUseCase<GetAllSpendingPeriodInput, ListOutput<GetSpendingPeriodOutput>>,
 ) {
 
     @McpTool(
@@ -29,7 +30,7 @@ class SpendingPeriodController(
     fun getAllSpendingPeriods(
         @McpToolParam(description = "Search options: pagination, optional template filter and optional state filter.")
         input: SpendingPeriodSearchModel,
-    ): ListOutput<GetAllSpendingPeriodOutput> {
+    ): ListOutput<GetSpendingPeriodOutput> {
         return runBlocking { getAllSpendingPeriodUseCase.execute(input.toDomain()).getOrThrow() }
     }
 }

@@ -1,3 +1,5 @@
+import { CalendarDate } from "@internationalized/date"
+
 export function formatDate(date: Date): string {
 
     return date.toLocaleString('fr-Fr', {
@@ -13,4 +15,8 @@ export function getDaysRemaining(dueDate: Date | string): number {
   const today = new Date()
   const diffTime = date.getTime() - today.getTime()
   return Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+}
+
+export function dateToCalendarDate(date: Date): CalendarDate {
+    return new CalendarDate(date.getFullYear(), date.getMonth() + 1, date.getDate())
 }
