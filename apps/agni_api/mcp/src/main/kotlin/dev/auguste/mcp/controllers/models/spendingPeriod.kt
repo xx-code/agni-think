@@ -92,14 +92,6 @@ data class CreateSpendingPeriodModel(
     fun toDomain(): CreateSpendingPeriodInput {
         return CreateSpendingPeriodInput(
             spendingPeriodTemplateId = spendingPeriodTemplateId,
-            startDate = startDate,
-            endDate = endDate,
-            savingRateTarget = savingRateTarget,
-            state = SpendingPeriodStateType.fromString(state),
-            scheduleIncomesSelected = scheduleIncomeSelectedIds,
-            scheduleExpensesSelected = scheduleExpenseSelectedIds,
-            budgetsSelected = budgetsSelectedIds,
-            wishlistItemSelected = wishlistSelectedIds,
         )
     }
 }
@@ -163,14 +155,6 @@ data class UpdateSpendingPeriodModel(
         return UpdateSpendingPeriodInput(
             id = spendingPeriodId,
             spendingPeriodTemplateId = spendingPeriodTemplateId,
-            startDate = startDate,
-            endDate = endDate,
-            savingRateTarget = savingRateTarget,
-            state = state?.let { SpendingPeriodStateType.fromString(it) },
-            scheduleIncomesSelected = scheduleIncomesSelected,
-            scheduleExpensesSelected = scheduleExpensesSelected,
-            budgetsSelected = budgetsSelected,
-            wishlistItemSelected = wishlistSelected,
         )
     }
 }
