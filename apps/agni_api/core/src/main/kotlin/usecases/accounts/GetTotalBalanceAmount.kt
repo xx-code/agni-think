@@ -74,7 +74,6 @@ class GetTotalBalanceAmount(
         val resForcast = forcastSpending.processDirect(ForcastSpendingInput(
             startDate = LocalDate.now(),
             endDate = endDate,
-            wantItems = listOf(),
             savingAdditionalIncome = listOf(),
             budgetIds = listOf(),
             overrideAccountsBalance = totalBalanceAmount,

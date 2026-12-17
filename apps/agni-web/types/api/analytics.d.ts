@@ -111,14 +111,15 @@ export type GetScheduleInvoiceSummaryResponse = {
 export type ForcastSpendingRequest = {
     startDate: string
     endDate: string
-    wantItems: {description: string, amount: number}[],
-    savingAdditionalIncome: {savingAccountId: string, amount: number}[],
-    overrideAccountsBalance?: number,
+    computeWithContributions: boolean
+    savingAdditionalIncome: {savingAccountId: string, amount: number}[]
+    overrideAccountsBalance?: number
     savingRate? :number
     budgetIds: string[]
 }
 
 export type ForcastSpendingResponse = {
+    currentBalance: number
     remainAmount: number
     totalExpectedIncome: number
     totalExpectedExpense: number
@@ -128,8 +129,13 @@ export type ForcastSpendingResponse = {
     expectedPlanFreezeExpense: number
     expectedBudgetExpense: number
     expectedSaving: number
-    itemsApproved: {description: string, amount: number}[],
-    itemsRejected: {description: string, amount: number}[]
+    expectedContribution: number
+    incomes: {description: string, amount: number}[],
+    fixExpenses: {description: string, amount: number}[]
+    variableExpenses: {description: string, amount: number}[]
+    freezeExpenses: {description: string, amount: number}[]
+    contributions: {description: string, amount: number}[]
+    budgetExpenses: {description: string, amount: number}[]
 }
 
 type GetSpendTagResponse = {

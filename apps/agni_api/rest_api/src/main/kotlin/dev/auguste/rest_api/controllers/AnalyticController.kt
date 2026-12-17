@@ -32,7 +32,6 @@ import usecases.analystics.dto.GetSpendByCategoryOutput
 import usecases.analystics.dto.GetSpendByTagInput
 import usecases.analystics.dto.GetSpendByTagOutput
 import usecases.analystics.dto.SavingAdditionalIncomeInput
-import usecases.analystics.dto.WantItemOutput
 import usecases.interfaces.IUseCase
 import jakarta.validation.Valid
 import org.springframework.http.ResponseEntity
@@ -179,12 +178,6 @@ class AnalyticController(
             input = ForcastSpendingInput(
                 startDate = input.startDate,
                 endDate = input.endDate,
-                wantItems = input.wantItems.map {
-                    WantItemOutput(
-                        description = it.description,
-                        amount = it.amount
-                    )
-                },
                 savingAdditionalIncome = input.savingAdditionalIncome.map {
                     SavingAdditionalIncomeInput(
                         savingAccountId = it.savingAccountId,
@@ -192,6 +185,7 @@ class AnalyticController(
                     )
                 },
                 overrideAccountsBalance = input.overrideAccountsBalance,
+                computeWithContributions = input.computeWithContributions,
                 budgetIds = input.budgetIds,
                 savingRate = input.savingRate
             )
