@@ -42,13 +42,18 @@ class ForcastSpending(
     private val getBalance: IUseCase<GetBalanceInput, GetBalanceOutput>,
     auth: IAuthenticateAdapter
 ): UseCase<ForcastSpendingInput, ForcastSpendingOutput>(auth = auth) {
+
+    private data class ForecastSchedule(
+        val description: String,
+        val total: Double
+    )
+
     override suspend fun process(input: ForcastSpendingInput): ForcastSpendingOutput {
         val currentUser = getCurrentUser()
-        var currentBalance = 0.0
         val accountCondition = QueryExtendBuilder<Account>()
             .addCondition("userId", QueryComparator.Equal, currentUser.id)
         val accounts = accountRepo.getAll(QueryFilter.queryAll(), accountCondition)
-        currentBalance = input.overrideAccountsBalance ?: getCurrentBalance(accounts.items)
+        var currentBalance = input.overrideAccountsBalance ?: getCurrentBalance(accounts.items)
 
         val budgets = budgetRepo.getManyByIds(input.budgetIds.toSet())
 
@@ -70,16 +75,20 @@ class ForcastSpending(
         val fundsById = funds.associateBy { it.id }
 
         val scheduleIncomes = scheduleInvoices.items.filter { it.invoiceType == InvoiceType.INCOME }
-        val income = getScheduleTotal(scheduleIncomes, fundsById, provisionsById, input.startDate, input.endDate)
+        val incomeItems = getScheduleTotal(scheduleIncomes, fundsById, provisionsById, input.startDate, input.endDate)
+        val income = incomeItems.sumOf { it.total }
 
         val scheduleFix = scheduleInvoices.items.filter { it.invoiceType == InvoiceType.FIXED_COST && it.type == ScheduleInvoiceType.STANDARD }
-        val fixExpense = getScheduleTotal(scheduleFix, fundsById, provisionsById, input.startDate, input.endDate)
+        val fixExpenseItems = getScheduleTotal(scheduleFix, fundsById, provisionsById, input.startDate, input.endDate)
+        val fixExpense = fixExpenseItems.sumOf { it.total }
 
         val scheduleVariables = scheduleInvoices.items.filter { it.invoiceType == InvoiceType.VARIABLE_COST && it.type == ScheduleInvoiceType.STANDARD }
-        val variableExpense = getScheduleTotal(scheduleVariables, fundsById, provisionsById, input.startDate, input.endDate)
+        val variableExpenseItems = getScheduleTotal(scheduleVariables, fundsById, provisionsById, input.startDate, input.endDate)
+        val variableExpense = variableExpenseItems.sumOf { it.total }
 
         val scheduleContributions = scheduleInvoices.items.filter { it.invoiceType == InvoiceType.OTHER && it.type == ScheduleInvoiceType.SAVING }
-        val contribution = getScheduleTotal(scheduleContributions, fundsById, provisionsById, input.startDate, input.endDate)
+        val contributionItems = getScheduleTotal(scheduleContributions, fundsById, provisionsById, input.startDate, input.endDate)
+        val contribution = contributionItems.sumOf { it.total }
 
 
         val freezeBalanceToRemove = getBalance.processDirect(GetBalanceInput(
@@ -111,7 +120,6 @@ class ForcastSpending(
             totalExpense += contribution
 
         val remain = totalIncome - totalExpense
-        val margeRemain = (remain * (savingRate/100.0))
 
         return ForcastSpendingOutput(
             currentBalance = currentBalance,
@@ -125,11 +133,11 @@ class ForcastSpending(
             expectedBudgetExpense = totalBudgetExpense,
             expectedSaving = saving,
             expectedContribution = contribution,
-            incomes = scheduleIncomes.map { ForcastItemOutput(it.title, it.amount) },
-            fixExpenses = scheduleFix.map { ForcastItemOutput(it.title, it.amount) },
-            variableExpenses = scheduleVariables.map { ForcastItemOutput(it.title, it.amount) },
+            incomes = incomeItems.map { ForcastItemOutput(it.description, it.total) },
+            fixExpenses = fixExpenseItems.map { ForcastItemOutput(it.description, it.total) },
+            variableExpenses = variableExpenseItems.map { ForcastItemOutput(it.description, it.total) },
             freezeExpenses = scheduleInvoices.items.filter { it.type == ScheduleInvoiceType.FREEZE && it.getFreezeEndDate() > input.endDate }.map {  ForcastItemOutput(it.title, it.amount) },
-            contributions = scheduleContributions.map { ForcastItemOutput(it.title, it.amount) },
+            contributions = contributionItems.map { ForcastItemOutput(it.description, it.total) },
             budgetExpenses= budgetExpenses.map { ForcastItemOutput(it.title, it.remaining) }
         )
     }
@@ -160,14 +168,14 @@ class ForcastSpending(
         return additionalAccounts.sumOf { it.amount }
     }
 
-    private fun getScheduleTotal(scheduleInvoices: List<ScheduleInvoice>, fundsById: Map<UUID, Fund>, provisionsById: Map<UUID, Provision>, startDate: LocalDate, endDate: LocalDate): Double {
-        var total = 0.0
+    private fun getScheduleTotal(scheduleInvoices: List<ScheduleInvoice>, fundsById: Map<UUID, Fund>, provisionsById: Map<UUID, Provision>, startDate: LocalDate, endDate: LocalDate): List<ForecastSchedule> {
+        val result = mutableListOf<ForecastSchedule>()
 
-        val scheduleInvoices = scheduleInvoices.filter {
-                scheduleInvoice -> scheduleInvoice.scheduler.upgradeDate(startDate.atStartOfDay()) >= startDate.atStartOfDay()
+        val activeSchedules = scheduleInvoices.filter { scheduleInvoice ->
+            scheduleInvoice.scheduler.upgradeDate(startDate.atStartOfDay()) >= startDate.atStartOfDay()
         }
 
-        for (schedule in scheduleInvoices) {
+        for (schedule in activeSchedules) {
             var scheduleStartDate = schedule.scheduler.date
             if (scheduleStartDate < startDate.atStartOfDay())
                 scheduleStartDate = schedule.scheduler.upgradeDate(startDate.atStartOfDay())
@@ -188,11 +196,11 @@ class ForcastSpending(
                 coveredAmount = minOf(fund.balance, totalInstallment)
             }
 
-            total += schedule.amount * occurrence
-            total -= coveredAmount
+            val total = schedule.amount * occurrence - coveredAmount
+            result.add(ForecastSchedule(schedule.title, total))
         }
 
-        return total
+        return result
     }
 
     private fun getCurrentBalance(accounts: List<Account>): Double {
