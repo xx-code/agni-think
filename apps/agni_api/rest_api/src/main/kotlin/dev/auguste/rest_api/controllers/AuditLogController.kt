@@ -17,9 +17,12 @@ class AuditLogController(
     private val getAllAuditLogsUc: IUseCase<GetAuditLogInput, ListOutput<GetAuditLogOutput>>,
 ) {
 
-    @GetMapping("/")
-    suspend fun getAllAuditLogs(queryFilter: QueryFilter, actionType: AuditLogActionType? = null): ResponseEntity<ListOutput<GetAuditLogOutput>> {
-        val res = getAllAuditLogsUc.execute(GetAuditLogInput(queryFilter, actionType)).getOrThrow()
+    @GetMapping
+    suspend fun getAllAuditLogs(queryFilter: QueryFilter, actionType: String? = null): ResponseEntity<ListOutput<GetAuditLogOutput>> {
+        val res = getAllAuditLogsUc.execute(GetAuditLogInput(
+            queryFilter,
+            actionType?.let {  AuditLogActionType.fromString(it) }
+        )).getOrThrow()
         return ResponseEntity.ok(
             res
         )

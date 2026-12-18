@@ -171,7 +171,7 @@ class ApplyScheduleInvoice(
                 auditLogRepo.create(AuditLog(
                     userId = scheduleInvoice.userId,
                     description = "Schedule invoice ${scheduleInvoice.title} $operationMsg is ready; id:${scheduleInvoice.id}",
-                    module = "ScheduleInvoice",
+                    module = "SCHEDULE_INVOICE",
                     action = AuditLogActionType.UPDATE
                 ))
             }

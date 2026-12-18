@@ -112,8 +112,8 @@ class SpendingPeriodTemplateConfig {
             spendingPeriodTemplateRepo = spendingPeriodTemplateRepo,
             spendingPeriodRepo = spendingPeriodRepo,
             unitOfWork = unitOfWork,
-            auditLog = auditLogRepo,
             eventRegister = eventRegister,
+            auditLogRepo = auditLogRepo,
         )
     }
 }

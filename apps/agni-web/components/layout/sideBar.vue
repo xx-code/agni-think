@@ -33,6 +33,11 @@ const items: NavigationMenuItem[][] = [
     ],
     [
         {
+            label: 'Logs',
+            icon: 'i-lucide-monitor-activity',
+            to: '/audit-logs'
+        },
+        {
             label: 'Paramètres',
             icon: 'i-lucide-settings',
             to: '/settings'

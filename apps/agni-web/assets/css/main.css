@@ -7,6 +7,14 @@
   --font-sans: 'Geist', system-ui, sans-serif;
 
   /* Primary */
+  --color-primary-50:  #F7F7F6;
+  --color-primary-200: #D8D8D5;
+  --color-primary-300: #B5B5B1;
+  --color-primary-400: #6B6B6B;
+  --color-primary-700: #000000;
+  --color-primary-800: #000000;
+  --color-primary-900: #000000;
+  --color-primary-950: #000000;
   --color-primary-500: #111111;
   --color-primary-600: #000000;
   --color-primary-100: #EDEDEB;

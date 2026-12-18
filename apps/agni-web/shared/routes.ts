@@ -925,5 +925,12 @@ export const API_ROUTES = {
             method: 'GET',
             public: true
         }
+    },
+    AUDIT_LOGS: {
+        GET_ALL_AUDIT_LOGS: {
+            serverPath: '/api/audit-logs',
+            apiPath: '/audit-logs',
+            method: 'GET'
+        }
     }
 } satisfies Record<string, Record<string, ApiRouteDefinition>>
