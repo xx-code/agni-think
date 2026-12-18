@@ -1,13 +1,21 @@
-import { CalendarDate } from "@internationalized/date"
+import { CalendarDate, getLocalTimeZone } from "@internationalized/date"
 
-export function formatDate(date: Date): string {
-
-    return date.toLocaleString('fr-Fr', {
+export function formatDate(date: Date, withTime: boolean = false): string {
+    let formatOpt:  Intl.DateTimeFormatOptions = {
         day: 'numeric',
         month: 'short',
-        year: 'numeric',
-        timeZone: 'UTC'
-    })
+        year: 'numeric', 
+        timeZone: getLocalTimeZone()
+    }
+
+    if (withTime)
+        formatOpt = {
+            ...formatOpt, 
+            hour: '2-digit',
+            minute: '2-digit',
+        }
+
+    return date.toLocaleString('fr-Fr', formatOpt)
 }
 
 export function getDaysRemaining(dueDate: Date | string): number {

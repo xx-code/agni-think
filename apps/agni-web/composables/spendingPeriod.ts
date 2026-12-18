@@ -21,7 +21,7 @@ export function useInProgressSpendingPeriod() {
                 'queryFilter.offset': 0,
                 'queryFilter.limit': 0,
                 'queryFilter.queryAll': true,
-                'queryFilter.sortBy.by': 'start_date',
+                'queryFilter.sortBy.by': 'startDate',
                 'queryFilter.sortBy.ascending': false
             })
             .mapper(toListSpendingPeriods)

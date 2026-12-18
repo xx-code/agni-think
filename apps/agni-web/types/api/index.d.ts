@@ -15,6 +15,7 @@ export type ListResponse<T> = {
 export type QueryFilterRequest = {
     offset: number
     limit: number
+    search?: string
     queryAll?: boolean
     sortBy?: {
         by: string,

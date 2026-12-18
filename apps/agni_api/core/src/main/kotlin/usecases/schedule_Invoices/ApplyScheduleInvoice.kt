@@ -11,8 +11,10 @@ import adapters.repositories.IRepository
 import adapters.repositories.IUnitOfWork
 import adapters.repositories.QueryExtendBuilder
 import adapters.repositories.QueryComparator
+import domain.entities.AuditLog
 import domain.entities.ScheduleInvoice
 import domain.entities.Notification
+import domain.enums.AuditLogActionType
 import domain.enums.InvoiceModuleLinkerType
 import domain.enums.InvoiceMovementType
 import domain.enums.InvoiceStatusType
@@ -34,6 +36,7 @@ class ApplyScheduleInvoice(
     private val scheduleInvoiceRepo: IRepository<ScheduleInvoice>,
     private val createInvoice: IUseCase<CreateInvoiceInput, CreatedOutput>,
     private val createFreezeInvoice: IUseCase<CreateFreezeInvoiceInput, CreatedOutput>,
+    private val auditLogRepo: IRepository<AuditLog>,
     private val eventManager: IEventRegister,
     unitOfWork: IUnitOfWork,
 ): UseCase<Unit, BackgroundTaskOut>(unitOfWork) {
@@ -153,17 +156,23 @@ class ApplyScheduleInvoice(
                     }
                     scheduleInvoiceRepo.update(scheduleInvoice)
                 }
-
+                val operationMsg =  when(scheduleInvoice.type) {
+                    ScheduleInvoiceType.STANDARD -> ""
+                    ScheduleInvoiceType.FREEZE -> "freeze"
+                    ScheduleInvoiceType.SAVING -> "amortize"
+                }
 
                 this.eventManager.notify(EventType.NOTIFICATION, NotificationEventContent(
                     "Schedule Invoice",
-                    "La transaction ${when(scheduleInvoice.type) {
-                        ScheduleInvoiceType.STANDARD -> ""
-                        ScheduleInvoiceType.FREEZE -> "gele"
-                        ScheduleInvoiceType.SAVING -> "amortie"
-                    }} ${scheduleInvoice.title} at ${scheduleInvoice.amount}",
+                    "La transaction ${scheduleInvoice.title} mise a jour",
                     type = NotificationType.Success,
                     userId = scheduleInvoice.userId,
+                ))
+                auditLogRepo.create(AuditLog(
+                    userId = scheduleInvoice.userId,
+                    description = "Schedule invoice ${scheduleInvoice.title} $operationMsg is ready; id:${scheduleInvoice.id}",
+                    module = "SCHEDULE_INVOICE",
+                    action = AuditLogActionType.UPDATE
                 ))
             }
 

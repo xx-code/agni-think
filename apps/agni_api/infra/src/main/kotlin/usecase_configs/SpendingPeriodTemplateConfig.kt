@@ -5,6 +5,7 @@ import adapters.dto.QueryFilter
 import adapters.events.IEventRegister
 import adapters.repositories.IRepository
 import adapters.repositories.IUnitOfWork
+import domain.entities.AuditLog
 import domain.entities.Budget
 import domain.entities.Profile
 import domain.entities.ScheduleInvoice
@@ -103,6 +104,7 @@ class SpendingPeriodTemplateConfig {
     fun applySpendingPeriodTemplate(
         spendingPeriodTemplateRepo: IRepository<SpendingPeriodTemplate>,
         spendingPeriodRepo: IRepository<SpendingPeriod>,
+        auditLogRepo: IRepository<AuditLog>,
         eventRegister: IEventRegister,
         unitOfWork: IUnitOfWork,
     ): UseCase<Unit, BackgroundTaskOut> {
@@ -111,6 +113,7 @@ class SpendingPeriodTemplateConfig {
             spendingPeriodRepo = spendingPeriodRepo,
             unitOfWork = unitOfWork,
             eventRegister = eventRegister,
+            auditLogRepo = auditLogRepo,
         )
     }
 }

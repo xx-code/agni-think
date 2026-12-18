@@ -5,6 +5,7 @@ import adapters.dto.QueryFilter
 import adapters.events.IEventRegister
 import adapters.repositories.IRepository
 import adapters.repositories.IUnitOfWork
+import domain.entities.AuditLog
 import domain.entities.IncomeSource
 import domain.entities.Provision
 import domain.entities.Fund
@@ -43,6 +44,7 @@ class ScheduleInvoiceConfig {
         scheduleInvoiceRepo: IRepository<ScheduleInvoice>,
         createInvoice: IUseCase<CreateInvoiceInput, CreatedOutput>,
         createFreezeInvoice: IUseCase<CreateFreezeInvoiceInput, CreatedOutput>,
+        auditLogRepo: IRepository<AuditLog>,
         eventManger: IEventRegister,
         unitOfWork: IUnitOfWork,
     ): UseCase<Unit, BackgroundTaskOut> {
@@ -51,6 +53,7 @@ class ScheduleInvoiceConfig {
             createInvoice = createInvoice,
             createFreezeInvoice = createFreezeInvoice,
             eventManager = eventManger,
+            auditLogRepo = auditLogRepo,
             unitOfWork = unitOfWork
         )
     }

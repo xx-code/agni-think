@@ -15,6 +15,7 @@ interface IRepository<T: Entity> {
     fun deleteManyByIds(ids: Set<UUID>)
     fun deleteManyBy(queryExtend: IQueryExtendBuilder<T>)
     fun update(entity: T)
+    fun updateMany(entities: List<T>)
     fun existsByName(name: String): Boolean
     fun exist(queryExtend: IQueryExtendBuilder<T>): Boolean
 }

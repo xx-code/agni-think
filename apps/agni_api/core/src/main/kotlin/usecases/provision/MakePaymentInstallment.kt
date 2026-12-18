@@ -11,9 +11,11 @@ import adapters.repositories.IRepository
 import adapters.repositories.IUnitOfWork
 import adapters.repositories.QueryExtendBuilder
 import adapters.repositories.QueryComparator
+import domain.entities.AuditLog
 import domain.entities.Provision
 import domain.entities.Fund
 import domain.entities.Notification
+import domain.enums.AuditLogActionType
 import usecases.dto.BackgroundTaskOut
 import usecases.funds.dto.DecreaseFundInput
 import java.time.LocalDate
@@ -25,6 +27,7 @@ class MakePaymentInstallment(
     private val provisionRepo: IRepository<Provision>,
     private val fundRepo: IRepository<Fund>,
     private val decreaseFund: IUseCase<DecreaseFundInput, Unit>,
+    private val auditLogRepo: IRepository<AuditLog>,
     private val eventManager: IEventRegister,
     unitOfWork: IUnitOfWork,
 ): UseCase<Unit, BackgroundTaskOut>(unitOfWork) {
@@ -62,6 +65,12 @@ class MakePaymentInstallment(
                         userId = fund.userId,
                     )
                 )
+                auditLogRepo.create(AuditLog(
+                    userId = fund.userId,
+                    module = "PROVISION",
+                    description = "Provision ${provision.title} payment propose; id: ${provision.id}",
+                    action = AuditLogActionType.UPDATE,
+                ))
             }
 
             return BackgroundTaskOut("Apply Provision Payment Installment Success")

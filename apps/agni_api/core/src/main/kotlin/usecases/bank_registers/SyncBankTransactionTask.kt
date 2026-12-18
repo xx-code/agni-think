@@ -17,10 +17,10 @@ class SyncBankTransactionTask(
     override suspend fun process(input: Unit): BackgroundTaskOut {
         try {
             syncBankTransactions.execute(SyncBankTransactionInput())
-            return BackgroundTaskOut("All due Budget updated")
+            return BackgroundTaskOut("All bank transaction updated")
         } catch (error: Throwable) {
             eventRegister.notify(EventType.NOTIFICATION, NotificationEventContent(
-                "Error While update budget",
+                "Error While sync bank",
                 "Error: ${error.message}",
                 NotificationType.Error,
                 userId = Notification.SYSTEM_USER_ID
