@@ -7,18 +7,23 @@ import adapters.events.IEventRegister
 import adapters.events.contents.NotificationEventContent
 import adapters.events.contents.NotificationType
 import adapters.repositories.IRepository
+import adapters.repositories.IUnitOfWork
 import adapters.repositories.QueryExtendBuilder
 import adapters.repositories.QueryComparator
+import domain.entities.AuditLog
 import domain.entities.Budget
 import domain.entities.Notification
+import domain.enums.AuditLogActionType
 import usecases.dto.BackgroundTaskOut
 import domain.value_objects.Scheduler
 import java.time.LocalDateTime
 
 class UpdateDueBudget(
     private val budgetRepo: IRepository<Budget>,
-    private val eventRegister: IEventRegister
-): UseCase<Unit, BackgroundTaskOut>() {
+    private val auditLogRepo: IRepository<AuditLog>,
+    private val eventRegister: IEventRegister,
+    uow: IUnitOfWork
+): UseCase<Unit, BackgroundTaskOut>(uow) {
     override suspend fun process(input: Unit): BackgroundTaskOut {
         try {
             val conditionBudget = QueryExtendBuilder<Budget>()
@@ -27,6 +32,7 @@ class UpdateDueBudget(
             val budgets = budgetRepo.getAll(
                 query = QueryFilter(0, 0, true), conditionBudget)
 
+            // TODO: Increase perf by update all once
             for (budget in budgets.items.filter { !it.isArchived }) {
                 if (budget.scheduler.repeater == null) {
                     budget.isArchived = true
@@ -39,6 +45,7 @@ class UpdateDueBudget(
 
                 budgetRepo.update(budget)
 
+
                 if (budget.isArchived) {
                     eventRegister.notify(
                         EventType.NOTIFICATION, NotificationEventContent(
@@ -47,12 +54,26 @@ class UpdateDueBudget(
                             type = NotificationType.Success,
                             userId = budget.userId
                     ))
+                    auditLogRepo.create(AuditLog(
+                        id = budget.id,
+                        userId = budget.userId,
+                        description = "Archive budget ${budget.title} id:${budget.id}",
+                        module = "BUDGET",
+                        action = AuditLogActionType.ARCHIVE,
+                    ))
                 } else {
                     eventRegister.notify(EventType.NOTIFICATION, NotificationEventContent(
                         "Mise a jour budget",
                         "Budget ${budget.title} a ete mis a jour",
                         NotificationType.Success,
                         userId = budget.userId
+                    ))
+                    auditLogRepo.create(AuditLog(
+                        id = budget.id,
+                        userId = budget.userId,
+                        description = "Update due date ${budget.title} to ${budget.scheduler.date} id:${budget.id}",
+                        module = "BUDGET",
+                        action = AuditLogActionType.UPDATE,
                     ))
                 }
 

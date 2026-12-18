@@ -272,3 +272,13 @@ class UserRepository(
     mapper: IMapper<JdbcUserModel, User>,
     queryAdapter: JdbcQueryAdapter
 ): JdbcRepository<JdbcUserModel, User>(storage, mapper, queryAdapter)
+
+@Repository
+interface AuditLogStorage: GenericStorage<JdbcAuditLogModel, UUID>
+
+@Component
+class AuditLogRepository(
+    storage: AuditLogStorage,
+    mapper: IMapper<JdbcAuditLogModel, AuditLog>,
+    queryAdapter: JdbcQueryAdapter,
+): JdbcRepository<JdbcAuditLogModel, AuditLog>(storage, mapper, queryAdapter)

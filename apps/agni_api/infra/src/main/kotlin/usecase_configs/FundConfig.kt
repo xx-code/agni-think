@@ -5,6 +5,7 @@ import adapters.events.IEventRegister
 import adapters.repositories.IRepository
 import adapters.repositories.IUnitOfWork
 import domain.entities.Account
+import domain.entities.AuditLog
 import domain.entities.Goal
 import domain.entities.Fund
 import domain.entities.Invoice
@@ -177,6 +178,7 @@ class FundConfig {
     fun fundAutoCurate(
         fundRepo: IRepository<Fund>,
         scheduleInvoiceRepo: IRepository<ScheduleInvoice>,
+        auditLogRepo: IRepository<AuditLog>,
         decreaseFund: UseCase<DecreaseFundInput, Unit>,
         eventRepo: IEventRegister,
         uow: IUnitOfWork
@@ -186,6 +188,7 @@ class FundConfig {
             scheduleInvoiceRepo = scheduleInvoiceRepo,
             decreaseFund = decreaseFund,
             eventRegister = eventRepo,
+            auditLog = auditLogRepo,
             uow = uow
         )
     }

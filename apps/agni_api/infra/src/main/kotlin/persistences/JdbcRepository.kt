@@ -12,8 +12,6 @@ import org.springframework.data.domain.Pageable
 import org.springframework.data.domain.Sort
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Component
-import org.springframework.transaction.reactive.TransactionalOperator
-import org.springframework.transaction.reactive.executeAndAwait
 import org.springframework.transaction.support.TransactionTemplate
 import persistences.jbdc_model.JdbcModel
 import java.util.UUID
@@ -104,6 +102,12 @@ abstract class JdbcRepository<TModel: JdbcModel, TEntity: Entity>(
         val model = modelMapper.toModel(entity)
         model.setAsExisting()
         storage.save(model)
+    }
+
+    override fun updateMany(entities: List<TEntity>) {
+        val models = entities.map { modelMapper.toModel(it) }
+        models.forEach { it.setAsExisting() }
+        storage.saveAll(models)
     }
 
     override fun existsByName(name: String): Boolean {

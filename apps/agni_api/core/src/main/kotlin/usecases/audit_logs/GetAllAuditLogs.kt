@@ -7,24 +7,37 @@ import adapters.repositories.QueryComparator
 import adapters.repositories.QueryExtendBuilder
 import domain.entities.AuditLog
 import usecases.UseCase
+import usecases.audit_logs.dto.GetAuditLogInput
 import usecases.audit_logs.dto.GetAuditLogOutput
 import usecases.dto.ListOutput
 
 class GetAllAuditLogs(
     private val auditLogRepo: IRepository<AuditLog>,
     auth: IAuthenticateAdapter
-): UseCase<QueryFilter, ListOutput<GetAuditLogOutput>>(auth = auth) {
-    override suspend fun process(input: QueryFilter): ListOutput<GetAuditLogOutput> {
+): UseCase<GetAuditLogInput, ListOutput<GetAuditLogOutput>>(auth = auth) {
+    override suspend fun process(input: GetAuditLogInput): ListOutput<GetAuditLogOutput> {
         val currentUser = getCurrentUser()
         val condition = QueryExtendBuilder<AuditLog>()
             .addCondition("userId", QueryComparator.Equal, currentUser.id)
-        
-        input.sortBy.by = "performAt"
 
-        val logs = auditLogRepo.getAll(input, condition)
+        if (input.action != null)
+            condition.addCondition("action", QueryComparator.Equal, input.action.value)
+
+        input.queryFilter.sortBy.by = "performAt"
+
+        val logs = auditLogRepo.getAll(input.queryFilter, condition)
 
         return ListOutput(
-            items = logs.items.map { GetAuditLogOutput(it.id, it.module, it.description, it.userId, it.action, it.performAt) },
+            items = logs.items.map {
+                GetAuditLogOutput(
+                    it.id,
+                    it.module,
+                    it.description,
+                    it.userId,
+                    it.action.toString(),
+                    it.success,
+                    it.performAt
+                ) },
             total = logs.total
         )
     }

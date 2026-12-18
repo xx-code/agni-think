@@ -5,6 +5,7 @@ import adapters.dto.QueryFilter
 import adapters.events.IEventRegister
 import adapters.repositories.IRepository
 import adapters.repositories.IUnitOfWork
+import domain.entities.AuditLog
 import domain.entities.Provision
 import domain.entities.Fund
 import domain.entities.ScheduleInvoice
@@ -118,6 +119,7 @@ class ProvisionConfig {
         fundRepo: IRepository<Fund>,
         decreaseFund: IUseCase<DecreaseFundInput, Unit>,
         eventManager: IEventRegister,
+        auditLogRepo: IRepository<AuditLog>,
         unitOfWork: IUnitOfWork
     ): UseCase<Unit, BackgroundTaskOut> {
         return MakePaymentInstallment(
@@ -125,6 +127,7 @@ class ProvisionConfig {
             fundRepo = fundRepo,
             decreaseFund = decreaseFund,
             eventManager = eventManager,
+            auditLogRepo = auditLogRepo,
             unitOfWork = unitOfWork
         )
     }

@@ -3,6 +3,8 @@ package usecase_configs
 import adapters.IAuthenticateAdapter
 import adapters.events.IEventRegister
 import adapters.repositories.IRepository
+import adapters.repositories.IUnitOfWork
+import domain.entities.AuditLog
 import domain.entities.Budget
 import domain.entities.User
 import usecases.dto.BackgroundTaskOut
@@ -92,10 +94,14 @@ class BudgetConfig {
     @Bean
     fun updateDueBudget(
         budgetRepo : IRepository<Budget>,
-        eventRegister: IEventRegister
+        eventRegister: IEventRegister,
+        auditLogRepo: IRepository<AuditLog>,
+        uow: IUnitOfWork
     ): UseCase<Unit, BackgroundTaskOut> {
         return UpdateDueBudget(
             budgetRepo = budgetRepo,
+            auditLogRepo = auditLogRepo,
+            uow = uow,
             eventRegister = eventRegister,
         )
     }

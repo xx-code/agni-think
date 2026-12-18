@@ -11,6 +11,7 @@ import adapters.repositories.IRepository
 import adapters.repositories.IUnitOfWork
 import adapters.repositories.QueryExtendBuilder
 import adapters.repositories.QueryComparator
+import domain.entities.AuditLog
 import domain.entities.Notification
 import domain.entities.SpendingPeriod
 import domain.entities.SpendingPeriodTemplate
@@ -23,8 +24,9 @@ import java.time.LocalDate
 class ApplySpendingPeriodTemplate(
     private val spendingPeriodTemplateRepo: IRepository<SpendingPeriodTemplate>,
     private val spendingPeriodRepo: IRepository<SpendingPeriod>,
-    unitOfWork: IUnitOfWork,
+    private val auditLog: IRepository<AuditLog>,
     private val eventRegister: IEventRegister,
+    unitOfWork: IUnitOfWork,
 ): UseCase<Unit, BackgroundTaskOut>(unitOfWork) {
     override suspend fun process(input: Unit): BackgroundTaskOut {
         try {
@@ -53,7 +55,6 @@ class ApplySpendingPeriodTemplate(
 
                     spendingPeriodTemp.startDate = updateDate
                     spendingPeriodTemplateRepo.update(spendingPeriodTemp)
-
 
                     eventRegister.notify(
                         EventType.NOTIFICATION, NotificationEventContent(

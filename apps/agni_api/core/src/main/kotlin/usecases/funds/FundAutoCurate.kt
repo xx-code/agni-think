@@ -9,8 +9,10 @@ import adapters.repositories.IRepository
 import adapters.repositories.IUnitOfWork
 import adapters.repositories.QueryComparator
 import adapters.repositories.QueryExtendBuilder
+import domain.entities.AuditLog
 import domain.entities.Fund
 import domain.entities.ScheduleInvoice
+import domain.enums.AuditLogActionType
 import domain.enums.FundType
 import domain.enums.ScheduleInvoiceModuleLinkerType
 import domain.value_objects.Scheduler
@@ -27,6 +29,7 @@ class FundAutoCurate(
     private val fundRepo: IRepository<Fund>,
     private val scheduleInvoiceRepo: IRepository<ScheduleInvoice>,
     private val decreaseFund: IUseCase<DecreaseFundInput, Unit>,
+    private val auditLog: IRepository<AuditLog>,
     private val eventRegister: IEventRegister,
     uow: IUnitOfWork
 ): UseCase<Unit, BackgroundTaskOut>(uow) {
@@ -77,6 +80,14 @@ class FundAutoCurate(
                         userId = fund.userId,
                     )
                 )
+                auditLog.create(
+                    AuditLog(
+                        userId = fund.userId,
+                        description = "Fund ${fund.title} ${fund.type} resync and free ${fund.balance}; id:${fund.id}",
+                        action = AuditLogActionType.UPDATE,
+                        module = "FUND"
+                    )
+                )
             } else if (fundBalance == fundTarget && sinkingFundDetail.fundSchedule == null) {
                 val conditionScheduleInvoice = QueryExtendBuilder<ScheduleInvoice>()
                     .addCondition("moduleLinker.sourceId", QueryComparator.Equal, fund.id)
@@ -94,6 +105,14 @@ class FundAutoCurate(
                         "Le fond ${fund.title} a mis en pause son schedule",
                         type = NotificationType.Success,
                         userId = fund.userId,
+                    )
+                )
+                auditLog.create(
+                    AuditLog(
+                        userId = fund.userId,
+                        description = "Fund ${fund.title} ${fund.type} paused; id:${fund.id}",
+                        action = AuditLogActionType.UPDATE,
+                        module = "FUND"
                     )
                 )
             }

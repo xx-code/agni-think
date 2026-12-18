@@ -6,8 +6,10 @@ import com.plaid.client.model.RemovedTransaction
 import com.plaid.client.model.Transaction
 import com.plaid.client.model.TransactionsSyncRequest
 import configs.PlaidAuth
+import domain.entities.AuditLog
 import domain.entities.BankRegister
 import domain.entities.ExternalTransaction
+import domain.enums.AuditLogActionType
 import org.springframework.stereotype.Component
 import java.time.LocalDateTime
 import java.util.UUID
@@ -15,6 +17,7 @@ import java.util.UUID
 @Component
 class PlaidBankingHandler(
     private val bankRegisterRepo: IRepository<BankRegister>,
+    private val auditLogRepo: IRepository<AuditLog>,
     private val externalTransactionRepo: IRepository<ExternalTransaction>,
     private val plaid: PlaidAuth,
     private val uow: IUnitOfWork
@@ -116,6 +119,14 @@ class PlaidBankingHandler(
                 newExternalTransactions.addAll(res.externalTransactions)
                 bankRegisterRepo.update(bank)
             }
+            auditLogRepo.createMany(newExternalTransactions.map {
+                AuditLog(
+                    userId = it.userId,
+                    module = "EXTERNAL_PLAID",
+                    description = "sync bank transaction merchant:${it.merchantName}; amount:${it.amount}; category:${it.categoryPrimary}-${it.categoryDetail}; date:${it.dateTransaction}",
+                    action = AuditLogActionType.CREATE,
+                )
+            })
             externalTransactionRepo.createMany(newExternalTransactions)
         }
     }

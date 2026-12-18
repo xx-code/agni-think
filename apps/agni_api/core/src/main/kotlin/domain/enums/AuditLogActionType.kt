@@ -5,7 +5,8 @@ import domain.exceptions.ValidationException
 enum class AuditLogActionType(val value: String) {
     UPDATE("Update"),
     CREATE("Create"),
-    DELETE("Delete");
+    DELETE("Delete"),
+    ARCHIVE("Archive");
 
     override fun toString(): String {
         return value

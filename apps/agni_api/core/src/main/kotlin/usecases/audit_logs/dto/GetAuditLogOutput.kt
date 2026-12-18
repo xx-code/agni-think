@@ -9,5 +9,6 @@ data class GetAuditLogOutput(
     val description: String,
     val userId: UUID,
     val action: String,
+    val success: Boolean,
     val performAt: LocalDateTime
 )
