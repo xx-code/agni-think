@@ -70,6 +70,15 @@ class FundAutoCurate(
                             accountId = fund.accountId!!
                         ))
 
+
+                    auditLog.create(
+                        AuditLog(
+                            userId = fund.userId,
+                            description = "Fund ${fund.title} ${fund.type} resync and free ${fund.balance}; id:${fund.id}",
+                            action = AuditLogActionType.UPDATE,
+                            module = "FUND"
+                        )
+                    )
                 }
 
                 eventRegister.notify(
@@ -78,14 +87,6 @@ class FundAutoCurate(
                         "Le fond ${fund.title} a recommencer et a libere ${fund.balance}",
                         type = NotificationType.Success,
                         userId = fund.userId,
-                    )
-                )
-                auditLog.create(
-                    AuditLog(
-                        userId = fund.userId,
-                        description = "Fund ${fund.title} ${fund.type} resync and free ${fund.balance}; id:${fund.id}",
-                        action = AuditLogActionType.UPDATE,
-                        module = "FUND"
                     )
                 )
             } else if (fundBalance == fundTarget && sinkingFundDetail.fundSchedule == null) {
@@ -97,6 +98,15 @@ class FundAutoCurate(
                 if (scheduleInvoice != null) {
                     scheduleInvoice.isPause = true
                     scheduleInvoiceRepo.update(scheduleInvoice)
+
+                    auditLog.create(
+                        AuditLog(
+                            userId = fund.userId,
+                            description = "Fund ${fund.title} ${fund.type} paused; id:${fund.id}",
+                            action = AuditLogActionType.UPDATE,
+                            module = "FUND"
+                        )
+                    )
                 }
 
                 eventRegister.notify(
@@ -107,14 +117,7 @@ class FundAutoCurate(
                         userId = fund.userId,
                     )
                 )
-                auditLog.create(
-                    AuditLog(
-                        userId = fund.userId,
-                        description = "Fund ${fund.title} ${fund.type} paused; id:${fund.id}",
-                        action = AuditLogActionType.UPDATE,
-                        module = "FUND"
-                    )
-                )
+
             }
         }
 

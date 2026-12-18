@@ -14,7 +14,7 @@ const navItems = [
   { title: 'Agent Advisor', link: '/chat-agent', icon: 'i-lucide-bot' },
   { title: 'Patrimoine', link: '/patrimonies', icon: 'i-lucide-castle' },
   { title: 'Internal Loans', link: '/internal-loans', icon: 'i-lucide-hand-coins' },
-  { title: 'Logs', link: '/logs', icon: 'i-lucide-monitor-activity' },
+  { title: 'Logs', link: '/audit-logs', icon: 'i-lucide-monitor-activity' },
   { title: 'Settings', link: '/settings', icon: 'i-lucide-settings' }
 ]
 
