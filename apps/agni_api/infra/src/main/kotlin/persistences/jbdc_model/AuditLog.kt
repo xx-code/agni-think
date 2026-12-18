@@ -72,10 +72,10 @@ class JdbcAuditLogModelMapper(): IMapper<JdbcAuditLogModel, AuditLog> {
         "updatedAt" to "updated_at"
     )
 
-    override fun getTableName(): String = "accounts"
+    override fun getTableName(): String = "audit_logs"
 
     override fun getSortField(): Set<String> {
-        return setOf("module", "action", "success", "perform_at")
+        return setOf("module", "action", "success", "performAt")
     }
 
     override fun getModelClass(): Class<JdbcAuditLogModel> = JdbcAuditLogModel::class.java

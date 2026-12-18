@@ -55,7 +55,6 @@ class UpdateDueBudget(
                             userId = budget.userId
                     ))
                     auditLogRepo.create(AuditLog(
-                        id = budget.id,
                         userId = budget.userId,
                         description = "Archive budget ${budget.title} id:${budget.id}",
                         module = "BUDGET",
@@ -69,7 +68,6 @@ class UpdateDueBudget(
                         userId = budget.userId
                     ))
                     auditLogRepo.create(AuditLog(
-                        id = budget.id,
                         userId = budget.userId,
                         description = "Update due date ${budget.title} to ${budget.scheduler.date} id:${budget.id}",
                         module = "BUDGET",

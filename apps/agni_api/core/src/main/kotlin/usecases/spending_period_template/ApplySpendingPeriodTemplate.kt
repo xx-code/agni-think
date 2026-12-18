@@ -15,6 +15,7 @@ import domain.entities.AuditLog
 import domain.entities.Notification
 import domain.entities.SpendingPeriod
 import domain.entities.SpendingPeriodTemplate
+import domain.enums.AuditLogActionType
 import usecases.dto.BackgroundTaskOut
 import domain.value_objects.Scheduler
 import domain.value_objects.SchedulerRecurrence
@@ -24,7 +25,7 @@ import java.time.LocalDate
 class ApplySpendingPeriodTemplate(
     private val spendingPeriodTemplateRepo: IRepository<SpendingPeriodTemplate>,
     private val spendingPeriodRepo: IRepository<SpendingPeriod>,
-    private val auditLog: IRepository<AuditLog>,
+    private val auditLogRepo: IRepository<AuditLog>,
     private val eventRegister: IEventRegister,
     unitOfWork: IUnitOfWork,
 ): UseCase<Unit, BackgroundTaskOut>(unitOfWork) {
@@ -55,6 +56,13 @@ class ApplySpendingPeriodTemplate(
 
                     spendingPeriodTemp.startDate = updateDate
                     spendingPeriodTemplateRepo.update(spendingPeriodTemp)
+
+                    auditLogRepo.create(AuditLog(
+                        module = "SPENDING_PERIOD_TEMPLATE",
+                        description = "New period start ${spendingPeriodTemp.startDate} - $updateDate",
+                        userId = spendingPeriodTemp.userId,
+                        action = AuditLogActionType.CREATE,
+                    ))
 
                     eventRegister.notify(
                         EventType.NOTIFICATION, NotificationEventContent(

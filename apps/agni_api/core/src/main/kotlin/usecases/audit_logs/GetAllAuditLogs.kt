@@ -23,8 +23,6 @@ class GetAllAuditLogs(
         if (input.action != null)
             condition.addCondition("action", QueryComparator.Equal, input.action.value)
 
-        input.queryFilter.sortBy.by = "performAt"
-
         val logs = auditLogRepo.getAll(input.queryFilter, condition)
 
         return ListOutput(
