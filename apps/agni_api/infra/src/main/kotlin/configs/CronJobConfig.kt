@@ -68,7 +68,7 @@ class CronJobOrchestratorEach12h(
             executeTask("spending period template") { applySpendingPeriodTemplate.execute(Unit) }
             executeTask("sync goal") { syncGoal.execute(Unit) }
             executeTask("auto fund curate") { fundAutoCurate.execute(Unit) }
-            executeTask("Prune all Logs") { prune30daysLogs.execute(Unit) }
+            executeTask("Prune 30 days audit Logs") { prune30daysLogs.execute(Unit) }
         } finally {
             mutex.unlock()
         }

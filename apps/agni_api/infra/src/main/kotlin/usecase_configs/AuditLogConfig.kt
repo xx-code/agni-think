@@ -4,7 +4,6 @@ import adapters.IAuthenticateAdapter
 import adapters.repositories.IRepository
 import adapters.repositories.IUnitOfWork
 import domain.entities.AuditLog
-import io.lettuce.core.MigrateArgs.Builder.auth
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import usecases.UseCase
