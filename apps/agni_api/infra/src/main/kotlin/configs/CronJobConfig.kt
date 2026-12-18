@@ -38,6 +38,8 @@ class CronJobOrchestratorEach12h(
     private val fundAutoCurate: IUseCase<Unit, BackgroundTaskOut>,
     @Qualifier("syncBankTransactionsTask")
     private val syncBankTransactionsTask: IUseCase<Unit, BackgroundTaskOut>,
+    @Qualifier("prune30daysLogs")
+    private val prune30daysLogs: IUseCase<Unit, BackgroundTaskOut>,
 ) : ApplicationRunner {
 
     private val logger = LoggerFactory.getLogger(javaClass)
@@ -45,8 +47,8 @@ class CronJobOrchestratorEach12h(
 
     private suspend fun executeTask(taskName: String, action: suspend () -> Result<BackgroundTaskOut>) {
         try {
-            action().getOrThrow()
-            logger.info("[*] Finished cron {}", taskName)
+            val result = action().getOrThrow()
+            logger.info("[*] Finished cron {}; info: {}", taskName, result.message)
         } catch (e: Exception) {
             logger.error("[!] Error while executing $taskName", e)
         }
@@ -66,6 +68,7 @@ class CronJobOrchestratorEach12h(
             executeTask("spending period template") { applySpendingPeriodTemplate.execute(Unit) }
             executeTask("sync goal") { syncGoal.execute(Unit) }
             executeTask("auto fund curate") { fundAutoCurate.execute(Unit) }
+            executeTask("Prune all Logs") { prune30daysLogs.execute(Unit) }
         } finally {
             mutex.unlock()
         }
