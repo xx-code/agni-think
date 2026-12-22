@@ -27,10 +27,6 @@ import usecases.interfaces.IUseCase
 class AnalyticController(
     private val getSpendCategoryAnalytic: IUseCase<GetSpendByCategoryInput, ListOutput<GetSpendByCategoryOutput>>,
     private val getFinanceProfile: IUseCase<Unit, GetFinanceProfileOutput>,
-    private val getSavingAnalytic: IUseCase<GetSavingAnalyticInput, GetSavingAnalyticOutput>,
-    private val getBudgetingRuleAnalytic: IUseCase<GetBudgetingRuleAnalyticInput, GetBudgetingRuleAnalyticOutput>,
-    private val getAnnualOutlook: IUseCase<Unit, GetAnnualOutlookOutput>,
-    private val getScheduleInvoiceSummary: IUseCase<GetScheduleInvoiceSummaryInput, GetScheduleInvoiceSummaryOutput>,
     private val forcastSpending: IUseCase<ForcastSpendingInput, ForcastSpendingOutput>,
 ) {
 
@@ -65,72 +61,6 @@ class AnalyticController(
         input: SpendByCategoryAnalyticModel,
     ): ListOutput<GetSpendByCategoryOutput> {
         return runBlocking { getSpendCategoryAnalytic.execute(input.toDomain()).getOrThrow() }
-    }
-
-    @McpTool(
-        name = "getSavingAnalytic",
-        description = "Return savings analytics over time: saved amounts, invested amounts, saving rate and investment rate per period. Use this to evaluate saving habits or compare savings across months.",
-        annotations = McpTool.McpAnnotations(
-            title = "Get saving analytics",
-            readOnlyHint = true,
-            destructiveHint = false,
-            idempotentHint = true,
-            openWorldHint = false,
-        ),
-    )
-    fun getSavingAnalytic(
-        @McpToolParam(description = "Analysis options: time period, number of periods and start date.")
-        input: SavingAnalyticModel,
-    ): GetSavingAnalyticOutput {
-        return runBlocking { getSavingAnalytic.execute(input.toDomain()).getOrThrow() }
-    }
-
-    @McpTool(
-        name = "getBudgetingRuleAnalytic",
-        description = "Return how income is split between savings, fixed costs and variable costs, with amounts and ratios. Use this to check whether the user follows a budgeting rule such as 50/30/20.",
-        annotations = McpTool.McpAnnotations(
-            title = "Get budgeting rule analytics",
-            readOnlyHint = true,
-            destructiveHint = false,
-            idempotentHint = true,
-            openWorldHint = false,
-        ),
-    )
-    fun getBudgetingRuleAnalytic(
-        @McpToolParam(description = "Analysis options: optional period, interval, start date and end date.")
-        input: BudgetingRuleAnalyticModel,
-    ): GetBudgetingRuleAnalyticOutput {
-        return runBlocking { getBudgetingRuleAnalytic.execute(input.toDomain()).getOrThrow() }
-    }
-
-    @McpTool(
-        name = "getAnnualOutlook",
-        description = "Return the annual outlook: expected income, expected spending, budget outlook, saving margin and expected spending by category, both for the whole year and for the current point in time. Use this for long-term or end-of-year projections.",
-        annotations = McpTool.McpAnnotations(
-            title = "Get annual outlook",
-            readOnlyHint = true,
-            destructiveHint = false,
-            idempotentHint = true,
-            openWorldHint = false,
-        ),
-    )
-    fun getAnnualOutlook(): GetAnnualOutlookOutput {
-        return runBlocking { getAnnualOutlook.execute(Unit).getOrThrow() }
-    }
-
-    @McpTool(
-        name = "getScheduleInvoiceSummary",
-        description = "Return the summary of scheduled invoices: total plans, active plans, paused plans and total active amount. Use this to know how many recurring bills or incomes are planned.",
-        annotations = McpTool.McpAnnotations(
-            title = "Get scheduled invoice summary",
-            readOnlyHint = true,
-            destructiveHint = false,
-            idempotentHint = true,
-            openWorldHint = false,
-        ),
-    )
-    fun getScheduleInvoiceSummary(): GetScheduleInvoiceSummaryOutput {
-        return runBlocking { getScheduleInvoiceSummary.execute(GetScheduleInvoiceSummaryInput()).getOrThrow() }
     }
 
     @McpTool(
