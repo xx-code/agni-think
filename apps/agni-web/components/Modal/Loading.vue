@@ -16,7 +16,7 @@ const { isLoading } = useLoading()
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: color-mix(in srgb, var(--ui-bg-inverted) 50%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -24,7 +24,7 @@ const { isLoading } = useLoading()
 }
 
 .modal {
-  background: white;
+  background: var(--ui-bg);
   padding: 24px;
   border-radius: 12px;
   text-align: center;
@@ -34,8 +34,8 @@ const { isLoading } = useLoading()
 .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid #ddd;
-  border-top: 4px solid black;
+  border: 4px solid var(--ui-border);
+  border-top: 4px solid var(--ui-primary);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin: auto;

@@ -36,7 +36,7 @@ watch(() => isLoading, (loading) => {
             <TransitionGroup
                 tag="div"
                 name="account-list"
-                class="bg-neutral-100 p-1 rounded-3xl"
+                class="bg-elevated p-1 rounded-3xl"
             >
                 <UiOverviewCardAccount 
                     v-for="(account, index) in accounts"

@@ -66,11 +66,11 @@ const formattedDate = computed(() => {
 
 <style scoped lang="scss">
 .topbar {
-  background-color: #ffffff;
+  background-color: var(--ui-bg);
   border-radius: 16px;
   padding: 1.5rem 1.75rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  border: 1px solid #f1f3f5;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-border) 50%, transparent);
+  border: 1px solid var(--ui-border);
   margin-bottom: 1.5rem;
 
   @media (max-width: 768px) {
@@ -102,7 +102,7 @@ const formattedDate = computed(() => {
 }
 
 .page-title {
-  color: #1e293b;
+  color: var(--ui-text-highlighted);
   font-size: 2rem;
   font-weight: 800;
   margin: 0 0 0.25rem 0;
@@ -121,13 +121,13 @@ const formattedDate = computed(() => {
 }
 
 .breadcrumb-text {
-  color: #64748b;
+  color: var(--ui-text-muted);
   font-size: 0.9rem;
   font-weight: 500;
 }
 
 .page-date {
-  color: #94a3b8;
+  color: var(--ui-text-dimmed);
   font-size: 0.875rem;
   margin: 0;
   font-weight: 400;

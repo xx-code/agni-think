@@ -24,7 +24,7 @@ const emit = defineEmits(['remove', 'duplicate'])
 </script>
 
 <template>
-    <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-900 space-y-4">
+    <div class="border border-default rounded-lg p-4 bg-default space-y-4">
         <FormInvoiceTransactionCardHead 
             v-model="model"
             :categories="categories"

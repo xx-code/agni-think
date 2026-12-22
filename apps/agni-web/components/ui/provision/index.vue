@@ -114,35 +114,35 @@ watch(filter, () => {
                 title="Provisions actives"
                 :is-money="false"
                 :amount="provisionSummary?.activesProvision ?? 0"
-                :icon="{ name: 'i-lucide-shield-check', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7' }"
+                :icon="{ name: 'i-lucide-shield-check', backgroundColor: 'color-mix(in srgb, var(--ui-primary) 10%, transparent)', fontColor: 'var(--ui-primary)' }"
                 :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Valeur initiale totale"
                 :amount="provisionSummary?.initialValue ?? 0"
-                :icon="{ name: 'i-lucide-vault', backgroundColor: 'rgba(59, 130, 246, 0.1)', fontColor: '#3b82f6' }"
+                :icon="{ name: 'i-lucide-vault', backgroundColor: 'color-mix(in srgb, var(--ui-info) 10%, transparent)', fontColor: 'var(--ui-info)' }"
                 :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Valeur comptable actuelle"
                 :amount="provisionSummary?.accountingTotalValue ?? 0"
-                :icon="{ name: 'i-lucide-scale', backgroundColor: 'rgba(16, 185, 129, 0.1)', fontColor: '#10b981' }"
+                :icon="{ name: 'i-lucide-scale', backgroundColor: 'color-mix(in srgb, var(--ui-success) 10%, transparent)', fontColor: 'var(--ui-success)' }"
                 :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Cout mensuelle"
                 :amount="provisionSummary?.costByMonth ?? 0"
-                :icon="{ name: 'i-lucide-trending-down', backgroundColor: 'rgba(239, 68, 68, 0.1)', fontColor: '#ef4444' }"
+                :icon="{ name: 'i-lucide-trending-down', backgroundColor: 'color-mix(in srgb, var(--ui-error) 10%, transparent)', fontColor: 'var(--ui-error)' }"
                 :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Payment mensuelle"
                 :amount="provisionSummary?.monthlyPayment ?? 0"
-                :icon="{ name: 'i-lucide-calendar-check', backgroundColor: 'rgba(14, 165, 233, 0.1)', fontColor: '#0ea5e9' }"
+                :icon="{ name: 'i-lucide-calendar-check', backgroundColor: 'color-mix(in srgb, var(--ui-info) 10%, transparent)', fontColor: 'var(--ui-info)' }"
                 :is-loading="isLoadingSummary"
             />
         </div>
@@ -166,7 +166,7 @@ watch(filter, () => {
 
             <div 
                 v-if="!isLoading && provisions.length < totalProvision"
-                class="p-5 rounded-xl bg-gray-50 border border-dashed border-gray-300 h-full flex justify-center cursor-pointer hover:shadow-xs"
+                class="p-5 rounded-xl bg-default border border-dashed border-accented h-full flex justify-center cursor-pointer hover:shadow-xs"
                 @click="showMoreProvision()" >
                 <div class="flex items-center my-8">
                     <span>Afficher plus</span> 

@@ -15,13 +15,13 @@ const emit = defineEmits<{
 const getIndicator = computed(() => {
     const evolution = roundNumber(patrimony.evolution)
     if (evolution === 0)
-        return { textColor: 'text-gray-400', icon: 'i-lucide-minus' }
+        return { textColor: 'text-dimmed', icon: 'i-lucide-minus' }
 
     let isUp = evolution > 0
     if (patrimony.type === 'Liability')
         isUp = evolution < 0
     
-    return isUp ? { textColor: 'text-green-500', icon: 'i-lucide-trending-up' } : { textColor: 'text-red-500', icon: 'i-lucide-trending-down'}
+    return isUp ? { textColor: 'text-success', icon: 'i-lucide-trending-up' } : { textColor: 'text-error', icon: 'i-lucide-trending-down'}
 })
 
 const actionItems = ref<DropdownMenuItem[][]>([
@@ -51,7 +51,7 @@ const actionItems = ref<DropdownMenuItem[][]>([
             <span 
                 :class="[
                     'px-2.5 py-0.5 font-medium text-[0.70rem]  rounded-full',
-                    patrimony.type === 'Asset' ? 'bg-green-500/10 text-green-700' : 'bg-red-500/10 text-red-700'
+                    patrimony.type === 'Asset' ? 'bg-success/10 text-success' : 'bg-error/10 text-error'
                 ]" 
             >
             {{ getLabelPatrimonyType(patrimony.type).toUpperCase()  }}
@@ -68,7 +68,7 @@ const actionItems = ref<DropdownMenuItem[][]>([
 
         <div class="mb-4">
             <h1 class="font-semibold truncate" :title="patrimony.title">{{ patrimony.title }}</h1>
-            <p class="text-sm text-gray-500 truncate" :title="patrimony.description">{{ patrimony.description }}</p>
+            <p class="text-sm text-muted truncate" :title="patrimony.description">{{ patrimony.description }}</p>
         </div>
 
         <div class="flex justify-between items-center">

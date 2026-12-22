@@ -12,8 +12,8 @@ const { title, amount, description, chipInfo, isPositive, isPercentage } = defin
 
 <template>
     <UCard>
-        <div class="space-y-2 bg-white">
-            <h4 class="text-gray-500 text-md font-bold">{{ title }}</h4>
+        <div class="space-y-2 bg-default">
+            <h4 class="text-muted text-md font-bold">{{ title }}</h4>
             <div style="">
                 <AmountTitle :amount="amount" :sign="isPercentage ? '%' : '$'"/>
                 <UBadge size="md" :color="isPositive ? 'success' : 'error'">
@@ -23,7 +23,7 @@ const { title, amount, description, chipInfo, isPositive, isPercentage } = defin
                 </UBadge>
             </div>
             <div>
-                <p class="text-gray-500 text-xs">{{ description }}</p>
+                <p class="text-muted text-xs">{{ description }}</p>
             </div>
         </div> 
     </UCard>

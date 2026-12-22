@@ -132,12 +132,12 @@ const allowAddSnapshot = () => {
 <template>
     <USlideover v-on:update:open="emit('close', doRefresh)">
         <template #content>
-            <div class="p-6 bg-neutral-50 h-full overflow-auto">
+            <div class="p-6 bg-default h-full overflow-auto">
                 <div class="flex justify-between items-center mb-3">
                     <span 
                         :class="[
                             'px-2.5 py-0.5 font-medium text-[0.70rem]  rounded-full',
-                            data?.patrimony.type === 'Asset' ? 'bg-green-500/10 text-green-700' : 'bg-red-500/10 text-red-700'
+                            data?.patrimony.type === 'Asset' ? 'bg-success/10 text-success' : 'bg-error/10 text-error'
                         ]" 
                     >
                     {{ getLabelPatrimonyType(data?.patrimony.type ?? 'Asset').toUpperCase()  }}
@@ -179,20 +179,20 @@ const allowAddSnapshot = () => {
                             v-for="(value, index) in data?.snapshots" 
                             :key="value.id"
                             :class="[
-                                'flex bg-white p-4 items-center shadow-sm border-dashed border-gray-300',
+                                'flex bg-default p-4 items-center shadow-sm border-dashed border-accented',
                                 index ==- 0 ? 'rounded-t-2xl': '',
                                 index === (data?.snapshots.length ?? 0) - 1 ? 'rounded-b-2xl' : 'border-b'
                             ]">
                             <div class="flex-1">
                                 <h3 class="font-semibold">{{ formatCurrency(value.balance) }}</h3>
-                                <span class="text-gray-500 text-sm">{{ formatDate(value.date) }}</span>
+                                <span class="text-muted text-sm">{{ formatDate(value.date) }}</span>
                             </div>
 
                             <div class="flex items-center gap-2" :style="{display: sourceType !== SourcePatrimonyType.Patrimony ? 'none' : 'flex'}">
                                 <span 
                                     :class="[
                                         'px-2.5 py-0.5 font-medium text-[0.70rem]  rounded-full',
-                                        value.status.toLowerCase() === 'complete' ? 'bg-green-500/10 text-green-700' : 'bg-gray-500/10 text-gray-700'
+                                        value.status.toLowerCase() === 'complete' ? 'bg-success/10 text-success' : 'bg-accented/10 text-default'
                                     ]" 
                                 >
                                 {{ value.status }}
@@ -213,7 +213,7 @@ const allowAddSnapshot = () => {
                     </div>
 
                     <div>
-                        <p class="text-gray-400 text-sm">Ce patrimoine se reevalue manuellement. Ajouter un snapshot chaque fois que sa valeur change.</p>
+                        <p class="text-dimmed text-sm">Ce patrimoine se reevalue manuellement. Ajouter un snapshot chaque fois que sa valeur change.</p>
                     </div>
                 </div>
             </div> 

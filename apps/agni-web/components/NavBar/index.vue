@@ -92,16 +92,16 @@ const toggleNavbar = () => {
 
 <style scoped lang="scss">
 .navbar {
-  background-color: #ffffff;
+  background-color: var(--ui-bg);
   width: 260px;
   height: 100vh;
   position: sticky;
   top: 0;
-  border-right: 1px solid #e5e7eb;
+  border-right: 1px solid var(--ui-border);
   transition: width 250ms cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
-  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 2px 0 8px color-mix(in srgb, var(--ui-border) 40%, transparent);
   z-index: 100;
 
   &-collapsed {
@@ -131,12 +131,12 @@ const toggleNavbar = () => {
   }
 
   &::-webkit-scrollbar-thumb {
-    background: #d1d5db;
+    background: var(--ui-border-accented);
     border-radius: 3px;
   }
 
   &::-webkit-scrollbar-thumb:hover {
-    background: #9ca3af;
+    background: var(--ui-text-dimmed);
   }
 }
 
@@ -150,7 +150,7 @@ const toggleNavbar = () => {
 }
 
 .collapse-toggle {
-  background: rgba(103, 85, 215, 0.1);
+  background: color-mix(in srgb, var(--ui-primary) 10%, transparent);
   border: none;
   border-radius: 8px;
   width: 32px;
@@ -159,13 +159,13 @@ const toggleNavbar = () => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #6755d7;
+  color: var(--ui-primary);
   transition: all 200ms ease;
   position: absolute;
   right: -12px;
 
   &:hover {
-    background: rgba(103, 85, 215, 0.2);
+    background: color-mix(in srgb, var(--ui-primary) 20%, transparent);
     transform: scale(1.05);
   }
 
@@ -188,6 +188,6 @@ const toggleNavbar = () => {
 .navbar-footer {
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--ui-border);
 }
 </style>

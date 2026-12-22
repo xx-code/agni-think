@@ -22,28 +22,28 @@ function isBufferValid(buffer: number, balance: number): boolean {
 
 <template>
     <div>
-        <div class="flex items-center flex-wrap gap-2 text-xs text-neutral-500">
+        <div class="flex items-center flex-wrap gap-2 text-xs text-muted">
             <div class="flex items-center">
-                <Icon name="i-lucide-circle-check" class="text-green-500" />
+                <Icon name="i-lucide-circle-check" class="text-success" />
                 <span class="ml-1">Disponible</span>
                 <span class="ml-1">{{ formatCurrency(availableBalance) }}</span>
             </div>
             
             <div class="flex items-center">
-                <Icon name="i-lucide-snowflake" class="text-blue-300" />
+                <Icon name="i-lucide-snowflake" class="text-info/70" />
                 <span class="ml-1">Gelé</span>
                 <span class="ml-1">{{ formatCurrency(accountInfo.freezeBalance) }}</span>
             </div>
 
             <div class="flex items-center">
-                <Icon name="i-lucide-lock-keyhole" class="text-gray-500" />
+                <Icon name="i-lucide-lock-keyhole" class="text-muted" />
                 <span class="ml-1">Verrouillé</span>
                 <span class="ml-1">{{ formatCurrency(accountInfo.lockedBalance) }}</span>
             </div>
         </div>
 
-        <div v-if="accountInfo.type === AccountType.CreditCard && accountInfo.detail?.detailForCreditCard" class="mt-2 text-xs text-neutral-500">
-            <span class="text-sm text-gray-400">
+        <div v-if="accountInfo.type === AccountType.CreditCard && accountInfo.detail?.detailForCreditCard" class="mt-2 text-xs text-muted">
+            <span class="text-sm text-dimmed">
                 Prochaine facture: {{ formatDate(accountInfo.detail?.detailForCreditCard?.nextInvoicePayment) }}
             </span>
             <div class="flex items-center text-sm">
@@ -61,12 +61,12 @@ function isBufferValid(buffer: number, balance: number): boolean {
             </div>
         </div>
 
-        <div v-else-if="accountInfo.type === AccountType.Checking" class="text-xs text-neutral-500 mt-2">
+        <div v-else-if="accountInfo.type === AccountType.Checking" class="text-xs text-muted mt-2">
             <div class="flex items-center gap-1">
                 <div class="flex items-center">
                     <Icon 
                         name="i-lucide-align-horizontal-space-around" 
-                        :class="[isBufferValid(formatAccountBuffer(accountInfo.detail?.detailForChecking?.buffer), accountInfo.balance + accountInfo.freezeBalance) ? 'text-green-500' : 'text-red-500']" />
+                        :class="[isBufferValid(formatAccountBuffer(accountInfo.detail?.detailForChecking?.buffer), accountInfo.balance + accountInfo.freezeBalance) ? 'text-success' : 'text-error']" />
                     <span class="ml-1">Buffer</span>
                 </div>
 

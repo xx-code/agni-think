@@ -45,8 +45,8 @@ const onDeleteIncomeSource = async (id: string) => {
         <div class="space-y-6">
             <div class="flex items-end justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold tracking-tight text-gray-900">Sources de Revenus</h2>
-                    <p class="text-sm text-gray-500">Gestion des revenus et salaires</p>
+                    <h2 class="text-2xl font-bold tracking-tight text-default">Sources de Revenus</h2>
+                    <p class="text-sm text-muted">Gestion des revenus et salaires</p>
                 </div>
                 <UButton 
                     label="Nouvelle source" 
@@ -58,47 +58,47 @@ const onDeleteIncomeSource = async (id: string) => {
             </div>
 
             <!-- Table view for income sources -->
-            <div class="overflow-hidden border border-gray-200 rounded-xl">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
+            <div class="overflow-hidden border border-default rounded-xl">
+                <table class="min-w-full divide-y divide-default">
+                    <thead class="bg-default">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                 Titre
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                 Type
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                 Fréquence
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                 Fiabilité
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                 Montant Net Estimé
                             </th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-right text-xs font-medium text-muted uppercase tracking-wider">
                                 Actions
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
+                    <tbody class="bg-default divide-y divide-default">
                         <tr v-for="source of data?.incomeSources" 
                             :key="source.id"
-                            class="hover:bg-gray-50 transition-colors">
+                            class="hover:bg-default transition-colors">
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center gap-3">
-                                    <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50">
+                                    <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-success/10">
                                         <UIcon 
                                             name="i-lucide-trending-up" 
-                                            class="w-4 h-4 text-emerald-600"
+                                            class="w-4 h-4 text-success"
                                         />
                                     </div>
                                     <div>
-                                        <span class="text-sm font-medium text-gray-900 block">
+                                        <span class="text-sm font-medium text-default block">
                                             {{ source.title }}
                                         </span>
-                                        <span class="text-xs text-gray-500">
+                                        <span class="text-xs text-muted">
                                             Depuis {{ new Date(source.startDate).toLocaleDateString('fr-CA') }}
                                         </span>
                                     </div>
@@ -106,38 +106,38 @@ const onDeleteIncomeSource = async (id: string) => {
                             </td>
 
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-info/10 text-info">
                                     {{ data?.incomeSourceTypes?.find(t => t.id === source.type)?.value || source.type }}
                                 </span>
                             </td>
 
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
                                     {{ data?.incomeSourceFrequencyTypes?.find(t => t.id === source.payFrequencyType)?.value || source.payFrequencyType }}
                                 </span>
                             </td>
 
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center gap-2">
-                                    <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden max-w-[80px]">
+                                    <div class="flex-1 h-2 bg-accented rounded-full overflow-hidden max-w-[80px]">
                                         <div 
                                             class="h-full rounded-full transition-all"
                                             :class="{
-                                                'bg-red-500': source.reliabilityLevel <= 3,
-                                                'bg-yellow-500': source.reliabilityLevel > 3 && source.reliabilityLevel <= 7,
-                                                'bg-green-500': source.reliabilityLevel > 7
+                                                'bg-error': source.reliabilityLevel <= 3,
+                                                'bg-warning': source.reliabilityLevel > 3 && source.reliabilityLevel <= 7,
+                                                'bg-success': source.reliabilityLevel > 7
                                             }"
                                             :style="{ width: (source.reliabilityLevel * 10) + '%' }">
                                         </div>
                                     </div>
-                                    <span class="text-xs font-medium text-gray-600">
+                                    <span class="text-xs font-medium text-toned">
                                         {{ source.reliabilityLevel }}/10
                                     </span>
                                 </div>
                             </td>
 
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="text-sm font-semibold text-emerald-600">
+                                <span class="text-sm font-semibold text-success">
                                     {{ source.estimateNextNetAmount ? source.estimateNextNetAmount.toFixed(2) + ' $' : 'N/A' }}
                                 </span>
                             </td>
@@ -167,9 +167,9 @@ const onDeleteIncomeSource = async (id: string) => {
 
             <!-- Empty state -->
             <div v-if="!data?.incomeSources || data?.incomeSources.length === 0" 
-                class="text-center py-12 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
-                <UIcon name="i-lucide-trending-up" class="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                <p class="text-gray-500 text-sm">Aucune source de revenus configurée</p>
+                class="text-center py-12 bg-default rounded-xl border-2 border-dashed border-default">
+                <UIcon name="i-lucide-trending-up" class="w-12 h-12 text-dimmed mx-auto mb-3" />
+                <p class="text-muted text-sm">Aucune source de revenus configurée</p>
                 <UButton 
                     label="Créer la première source" 
                     size="sm" 

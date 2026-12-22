@@ -276,21 +276,21 @@ useInfiniteScroll(
             <UiBannerAccountant 
                 title="Solde actuel"
                 :amount="invoiceBalance?.balance ?? 0"
-                :icon="{ name: 'i-lucide-scale', backgroundColor: 'rgba(59, 130, 246, 0.1)', fontColor: '#3b82f6' }"
+                :icon="{ name: 'i-lucide-scale', backgroundColor: 'color-mix(in srgb, var(--ui-info) 10%, transparent)', fontColor: 'var(--ui-info)' }"
                 :is-loading="isLoadingBalance"
             />
 
             <UiBannerAccountant 
                 title="Revenus"
                 :amount="invoiceBalance?.income ?? 0"
-                :icon="{ name: 'i-lucide-trending-up', backgroundColor: 'rgba(16, 185, 129, 0.1)', fontColor: '#10b981' }"
+                :icon="{ name: 'i-lucide-trending-up', backgroundColor: 'color-mix(in srgb, var(--ui-success) 10%, transparent)', fontColor: 'var(--ui-success)' }"
                 :is-loading="isLoadingBalance"
             />
 
             <UiBannerAccountant 
                 title="Dépenses"
                 :amount="invoiceBalance?.spend ?? 0"
-                :icon="{ name: 'i-lucide-trending-down', backgroundColor: 'rgba(239, 68, 68, 0.1)', fontColor: '#ef4444' }"
+                :icon="{ name: 'i-lucide-trending-down', backgroundColor: 'color-mix(in srgb, var(--ui-error) 10%, transparent)', fontColor: 'var(--ui-error)' }"
                 :is-loading="isLoadingBalance"
             />
         </div>
@@ -355,8 +355,8 @@ useInfiniteScroll(
 
         <div  v-if="loading" class="flex justify-center items-center py-12">
             <div class="flex flex-col items-center gap-3">
-                <UIcon name="i-lucide-loader-2" class="w-8 h-8 animate-spin text-primary-500" />
-                <p class="text-gray-600 dark:text-gray-400">Chargement...</p>
+                <UIcon name="i-lucide-loader-2" class="w-8 h-8 animate-spin text-primary" />
+                <p class="text-toned dark:text-muted">Chargement...</p>
             </div>
         </div>
     </UiPage>

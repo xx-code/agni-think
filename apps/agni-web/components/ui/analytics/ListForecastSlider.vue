@@ -77,11 +77,11 @@ function removeItem(id?: string) {
                 </div>
 
                 <template #loading>
-                    <div class="py-4 text-center text-sm text-neutral-500">Chargement…</div>
+                    <div class="py-4 text-center text-sm text-muted">Chargement…</div>
                 </template>
 
                 <template #empty-state>
-                    <p class="py-4 text-center text-sm text-neutral-500">
+                    <p class="py-4 text-center text-sm text-muted">
                         Aucun élément pour cette période.
                     </p>
                 </template>
@@ -94,7 +94,7 @@ function removeItem(id?: string) {
                 variant="ghost"
                 size="sm"
                 block
-                class="border border-dashed border-neutral-300"
+                class="border border-dashed border-accented"
                 :disabled="isLoading"
                 @click="addItem"
             />

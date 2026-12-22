@@ -74,20 +74,20 @@ const handleKeydown = (e: KeyboardEvent) => {
 </script>
 
 <template>
-  <div class="h-full bg-white flex flex-col font-sans text-slate-900 overflow-hidden">
+  <div class="h-full bg-default flex flex-col font-sans text-default overflow-hidden">
     
-    <div class="flex-none pt-12 pb-8 flex flex-col items-center border-b border-slate-50 bg-white/80 backdrop-blur-md z-10">
+    <div class="flex-none pt-12 pb-8 flex flex-col items-center border-b border-muted bg-default/80 backdrop-blur-md z-10">
       <div class="relative">
-        <div v-if="isThinking" class="absolute inset-0 bg-violet-400/20 blur-2xl rounded-full animate-pulse scale-150"></div>
+        <div v-if="isThinking" class="absolute inset-0 bg-primary/20 blur-2xl rounded-full animate-pulse scale-150"></div>
         
-        <div class="relative w-24 h-24 bg-white rounded-full shadow-2xl border border-slate-100 flex items-center justify-center overflow-hidden transition-transform duration-500" :class="{'scale-110 rotate-3': isThinking}">
-           <UIcon name="i-lucide-flame" class="text-5xl transition-colors duration-500" :class="isThinking ? 'text-orange-500' : 'text-slate-800'" />
+        <div class="relative w-24 h-24 bg-default rounded-full shadow-2xl border border-muted flex items-center justify-center overflow-hidden transition-transform duration-500" :class="{'scale-110 rotate-3': isThinking}">
+           <UIcon name="i-lucide-flame" class="text-5xl transition-colors duration-500" :class="isThinking ? 'text-warning' : 'text-default'" />
         </div>
       </div>
       
       <div class="mt-4 text-center">
         <h1 class="text-lg font-bold tracking-tight">Agni CFO</h1>
-        <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold italic">Personal Finance Intelligence</p>
+        <p class="text-[10px] uppercase tracking-[0.2em] text-dimmed font-semibold italic">Personal Finance Intelligence</p>
       </div>
     </div>
 
@@ -97,14 +97,14 @@ const handleKeydown = (e: KeyboardEvent) => {
         <div v-for="msg in messages" :key="msg.id" class="animate-in fade-in slide-in-from-bottom-4 duration-700">
           
           <div v-if="msg.role === 'assistant'" class="flex flex-col items-start">
-            <span class="text-[9px] font-black uppercase text-slate-300 mb-2 tracking-widest">CFO Transmission</span>
-            <div class="relative bg-slate-50 border border-slate-100 p-6 rounded-2xl rounded-tl-none text-sm leading-relaxed shadow-sm">
+            <span class="text-[9px] font-black uppercase text-dimmed mb-2 tracking-widest">CFO Transmission</span>
+            <div class="relative bg-default border border-muted p-6 rounded-2xl rounded-tl-none text-sm leading-relaxed shadow-sm">
               <p class="whitespace-pre-wrap">{{ msg.parts[0].text }}</p>
             </div>
           </div>
 
           <div v-else class="flex flex-col items-end">
-            <div class="bg-white border border-slate-200 px-5 py-3 rounded-2xl rounded-br-none shadow-sm text-sm text-slate-600 font-medium italic">
+            <div class="bg-default border border-default px-5 py-3 rounded-2xl rounded-br-none shadow-sm text-sm text-toned font-medium italic">
               "{{ msg.parts[0].text }}"
             </div>
           </div>
@@ -112,19 +112,19 @@ const handleKeydown = (e: KeyboardEvent) => {
         </div>
 
         <div v-if="isThinking" class="flex items-center gap-2 p-4 animate-pulse">
-          <div class="w-1.5 h-1.5 bg-slate-300 rounded-full animate-bounce"></div>
-          <div class="w-1.5 h-1.5 bg-slate-300 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
-          <div class="w-1.5 h-1.5 bg-slate-300 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+          <div class="w-1.5 h-1.5 bg-accented rounded-full animate-bounce"></div>
+          <div class="w-1.5 h-1.5 bg-accented rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+          <div class="w-1.5 h-1.5 bg-accented rounded-full animate-bounce [animation-delay:-0.3s]"></div>
         </div>
 
         <div ref="messagesEndRef" class="h-1" />
       </div>
     </div>
 
-    <div class="flex-none p-8 bg-gradient-to-t from-white via-white to-transparent">
+    <div class="flex-none p-8 bg-gradient-to-t from-default via-default to-transparent">
       <div class="max-w-2xl mx-auto relative group">
-        <div class="absolute -inset-0.5 bg-gradient-to-r from-slate-100 to-slate-200 rounded-2xl blur opacity-25 group-focus-within:opacity-100 transition duration-500"></div>
-        <div class="relative bg-white border border-slate-200 rounded-2xl flex items-end p-2 shadow-xl">
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-default to-accented rounded-2xl blur opacity-25 group-focus-within:opacity-100 transition duration-500"></div>
+        <div class="relative bg-default border border-default rounded-2xl flex items-end p-2 shadow-xl">
           <UTextarea
             v-model="prompt"
             placeholder="Consultez votre CFO..."

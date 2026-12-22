@@ -27,17 +27,17 @@ const emit = defineEmits<{
 </script>
 
 <template>
-    <div className="bg-white rounded-md p-2 border-1 border-gray-200">
+    <div className="bg-default rounded-md p-2 border border-default">
         <div class="flex items-start justify-between">
             <div>
-                <div className="text-xs text-gray-500">{{ title }}</div>
+                <div className="text-xs text-muted">{{ title }}</div>
                 <AmountTitle 
                     class="text-xl"
                     :amount="balance ?? 0"
                     :sign="'$'"
                     :showDecimals="true"
                 />
-                <div className="text-[11px] text-gray-400 mt-1">Freezed: ${{ freezedBalance?.toFixed(2) }} · Locked: ${{lockedBalance?.toFixed(2)}}</div>
+                <div className="text-[11px] text-dimmed mt-1">Freezed: ${{ freezedBalance?.toFixed(2) }} · Locked: ${{lockedBalance?.toFixed(2)}}</div>
             </div>
             <div className="text-right">
                 <div className="mt-3 flex gap-2" />
@@ -71,7 +71,7 @@ const emit = defineEmits<{
 
 <style scoped lang="scss">
 .card { 
-    border: solid 1px #E6E6E6;
+    border: solid 1px var(--ui-border);
     padding: 0.5rem;
     // margin: 2px;
     // width: 235px;
@@ -84,7 +84,7 @@ const emit = defineEmits<{
             align-items: center;
             h2 {
                 font-size: 1.15rem;
-                color: #1E3050;
+                color: var(--ui-text-highlighted);
             }
         }
     }
@@ -94,7 +94,7 @@ const emit = defineEmits<{
             p {
                 font-weight: bold;
                 font-size: x-large;
-                color: #1E3050;
+                color: var(--ui-text-highlighted);
             }
         }
     }
@@ -106,7 +106,7 @@ const emit = defineEmits<{
             p {
                 font-size: small;
                 margin-left: 2.5px;
-                color: #ADADAD;
+                color: var(--ui-text-muted);
             }
         }
     }

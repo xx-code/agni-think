@@ -28,14 +28,14 @@ const percEv = computed(() => {
                     'font-semibold text-2xl',
                     balanceColor ? balanceColor : ''
                     ]"">{{ showBalanceRemain ? formatCurrency(targetAmount - balance) : formatCurrency(balance) }}</span>
-                <span class="text-gray-400 mx-1">/</span>
-                <span class="font-semibold text-gray-500">{{ formatCurrency(targetAmount)  }}</span>
+                <span class="text-dimmed mx-1">/</span>
+                <span class="font-semibold text-muted">{{ formatCurrency(targetAmount)  }}</span>
             </div>
-            <span v-if="showPercentage" class="text-sm text-gray-500">{{ percEv }}%</span> 
+            <span v-if="showPercentage" class="text-sm text-muted">{{ percEv }}%</span> 
         </div>
         <UProgress 
             :ui="{
-                base: 'bg-gray-50',
+                base: 'bg-default',
                 indicator: progressColor ? progressColor : '' 
             }"
             v-bind:model-value="percEv" 

@@ -27,12 +27,12 @@ export const FUND_TYPE_LABEL: Record<FundType, string> = {
 }
 
 export const FUND_TYPE_CLASS: Record<FundType, string> = { 
-    [FundType.Emergency]: 'text-red-700 bg-red-100', 
-    [FundType.Amortization]: 'text-orange-700 bg-orange-100', 
-    [FundType.SinkingFund]: 'text-amber-700 bg-amber-100', 
-    [FundType.ProjectTarget]: 'text-blue-700 bg-blue-100', 
-    [FundType.Opportunity]: 'text-emerald-700 bg-emerald-100', 
-    [FundType.SavingsGeneral]: 'text-primary-700 bg-primary-50'
+    [FundType.Emergency]: 'text-error bg-error/10', 
+    [FundType.Amortization]: 'text-warning bg-warning/10', 
+    [FundType.SinkingFund]: 'text-warning bg-warning/10', 
+    [FundType.ProjectTarget]: 'text-info bg-info/10', 
+    [FundType.Opportunity]: 'text-success bg-success/10', 
+    [FundType.SavingsGeneral]: 'text-primary bg-primary/10'
 }
 
 export const FUND_TYPE_ICON: Record<FundType, string> = { 
@@ -52,8 +52,8 @@ export const getLabelFundType = (type?: string): string => {
 }
 
 export const getClassFundType = (type?: string): string => {
-    if (!type) return 'text-gray-500 bg-gray-100'
-    return FUND_TYPE_CLASS[type as FundType] ?? 'text-gray-500 bg-gray-100'
+    if (!type) return 'text-muted bg-elevated'
+    return FUND_TYPE_CLASS[type as FundType] ?? 'text-muted bg-elevated'
 }
 
 export const getIconFundType = (type?: string): string => {

@@ -2,35 +2,71 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-@theme {
+@theme static {
   --font-display: 'Geist', system-ui, sans-serif;
   --font-sans: 'Geist', system-ui, sans-serif;
-
-  /* Primary */
+ 
+  /* Primary (échelle complète, jamais inversée) */
   --color-primary-50:  #F7F7F6;
+  --color-primary-100: #EDEDEB;
   --color-primary-200: #D8D8D5;
   --color-primary-300: #B5B5B1;
   --color-primary-400: #6B6B6B;
+  --color-primary-500: #111111;
+  --color-primary-600: #000000;
   --color-primary-700: #000000;
   --color-primary-800: #000000;
   --color-primary-900: #000000;
   --color-primary-950: #000000;
-  --color-primary-500: #111111;
-  --color-primary-600: #000000;
-  --color-primary-100: #EDEDEB;
-
+ 
   /* Neutral */
-  --color-neutral-50:  #FFFFFF;  /* page */
-  --color-neutral-100: #F7F7F6;  /* cartes */
-  --color-neutral-200: #ECECEA;  /* filets */
+  --color-neutral-50:  #FFFFFF; /* page */
+  --color-neutral-100: #F7F7F6; /* cartes */
+  --color-neutral-200: #ECECEA; /* filets */
+  --color-neutral-300: #C9C9C5;
   --color-neutral-400: #9A9A96;
-  --color-neutral-500: #6B6B6B;  /* texte secondaire */
-  --color-neutral-900: #111111;  /* texte principal */
-
-  /* Status */
-  --color-success: #0A7A36;
-  --color-danger:  #B42318;
-  --color-warning: #B54708;
+  --color-neutral-500: #6B6B6B; /* texte secondaire */
+  --color-neutral-600: #50504D;
+  --color-neutral-700: #3A3A37;
+  --color-neutral-800: #2A2A28;
+  --color-neutral-900: #111111; /* texte principal */
+  --color-neutral-950: #0E0E0E;
+}
+ 
+:root, .light {
+  --ui-primary: var(--ui-color-primary-500);
+ 
+  --ui-text: var(--ui-color-neutral-900);
+  --ui-text-muted: var(--ui-color-neutral-500);
+ 
+  --ui-success: #0A7A36;
+  --ui-error:   #B42318;
+  --ui-warning: #B54708;
+}
+ 
+.dark {
+  --ui-primary: #EDEDEB;
+ 
+  --ui-bg:          var(--ui-color-neutral-950); /* page */
+  --ui-bg-muted:    #141414;
+  --ui-bg-elevated: #171717;                     /* cartes */
+  --ui-bg-accented: var(--ui-color-neutral-800);
+  --ui-bg-inverted: #EDEDEB;
+ 
+  --ui-border:          var(--ui-color-neutral-800);
+  --ui-border-muted:    var(--ui-color-neutral-800);
+  --ui-border-accented: var(--ui-color-neutral-700);
+ 
+  --ui-text:             #EDEDEB;
+  --ui-text-highlighted: #FFFFFF;
+  --ui-text-toned:       var(--ui-color-neutral-300);
+  --ui-text-muted:       #A3A39F;
+  --ui-text-dimmed:      #7C7C78;
+  --ui-text-inverted:    var(--ui-color-neutral-950);
+ 
+  --ui-success: #4ADE80;
+  --ui-error:   #F97066;
+  --ui-warning: #FDB022;
 }
 
 @keyframes tab-content-in {

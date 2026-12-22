@@ -36,7 +36,7 @@ export function useAuditLogTable() {
             accessorKey: 'success',
             header: 'Statut',
             cell: ({ row }) => h('span', {
-                class: row.original.success ? 'text-success' : 'text-danger'
+                class: row.original.success ? 'text-success' : 'text-error'
             }, row.original.success ? 'Succès' : 'Échec')
         }
     ]

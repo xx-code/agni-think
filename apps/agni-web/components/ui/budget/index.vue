@@ -238,21 +238,21 @@ async function showMoreBudget() {
         <div class="grid md:grid-cols-3 gap-5 mb-10 grid-cols-1">
             <UiBannerAccountant 
                 title="Budget Total"
-                :icon="{ name: 'i-lucide-target', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7'}"
+                :icon="{ name: 'i-lucide-target', backgroundColor: 'color-mix(in srgb, var(--ui-primary) 10%, transparent)', fontColor: 'var(--ui-primary)'}"
                 :amount="summary?.total ?? 0"
                 :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Dépensé"
-                :icon="{ name: 'i-lucide-piggy-bank', backgroundColor: 'rgba(242, 65, 71, 0.1)', fontColor: '#fb2c36'}"
+                :icon="{ name: 'i-lucide-piggy-bank', backgroundColor: 'color-mix(in srgb, var(--ui-error) 10%, transparent)', fontColor: 'var(--ui-error)'}"
                 :amount="summary?.spend ?? 0"
                 :is-loading="isLoadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Restant"
-                :icon="{ name: 'i-lucide-trending-up', backgroundColor: 'rgba(34, 197, 94, 0.1)', fontColor: '#22c55e'}"
+                :icon="{ name: 'i-lucide-trending-up', backgroundColor: 'color-mix(in srgb, var(--ui-success) 10%, transparent)', fontColor: 'var(--ui-success)'}"
                 :amount="summary?.remain ?? 0"
                 :is-loading="isLoadingSummary"
             />
@@ -334,7 +334,7 @@ async function showMoreBudget() {
 
             <div 
                 v-if="!isLoading && hasMore"
-                class="p-5 rounded-xl bg-gray-50 border border-dashed border-gray-300 h-full flex justify-center cursor-pointer hover:shadow-xs"
+                class="p-5 rounded-xl bg-default border border-dashed border-accented h-full flex justify-center cursor-pointer hover:shadow-xs"
                 @click="showMoreBudget()" >
                 <div class="flex items-center my-8">
                     <span>Afficher plus</span> 

@@ -1,11 +1,13 @@
+import { getPalette, withPaletteAlpha } from '~/utils/palette'
+
 export function generateUUID(): string {
   return crypto.randomUUID().toString()
 }
 
-export function generateShades(baseHue: number, count: number, saturation = 55): string[] {
+export function generateShades(count: number, baseColor = getPalette().primary): string[] {
   return Array.from({ length: count }, (_, i) => {
-    // répartit la luminosité entre 25% (foncé) et 70% (clair)
-    const lightness = 70 - (i * (45 / Math.max(count - 1, 1)))
-    return `hsl(${baseHue}, ${saturation}%, ${lightness}%)`
+    // répartit l'opacité entre 1 et 0.35 pour distinguer les segments
+    const alpha = 1 - (i * (0.65 / Math.max(count - 1, 1)))
+    return withPaletteAlpha(baseColor, alpha)
   })
 }

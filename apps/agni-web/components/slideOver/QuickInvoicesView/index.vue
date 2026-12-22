@@ -20,7 +20,7 @@ function formatInvoiceToSlideItem(invoice: InvoiceType): SlideQuickViewTransacti
     // TODO: REfactor centralize if 3 
     const getInvoicesIcon = () => {
         if (invoice.transactions.length === 0)
-            return [{ name: 'i-lucide-file-question-mark', color: '#b2bac4' }]
+            return [{ name: 'i-lucide-file-question-mark', color: 'var(--ui-text-dimmed)' }]
 
         const seen = new Set<string>()
         const icons: { name: string, color: string }[] = []
@@ -34,7 +34,7 @@ function formatInvoiceToSlideItem(invoice: InvoiceType): SlideQuickViewTransacti
         }
 
         if (icons.length > 3)
-            return [...icons.slice(0, 2), { name: 'i-lucide-plus', color: '#b2bac4' }]
+            return [...icons.slice(0, 2), { name: 'i-lucide-plus', color: 'var(--ui-text-dimmed)' }]
 
         return icons
     } 
@@ -324,14 +324,14 @@ useInfiniteScroll(
                     @freeze="() => openModalEditFreeze()"
                 />
 
-                <div class="flex items-center gap-1 w-fit rounded-xl bg-neutral-100 dark:bg-neutral-800 p-1">
+                <div class="flex items-center gap-1 w-fit rounded-xl bg-elevated p-1">
                     <button
                         @click="showFreeze = false"
                         :class="[
                             'px-3 py-1.5 text-sm font-medium rounded-lg transition-colors',
                             !showFreeze
-                                ? 'bg-white dark:bg-neutral-700 shadow-sm text-neutral-900 dark:text-white'
-                                : 'text-neutral-500 hover:text-neutral-700 dark:text-neutral-400'
+                                ? 'bg-default dark:bg-elevated shadow-sm text-default dark:text-highlighted'
+                                : 'text-muted hover:text-default'
                         ]"
                     >
                         Toutes
@@ -341,8 +341,8 @@ useInfiniteScroll(
                         :class="[
                             'px-3 py-1.5 text-sm font-medium rounded-lg transition-colors',
                             showFreeze
-                                ? 'bg-white dark:bg-neutral-700 shadow-sm text-neutral-900 dark:text-white'
-                                : 'text-neutral-500 hover:text-neutral-700 dark:text-neutral-400'
+                                ? 'bg-default dark:bg-elevated shadow-sm text-default dark:text-highlighted'
+                                : 'text-muted hover:text-default'
                         ]"
                     >
                         Gelées
@@ -366,9 +366,9 @@ useInfiniteScroll(
                     class="text-center py-12">
                     <UIcon 
                         name="i-lucide-inbox" 
-                        class="w-12 h-12 mx-auto text-gray-400 mb-3"
+                        class="w-12 h-12 mx-auto text-dimmed mb-3"
                     />
-                    <p class="text-gray-600 dark:text-gray-400">
+                    <p class="text-toned dark:text-muted">
                         Aucune transaction trouvée
                     </p>
                 </div>

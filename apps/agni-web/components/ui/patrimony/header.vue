@@ -31,30 +31,30 @@ const percentageLiability =  computed(() => {
     <div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 ">
             <UiCard>
-                <h4 class="text-md font-semibold text-gray-400 mb-2">Valeur nette totale</h4>
-                <p class="font-semibold text-2xl text-gray-800">
+                <h4 class="text-md font-semibold text-dimmed mb-2">Valeur nette totale</h4>
+                <p class="font-semibold text-2xl text-default">
                     {{ formatCurrency(networth) }}
                 </p>
             </UiCard>
 
             <UiCard>
-                <h4 class="text-md font-semibold text-gray-400 mb-2">Évolution mensuelle</h4>
+                <h4 class="text-md font-semibold text-dimmed mb-2">Évolution mensuelle</h4>
                 <p :class="[
                     'font-semibold text-2xl flex items-center gap-1',
-                    monthlyEvolution > 0 ? 'text-green-500' : 'text-red-500']">
+                    monthlyEvolution > 0 ? 'text-success' : 'text-error']">
                     {{ roundNumber(monthlyEvolution) }}%
                 </p>
             </UiCard>
 
             <UiCard>
-                <h4 class="text-md font-semibold text-gray-400 mb-2">Actifs vs Passifs</h4>
+                <h4 class="text-md font-semibold text-dimmed mb-2">Actifs vs Passifs</h4>
                 <div class="flex items-center justify-between font-semibold text-2xl mb-2">
-                    <h3 class="text-green-500">{{ roundNumber(percentageAsset) }}%</h3>
-                    <h3 class="text-red-500">{{ roundNumber(percentageLiability) }}%</h3>
+                    <h3 class="text-success">{{ roundNumber(percentageAsset) }}%</h3>
+                    <h3 class="text-error">{{ roundNumber(percentageLiability) }}%</h3>
                 </div>
                 <div class="w-full flex">
-                    <div class="bg-green-700 p-1 rounded-l-full" :style="{width: `${percentageAsset}%`}" />
-                    <div class="bg-red-700 p-1 rounded-r-full" :style="{width: `${percentageLiability}%`}" />
+                    <div class="bg-success p-1 rounded-l-full" :style="{width: `${percentageAsset}%`}" />
+                    <div class="bg-error p-1 rounded-r-full" :style="{width: `${percentageLiability}%`}" />
                 </div>
             </UiCard>
         </div>

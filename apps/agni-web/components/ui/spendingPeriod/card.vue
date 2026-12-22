@@ -20,15 +20,15 @@ const emit = defineEmits<{
 
 
 function getBarColor(percent: number): string {
-    if (percent >= 100) return 'bg-red-400'
-    if (percent >= 75) return 'bg-yellow-400'
-    return 'bg-emerald-400'
+    if (percent >= 100) return 'bg-error/20'
+    if (percent >= 75) return 'bg-warning/20'
+    return 'bg-success/20'
 }
 
 function getStatusColor(percent: number): string {
-    if (percent >= 100) return 'text-red-500'
-    if (percent >= 75) return 'text-yellow-500'
-    return 'text-emerald-500'
+    if (percent >= 100) return 'text-error'
+    if (percent >= 75) return 'text-warning'
+    return 'text-success'
 }
 </script>
 
@@ -37,14 +37,14 @@ function getStatusColor(percent: number): string {
         <!-- Card header -->
         <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-3 min-w-0">
-                <div class="flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-gray-50">
-                    <UIcon name="i-lucide-calendar-range" class="w-5 h-5 text-gray-600" />
+                <div class="flex items-center justify-center w-10 h-10 shrink-0 rounded-xl bg-default">
+                    <UIcon name="i-lucide-calendar-range" class="w-5 h-5 text-toned" />
                 </div>
                 <div class="min-w-0">
-                    <h3 class="font-bold text-gray-900 leading-tight truncate">
+                    <h3 class="font-bold text-default leading-tight truncate">
                         {{ formatDate(period.startDate) }}
                     </h3>
-                    <p class="text-xs text-gray-400">au {{ formatDate(period.endDate) }}</p>
+                    <p class="text-xs text-dimmed">au {{ formatDate(period.endDate) }}</p>
                 </div>
             </div>
 
@@ -60,10 +60,10 @@ function getStatusColor(percent: number): string {
         <!-- Expenses ratio -->
         <!-- <div class="space-y-1.5">
             <div class="flex justify-between items-center">
-                <span class="text-xs text-gray-500">Dépenses sur revenus</span>
-                <span class="text-xs font-medium text-gray-500">{{ expenseRatio }}%</span>
+                <span class="text-xs text-muted">Dépenses sur revenus</span>
+                <span class="text-xs font-medium text-muted">{{ expenseRatio }}%</span>
             </div>
-            <div class="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
+            <div class="h-2 w-full bg-elevated rounded-full overflow-hidden">
                 <div
                     class="h-full rounded-full transition-all duration-500"
                     :class="getBarColor(expenseRatio)"
@@ -73,26 +73,26 @@ function getStatusColor(percent: number): string {
         </div> -->
 
         <!-- Key metrics -->
-        <!-- <div class="grid grid-cols-3 gap-2 pt-2 border-t border-gray-50">
+        <!-- <div class="grid grid-cols-3 gap-2 pt-2 border-t border-muted">
             <div class="text-center">
-                <p class="text-xs text-gray-400 mb-0.5">Revenus</p>
-                <p class="text-sm font-semibold text-gray-700">{{ formatCurrency(period.snapshot.income) }}</p>
+                <p class="text-xs text-dimmed mb-0.5">Revenus</p>
+                <p class="text-sm font-semibold text-default">{{ formatCurrency(period.snapshot.income) }}</p>
             </div>
-            <div class="text-center border-x border-gray-100">
-                <p class="text-xs text-gray-400 mb-0.5">Dépenses</p>
+            <div class="text-center border-x border-muted">
+                <p class="text-xs text-dimmed mb-0.5">Dépenses</p>
                 <p class="text-sm font-bold" :class="getStatusColor(expenseRatio)">
                     {{ formatCurrency(expense) }}
                 </p>
             </div>
             <div class="text-center">
-                <p class="text-xs text-gray-400 mb-0.5">Montant libre</p>
-                <p class="text-sm font-semibold text-gray-700">{{ formatCurrency((period.freeAmount)) }}</p>
+                <p class="text-xs text-dimmed mb-0.5">Montant libre</p>
+                <p class="text-sm font-semibold text-default">{{ formatCurrency((period.freeAmount)) }}</p>
             </div>
         </div> -->
 
         <!-- Footer -->
         <!-- <div class="flex items-center justify-between">
-            <div class="flex items-center gap-1.5 text-xs text-gray-400">
+            <div class="flex items-center gap-1.5 text-xs text-dimmed">
                 <UIcon name="i-lucide-target" class="w-3.5 h-3.5" />
                 <span>{{ period.savingRateTarget }}% d'épargne · {{ period.wishlistItems.length }} achats</span>
             </div>

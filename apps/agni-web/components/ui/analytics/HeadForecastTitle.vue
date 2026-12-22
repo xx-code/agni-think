@@ -15,9 +15,9 @@ const props = withDefaults(
 
 <template>
     <div class="flex items-center flex-col w-full">
-        <h1 class="text-sm text-neutral-501 text-center">{{ title }}</h1>
+        <h1 class="text-sm text-muted text-center">{{ title }}</h1>
         <p :class="[ 
-            colorIndicator ?  `${amount > 0 ? 'text-green-600' : 'text-red-600'}` : 'text-lg text-neutral-900']">
+            colorIndicator ?  `${amount > 0 ? 'text-success' : 'text-error'}` : 'text-lg text-default']">
             {{ isPercentage ? `${roundNumber(amount)}%` : formatCurrency(amount) }}</p>
     </div>
 </template>

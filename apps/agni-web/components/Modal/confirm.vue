@@ -27,19 +27,19 @@ const isDanger = computed(() => props.data.variant === 'danger')
                     <div
                         class="flex items-center justify-center rounded-full shrink-0 size-10"
                         :class="isDanger
-                            ? 'bg-red-100 dark:bg-red-500/10'
-                            : 'bg-primary-100 dark:bg-primary-500/10'"
+                            ? 'bg-error/10'
+                            : 'bg-primary/10'"
                     >
                         <UIcon
                             :name="isDanger ? 'i-lucide-triangle-alert' : 'i-lucide-circle-help'"
                             class="text-xl"
-                            :class="isDanger ? 'text-red-500' : 'text-primary-500'"
+                            :class="isDanger ? 'text-error' : 'text-primary'"
                         />
                     </div>
 
                     <div class="flex-1 min-w-0 pt-1">
                         <h2 class="text-base font-semibold text-highlighted">{{ data.title }}</h2>
-                        <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+                        <p class="text-sm text-muted mt-1">
                             {{ data.description }}
                         </p>
                     </div>

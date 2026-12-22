@@ -78,7 +78,7 @@ onMounted(async () => {
 
 <style scoped lang="scss">
 .notification-button {
-  background: rgba(103, 85, 215, 0.08);
+  background: color-mix(in srgb, var(--ui-primary) 8%, transparent);
   border: none;
   border-radius: 12px;
   display: flex;
@@ -91,9 +91,9 @@ onMounted(async () => {
   position: relative;
 
   &:hover {
-    background: rgba(103, 85, 215, 0.15);
+    background: color-mix(in srgb, var(--ui-primary) 15%, transparent);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(103, 85, 215, 0.2);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--ui-primary) 20%, transparent);
   }
 
   &:active {
@@ -106,7 +106,7 @@ onMounted(async () => {
   }
 
   &:focus-visible {
-    outline: 2px solid #6755d7;
+    outline: 2px solid var(--ui-primary);
     outline-offset: 2px;
   }
 }

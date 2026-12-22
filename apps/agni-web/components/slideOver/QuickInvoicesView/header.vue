@@ -36,13 +36,13 @@ const emit = defineEmits<{
             </div>
             
             <div class="flex gap-3 p-1">
-                <div class="flex-1 bg-neutral-50 p-2 rounded-lg">
-                    <h5 class="font-semibold text-gray-500 text-sm">Revenus</h5>
-                    <p class="text-green-600 font-medium">{{ formatCurrency(gains)  }}</p>
+                <div class="flex-1 bg-default p-2 rounded-lg">
+                    <h5 class="font-semibold text-muted text-sm">Revenus</h5>
+                    <p class="text-success font-medium">{{ formatCurrency(gains)  }}</p>
                 </div>
-                <div class="flex-1 bg-neutral-50 p-2 rounded-lg ">
-                    <h5 class="font-semibold text-gray-500 text-sm">Depense</h5>
-                    <p class="text-red-600 font-medium">{{ formatCurrency(spend) }}</p>
+                <div class="flex-1 bg-default p-2 rounded-lg ">
+                    <h5 class="font-semibold text-muted text-sm">Depense</h5>
+                    <p class="text-error font-medium">{{ formatCurrency(spend) }}</p>
                 </div>
             </div>
 

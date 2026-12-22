@@ -13,10 +13,10 @@ export const AUDIT_LOG_TYPE_LABEL: Record<AuditLogType, string> = {
 }
 
 export const AUDIT_LOG_TYPE_CLASS_TAG: Record<AuditLogType, string> = { 
-    [AuditLogType.Archive]: 'text-amber-700 bg-amber-100',
-    [AuditLogType.Create]: 'text-emerald-700 bg-emerald-100',
-    [AuditLogType.Delete]: 'text-red-700 bg-red-100',
-    [AuditLogType.Update]: 'text-blue-700 bg-blue-100'
+    [AuditLogType.Archive]: 'text-warning bg-warning/10',
+    [AuditLogType.Create]: 'text-success bg-success/10',
+    [AuditLogType.Delete]: 'text-error bg-error/10',
+    [AuditLogType.Update]: 'text-info bg-info/10'
 }
 
 export const getLabelAuditLogType = (type?: string): string => {
@@ -25,6 +25,6 @@ export const getLabelAuditLogType = (type?: string): string => {
 }
 
 export const getClassTagAuditLogType = (type?: string): string => {
-    if (!type) return 'text-gray-500 bg-gray-100'
-    return AUDIT_LOG_TYPE_CLASS_TAG[type as AuditLogType] ?? 'text-gray-500 bg-gray-100'
+    if (!type) return 'text-muted bg-elevated'
+    return AUDIT_LOG_TYPE_CLASS_TAG[type as AuditLogType] ?? 'text-muted bg-elevated'
 }

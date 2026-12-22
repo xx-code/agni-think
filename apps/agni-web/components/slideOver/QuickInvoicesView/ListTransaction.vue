@@ -70,11 +70,11 @@ function getDropdownItems(invoice: SlideQuickViewTransactionType): DropdownMenuI
 
 function getTypeColor(type: string) {
     if (type.toLowerCase() === 'income')
-        return '#10b981'
+        return 'var(--ui-success)'
     else if (type.toLowerCase() === 'other')
-        return '#b2bac4'
+        return 'var(--ui-text-dimmed)'
     else
-        return '#ef4444'
+        return 'var(--ui-error)'
 }
 
 
@@ -82,7 +82,7 @@ function getTypeColor(type: string) {
 
 <template>
     <div class="relative space-y-6">
-        <div class="w-px h-full bg-neutral-200 absolute left-1.5 -z-10"></div>
+        <div class="w-px h-full bg-accented absolute left-1.5 -z-10"></div>
         <div class="flex items-center gap-5" 
             v-for="invoice in invoices" 
             :key="invoice.id">
@@ -91,7 +91,7 @@ function getTypeColor(type: string) {
                 <div
                     v-for="(icon, idx) in invoice.icons"
                     :key="icon.name + idx"
-                    class="flex items-center justify-center rounded-full ring-2 ring-white dark:ring-neutral-900"
+                    class="flex items-center justify-center rounded-full ring-2 ring-default"
                     :class="{ '-ml-2': idx > 0 }"
                     :style="{ background: withAlpha(icon.color), width: '26px', height: '26px' }"
                 >
@@ -120,8 +120,8 @@ function getTypeColor(type: string) {
 
         <!-- Infinite Scroll Sentinel & Status indicators -->
         <div class="py-4 text-center">
-            <p v-if="loading" class="text-gray-500">Chargement des articles...</p>
-            <p v-else-if="!hasMore" class="text-gray-400 text-sm">No more items to display</p>
+            <p v-if="loading" class="text-muted">Chargement des articles...</p>
+            <p v-else-if="!hasMore" class="text-dimmed text-sm">No more items to display</p>
         </div>
     </div> 
 </template>

@@ -19,13 +19,13 @@ defineProps<{
   justify-content: space-between;
   align-items: center;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid #f1f3f5;
+  border-bottom: 1px solid var(--ui-border);
 }
 
 .title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--ui-text-highlighted);
   margin: 0;
 }
 

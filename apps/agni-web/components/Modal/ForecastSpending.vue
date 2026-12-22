@@ -157,7 +157,7 @@ function reset() {
                         <p class="text-sm font-medium text-highlighted">Achats envisagés</p>
                         <UButton size="xs" variant="ghost" icon="i-lucide-plus" label="Ajouter" @click="addWantItem" />
                     </div>
-                    <p v-if="wantItems.length === 0" class="text-sm text-neutral-400">
+                    <p v-if="wantItems.length === 0" class="text-sm text-dimmed">
                         Aucun achat à simuler — la prévision portera uniquement sur vos revenus et dépenses habituels.
                     </p>
                     <div v-for="(item, idx) in wantItems" :key="idx" class="flex items-center gap-2">
@@ -175,7 +175,7 @@ function reset() {
                         <p class="text-sm font-medium text-highlighted">Épargne supplémentaire</p>
                         <UButton size="xs" variant="ghost" icon="i-lucide-plus" label="Ajouter" @click="addSavingIncome" />
                     </div>
-                    <p v-if="savingAdditionalIncome.length === 0" class="text-sm text-neutral-400">
+                    <p v-if="savingAdditionalIncome.length === 0" class="text-sm text-dimmed">
                         Aucun revenu supplémentaire à épargner ajouté.
                     </p>
                     <div v-for="(item, idx) in savingAdditionalIncome" :key="idx" class="flex items-center gap-2">
@@ -193,7 +193,7 @@ function reset() {
                 <div>
                     <button
                         type="button"
-                        class="flex items-center gap-1.5 text-sm text-neutral-400 hover:text-neutral-600"
+                        class="flex items-center gap-1.5 text-sm text-dimmed hover:text-toned"
                         @click="showAdvanced = !showAdvanced"
                     >
                         <UIcon :name="showAdvanced ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'" class="text-xs" />
@@ -209,7 +209,7 @@ function reset() {
                     </div>
                 </div>
 
-                <p v-if="errorMessage" class="text-sm text-red-500">{{ errorMessage }}</p>
+                <p v-if="errorMessage" class="text-sm text-error">{{ errorMessage }}</p>
 
                 <div class="flex justify-end gap-2 pt-2 border-t border-default">
                     <UButton label="Annuler" variant="outline" color="neutral" :disabled="isLoading" @click="emit('close', false)" />
@@ -226,51 +226,51 @@ function reset() {
             <div v-else-if="result" class="space-y-6">
                 <div
                     class="rounded-xl p-4 text-center"
-                    :class="result.remainAmount >= 0 ? 'bg-emerald-50 dark:bg-emerald-500/10' : 'bg-red-50 dark:bg-red-500/10'"
+                    :class="result.remainAmount >= 0 ? 'bg-success/10' : 'bg-error/10'"
                 >
-                    <p class="text-xs uppercase tracking-wide" :class="result.remainAmount >= 0 ? 'text-emerald-600' : 'text-red-600'">
+                    <p class="text-xs uppercase tracking-wide" :class="result.remainAmount >= 0 ? 'text-success' : 'text-error'">
                         Solde restant prévu
                     </p>
-                    <p class="text-3xl font-semibold mt-1" :class="result.remainAmount >= 0 ? 'text-emerald-600' : 'text-red-600'">
+                    <p class="text-3xl font-semibold mt-1" :class="result.remainAmount >= 0 ? 'text-success' : 'text-error'">
                         {{ formatCurrency(result.remainAmount) }}
                     </p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
-                    <div class="rounded-xl p-3 bg-emerald-50 dark:bg-emerald-500/10">
-                        <p class="text-xs text-emerald-600">Revenus attendus</p>
-                        <p class="text-lg font-semibold text-emerald-600">{{ formatCurrency(result.totalExpectedIncome) }}</p>
+                    <div class="rounded-xl p-3 bg-success/10">
+                        <p class="text-xs text-success">Revenus attendus</p>
+                        <p class="text-lg font-semibold text-success">{{ formatCurrency(result.totalExpectedIncome) }}</p>
                     </div>
-                    <div class="rounded-xl p-3 bg-red-50 dark:bg-red-500/10">
-                        <p class="text-xs text-red-600">Dépenses attendues</p>
-                        <p class="text-lg font-semibold text-red-600">{{ formatCurrency(result.totalExpectedExpense) }}</p>
+                    <div class="rounded-xl p-3 bg-error/10">
+                        <p class="text-xs text-error">Dépenses attendues</p>
+                        <p class="text-lg font-semibold text-error">{{ formatCurrency(result.totalExpectedExpense) }}</p>
                     </div>
                 </div>
 
                 <div class="space-y-1.5">
                     <p class="text-sm font-medium text-highlighted mb-2">Détail</p>
                     <div class="flex justify-between text-sm">
-                        <span class="text-neutral-500">Revenus</span>
+                        <span class="text-muted">Revenus</span>
                         <span class="font-medium">{{ formatCurrency(result.expectedIncome) }}</span>
                     </div>
                     <div class="flex justify-between text-sm">
-                        <span class="text-neutral-500">Dépenses fixes</span>
+                        <span class="text-muted">Dépenses fixes</span>
                         <span class="font-medium">{{ formatCurrency(result.expectedFixExpense) }}</span>
                     </div>
                     <div class="flex justify-between text-sm">
-                        <span class="text-neutral-500">Dépenses variables</span>
+                        <span class="text-muted">Dépenses variables</span>
                         <span class="font-medium">{{ formatCurrency(result.expectedVariableExpense) }}</span>
                     </div>
                     <div class="flex justify-between text-sm">
-                        <span class="text-neutral-500">Transactions gelées prévues</span>
+                        <span class="text-muted">Transactions gelées prévues</span>
                         <span class="font-medium">{{ formatCurrency(result.expectedPlanFreezeExpense) }}</span>
                     </div>
                     <div class="flex justify-between text-sm">
-                        <span class="text-neutral-500">Budgets</span>
+                        <span class="text-muted">Budgets</span>
                         <span class="font-medium">{{ formatCurrency(result.expectedBudgetExpense) }}</span>
                     </div>
                     <div class="flex justify-between text-sm">
-                        <span class="text-neutral-500">Épargne</span>
+                        <span class="text-muted">Épargne</span>
                         <span class="font-medium">{{ formatCurrency(result.expectedSaving) }}</span>
                     </div>
                 </div>
@@ -281,7 +281,7 @@ function reset() {
                         <div v-if="result.itemsApproved.length > 0">
                             <p class="text-sm font-medium text-highlighted mb-2">Achats possibles</p>
                             <div v-for="item in result.itemsApproved" :key="item.description" class="flex items-center gap-2 text-sm py-1">
-                                <UIcon name="i-lucide-check-circle-2" class="text-emerald-500 shrink-0" />
+                                <UIcon name="i-lucide-check-circle-2" class="text-success shrink-0" />
                                 <span class="flex-1 truncate">{{ item.description }}</span>
                                 <span class="font-medium">{{ formatCurrency(item.amount) }}</span>
                             </div>
@@ -289,7 +289,7 @@ function reset() {
                         <div v-if="result.itemsRejected.length > 0">
                             <p class="text-sm font-medium text-highlighted mb-2">Achats à reporter</p>
                             <div v-for="item in result.itemsRejected" :key="item.description" class="flex items-center gap-2 text-sm py-1">
-                                <UIcon name="i-lucide-circle-x" class="text-red-500 shrink-0" />
+                                <UIcon name="i-lucide-circle-x" class="text-error shrink-0" />
                                 <span class="flex-1 truncate">{{ item.description }}</span>
                                 <span class="font-medium">{{ formatCurrency(item.amount) }}</span>
                             </div>

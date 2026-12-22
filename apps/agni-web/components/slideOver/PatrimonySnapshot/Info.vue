@@ -11,13 +11,13 @@ const { balance, title, evolution, type } = defineProps<{
 const getIndicator = computed(() => {
     const ev = roundNumber(evolution)
     if (ev === 0)
-        return { textColor: 'text-gray-400', icon: 'i-lucide-minus' }
+        return { textColor: 'text-dimmed', icon: 'i-lucide-minus' }
 
     let isUp = ev > 0
     if (type === 'Liability')
         isUp = ev < 0
     
-    return isUp ? { textColor: 'text-green-500', icon: 'i-lucide-trending-up' } : { textColor: 'text-red-500', icon: 'i-lucide-trending-down'}
+    return isUp ? { textColor: 'text-success', icon: 'i-lucide-trending-up' } : { textColor: 'text-error', icon: 'i-lucide-trending-down'}
 })
 
 

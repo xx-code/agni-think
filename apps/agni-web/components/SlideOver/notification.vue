@@ -59,11 +59,11 @@ async function deleteNotification(id: string) {
 <template>
     <USlideover :close="{ onClick: () => emit('close', false) }">
         <template #body>
-            <div class="divide-y divide-gray-200">
+            <div class="divide-y divide-default">
                 <div
                     v-for="notification in notifications?.items"
                     :key="notification.id"
-                    class="flex items-start justify-between px-4 py-3 hover:bg-gray-50 cursor-pointer"
+                    class="flex items-start justify-between px-4 py-3 hover:bg-default cursor-pointer"
                     @click="toggleReadState(notification)"
                 >
                     <!-- Zone gauche : indicateur + contenu -->
@@ -71,21 +71,21 @@ async function deleteNotification(id: string) {
                     <!-- Point indicateur de lecture -->
                     <span
                         class="mt-2 h-2 w-2 rounded-full"
-                        :class="notification.isRead ? 'bg-transparent' : 'bg-blue-500'"
+                        :class="notification.isRead ? 'bg-transparent' : 'bg-info'"
                     ></span>
 
                     <div>
                         <h4
                         class="text-sm font-medium"
-                        :class="notification.isRead ? 'text-gray-500' : 'text-gray-900'">
+                        :class="notification.isRead ? 'text-muted' : 'text-default'">
                         {{ notification.title }}
                         </h4>
                         <p
                         class="text-sm"
-                        :class="notification.isRead ? 'text-gray-400' : 'text-gray-700'">
+                        :class="notification.isRead ? 'text-dimmed' : 'text-default'">
                         {{ notification.content }}
                         </p>
-                        <p class="text-xs text-gray-400 mt-1">
+                        <p class="text-xs text-dimmed mt-1">
                         {{
                             new Date(notification.dateTime).toLocaleDateString('fr-FR', {
                             day: 'numeric',
@@ -101,7 +101,7 @@ async function deleteNotification(id: string) {
 
                     <!-- Bouton supprimer -->
                     <button
-                        class="text-gray-400 hover:text-red-500 transition"
+                        class="text-dimmed hover:text-error transition"
                         @click.stop="deleteNotification(notification.id)"
                         title="Supprimer">
                     ✕

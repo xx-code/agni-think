@@ -242,7 +242,7 @@ function getCategoryById(id: string) {
         <template #body>
             <UForm :schema="schema" :state="form" class="space-y-6" @submit="onSubmit">
                 <!-- En-tête de la transaction -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 space-y-4">
+                <div class="bg-default dark:bg-elevated rounded-lg p-4 space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <UFormField label="Source de fond" name="fundAccountId" required>
                             <USelect 
@@ -305,7 +305,7 @@ function getCategoryById(id: string) {
                 <!-- Liste des records -->
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                        <h3 class="text-lg font-semibold text-default dark:text-highlighted">
                             Articles ({{ form.transactions?.length || 0 }})
                         </h3>
                         <UButton 
@@ -321,7 +321,7 @@ function getCategoryById(id: string) {
                         <div 
                             v-for="(record, index) in form.transactions" 
                             :key="index"
-                            class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-900 space-y-4"
+                            class="border border-default rounded-lg p-4 bg-default space-y-4"
                         >
                             <!-- En-tête du record -->
                             <div class="flex items-center justify-between">
@@ -342,7 +342,7 @@ function getCategoryById(id: string) {
                                             :style="{ color: getCategoryById(record.categoryId)?.color }" 
                                         />
                                     </div>
-                                    <span class="font-medium text-gray-700 dark:text-gray-300">
+                                    <span class="font-medium text-default dark:text-toned">
                                         Article {{ index + 1 }}
                                     </span>
                                 </div>
@@ -468,7 +468,7 @@ function getCategoryById(id: string) {
                                     >
                                         <template #item="{ item }">
                                             <div class="flex items-center gap-2">
-                                                <UIcon name="i-lucide-pie-chart" class="text-primary-500" />
+                                                <UIcon name="i-lucide-pie-chart" class="text-primary" />
                                                 <span>{{ item.label }}</span>
                                             </div>
                                         </template>
@@ -482,7 +482,7 @@ function getCategoryById(id: string) {
                 <!-- Section des déductions -->
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                        <h3 class="text-lg font-semibold text-default dark:text-highlighted">
                             Déductions ({{ form.deductions?.length || 0 }})
                         </h3>
                         <UButton 
@@ -498,12 +498,12 @@ function getCategoryById(id: string) {
                         <div 
                             v-for="(deduction, index) in form.deductions" 
                             :key="index"
-                            class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-900"
+                            class="border border-default rounded-lg p-4 bg-default"
                         >
                             <div class="flex items-center justify-between mb-3">
                                 <div class="flex items-center gap-2">
-                                    <UIcon name="i-lucide-minus-circle" class="text-orange-500" />
-                                    <span class="font-medium text-gray-700 dark:text-gray-300">
+                                    <UIcon name="i-lucide-minus-circle" class="text-warning" />
+                                    <span class="font-medium text-default dark:text-toned">
                                         Déduction {{ index + 1 }}
                                     </span>
                                     <UBadge 
@@ -543,7 +543,7 @@ function getCategoryById(id: string) {
                                         <template #item="{ item }">
                                             <div class="flex flex-col gap-1">
                                                 <span class="font-medium">{{ item.label }}</span>
-                                                <span class="text-xs text-gray-500">{{ item.description }}</span>
+                                                <span class="text-xs text-muted">{{ item.description }}</span>
                                             </div>
                                         </template>
                                     </USelectMenu>
@@ -567,10 +567,10 @@ function getCategoryById(id: string) {
                             <!-- Affichage du montant calculé -->
                             <div 
                                 v-if="deduction.deductionId && deduction.amount > 0"
-                                class="mt-3 p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg"
+                                class="mt-3 p-3 bg-warning/10 dark:bg-warning/20 rounded-lg"
                             >
                                 <div class="flex items-center justify-between text-sm">
-                                    <span class="text-gray-600 dark:text-gray-400">
+                                    <span class="text-toned dark:text-muted">
                                         Montant calculé
                                         <span class="text-xs ml-1">
                                             ({{ getDeductionById(deduction.deductionId)?.mode === 'Rate' 
@@ -578,7 +578,7 @@ function getCategoryById(id: string) {
                                                 : 'Montant fixe' }})
                                         </span>
                                     </span>
-                                    <span class="font-semibold text-orange-600">
+                                    <span class="font-semibold text-warning">
                                         - {{ new Intl.NumberFormat('fr-CA', { 
                                             style: 'currency', 
                                             currency: 'CAD' 
@@ -589,19 +589,19 @@ function getCategoryById(id: string) {
                         </div>
                     </div>
 
-                    <div v-else class="text-center py-8 text-gray-500 dark:text-gray-400">
+                    <div v-else class="text-center py-8 text-muted">
                         <UIcon name="i-lucide-info" class="text-2xl mb-2" />
                         <p class="text-sm">Aucune déduction ajoutée</p>
                     </div>
                 </div>
 
                 <!-- Récapitulatif -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 space-y-3">
+                <div class="bg-default dark:bg-elevated rounded-lg p-4 space-y-3">
                     <div class="flex justify-between items-center">
-                        <span class="text-sm text-gray-600 dark:text-gray-400">
+                        <span class="text-sm text-toned dark:text-muted">
                             Sous-total
                         </span>
-                        <span class="text-lg font-semibold text-gray-900 dark:text-white">
+                        <span class="text-lg font-semibold text-default dark:text-highlighted">
                             {{ new Intl.NumberFormat('fr-CA', { 
                                 style: 'currency', 
                                 currency: 'CAD' 
@@ -609,7 +609,7 @@ function getCategoryById(id: string) {
                         </span>
                     </div>
 
-                    <div v-if="deductionsTotal > 0" class="flex justify-between items-center text-orange-600">
+                    <div v-if="deductionsTotal > 0" class="flex justify-between items-center text-warning">
                         <span class="text-sm">
                             Déductions
                         </span>
@@ -621,13 +621,13 @@ function getCategoryById(id: string) {
                         </span>
                     </div>
 
-                    <div class="border-t border-gray-200 dark:border-gray-700 pt-3">
+                    <div class="border-t border-default pt-3">
                         <div class="flex justify-between items-center">
-                            <span class="text-lg font-semibold text-gray-900 dark:text-white">
+                            <span class="text-lg font-semibold text-default dark:text-highlighted">
                                 Total
                             </span>
                             <span 
-                                class="text-2xl font-bold text-red-600"
+                                class="text-2xl font-bold text-error"
                             >
                                 {{ new Intl.NumberFormat('fr-CA', { 
                                     style: 'currency', 
@@ -635,7 +635,7 @@ function getCategoryById(id: string) {
                                 }).format(totalWithDeductions) }}
                             </span>
                         </div>
-                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                        <p class="text-sm text-toned dark:text-muted mt-1">
                             {{ form.transactions?.length || 0 }} article{{ (form.transactions?.length || 0) > 1 ? 's' : '' }}
                             <span v-if="form.deductions && form.deductions.length > 0">
                                 · {{ form.deductions.length }} déduction{{ form.deductions.length > 1 ? 's' : '' }}
@@ -645,7 +645,7 @@ function getCategoryById(id: string) {
                 </div>
 
                 <!-- Actions -->
-                <div class="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex justify-end gap-3 pt-4 border-t border-default">
                     <UButton 
                         label="Annuler" 
                         color="neutral"

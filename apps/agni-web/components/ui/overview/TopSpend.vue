@@ -18,7 +18,7 @@ const { isLoading, isSpendingPeriod, items } = defineProps<{
             <h1 class="text-primary text-lg font-bold">
                 {{ isSpendingPeriod ? 'Top dépenses de la periode' : 'Top dépenses' }}
             </h1>
-            <div class="flex flex-col gap-2 bg-neutral-100 rounded-3xl p-5">
+            <div class="flex flex-col gap-2 bg-elevated rounded-3xl p-5">
                 <div
                     v-for="category in items"
                     :key="category.categoryId"
@@ -45,7 +45,7 @@ const { isLoading, isSpendingPeriod, items } = defineProps<{
                 <div class="flex justify-center p-4">
                     <div>
                         <UIcon name="i-lucide-mop" />
-                        <p class="text-gray-500 font-semibold">Pas de dépense ce mois</p>
+                        <p class="text-muted font-semibold">Pas de dépense ce mois</p>
                     </div>
                 </div>
             </div>

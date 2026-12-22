@@ -72,17 +72,17 @@ const formatActionItems = () => {
 const actionItems = ref<DropdownMenuItem[][]>(formatActionItems()) 
 
 const MOVEMENT_COLORS: Record<string, string> = {
-    income: '#10b981',
-    other: '#b2bac4',
+    income: 'var(--ui-success)',
+    other: 'var(--ui-text-dimmed)',
 }
-const DEFAULT_MOVEMENT_COLOR = '#ef4444'
+const DEFAULT_MOVEMENT_COLOR = 'var(--ui-error)'
 
 function getMovementColor(type?: string) {
     return MOVEMENT_COLORS[type?.toLowerCase() ?? ''] ?? DEFAULT_MOVEMENT_COLOR
 }
 
 function getRecordTypeColor(type?: string) {
-    return type?.toLowerCase() === 'credit' ? '#10b981' : '#ef4444'
+    return type?.toLowerCase() === 'credit' ? 'var(--ui-success)' : 'var(--ui-error)'
 }
 
 const invoiceDescription = computed(() => {
@@ -94,7 +94,7 @@ const invoiceDescription = computed(() => {
 
 const invoiceIcons = computed(() => {
     if (data.transactions.length === 0)
-        return [{ name: 'i-lucide-file-question-mark', color: '#b2bac4' }]
+        return [{ name: 'i-lucide-file-question-mark', color: 'var(--ui-text-dimmed)' }]
 
     const seen = new Set<string>()
     const icons: { name: string, color: string }[] = []
@@ -108,7 +108,7 @@ const invoiceIcons = computed(() => {
     }
 
     if (icons.length > 3)
-        return [...icons.slice(0, 2), { name: 'i-lucide-plus', color: '#b2bac4' }]
+        return [...icons.slice(0, 2), { name: 'i-lucide-plus', color: 'var(--ui-text-dimmed)' }]
 
     return icons
 })
@@ -119,7 +119,7 @@ const invoiceColor = computed(() => getMovementColor(data.type))
 <template>
     <UiListCard>
         <div
-            class="group flex items-center gap-3 p-4 cursor-pointer select-none hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors"
+            class="group flex items-center gap-3 p-4 cursor-pointer select-none hover:bg-default dark:hover:bg-elevated/50 transition-colors"
             @click="isExpanded = !isExpanded"
         >
             <UButton
@@ -139,7 +139,7 @@ const invoiceColor = computed(() => getMovementColor(data.type))
                         color="warning"
                     >En attend</UKbd>
                 </div>
-                <p class="text-sm font-medium text-neutral-400 truncate">{{ invoiceDescription }}</p>
+                <p class="text-sm font-medium text-dimmed truncate">{{ invoiceDescription }}</p>
             </div>
 
             <div class="flex items-center gap-4 shrink-0">
@@ -147,7 +147,7 @@ const invoiceColor = computed(() => getMovementColor(data.type))
                     <div
                         v-for="(icon, idx) in invoiceIcons"
                         :key="icon.name + idx"
-                        class="flex items-center justify-center rounded-full ring-2 ring-white dark:ring-neutral-900"
+                        class="flex items-center justify-center rounded-full ring-2 ring-default"
                         :class="{ '-ml-2': idx > 0 }"
                         :style="{ background: withAlpha(icon.color), width: '26px', height: '26px' }"
                     >
@@ -174,7 +174,7 @@ const invoiceColor = computed(() => getMovementColor(data.type))
         </div>
 
         <!-- Détail : partage le même conteneur que le header, séparé par une simple bordure -->
-        <div v-if="isExpanded" class="border-t border-neutral-200 dark:border-neutral-800 px-4 pb-4 pt-3 space-y-3">
+        <div v-if="isExpanded" class="border-t border-default px-4 pb-4 pt-3 space-y-3">
             <div
                 v-for="trans in data.transactions"
                 :key="trans.id"
@@ -189,7 +189,7 @@ const invoiceColor = computed(() => getMovementColor(data.type))
 
                 <div class="flex-1 min-w-0">
                     <p class="font-medium truncate">{{ trans.category.title }}</p>
-                    <p class="text-sm font-medium text-neutral-400 truncate">{{ trans.description }}</p>
+                    <p class="text-sm font-medium text-dimmed truncate">{{ trans.description }}</p>
 
                     <!--Budget et tags-->
                     <div class="flex items-center flex-wrap">
@@ -217,18 +217,18 @@ const invoiceColor = computed(() => getMovementColor(data.type))
                 </p>
             </div>
 
-            <div v-if="data.deductions.length > 0" class="pt-3 border-t border-neutral-200 dark:border-neutral-800">
-                <p class="text-sm font-semibold text-neutral-500 dark:text-neutral-400 mb-2">Déductions</p>
+            <div v-if="data.deductions.length > 0" class="pt-3 border-t border-default">
+                <p class="text-sm font-semibold text-muted mb-2">Déductions</p>
                 <div class="space-y-1.5">
                     <div
                         v-for="deduction in data.deductions"
                         :key="deduction.id"
-                        class="flex justify-between items-center px-2.5 py-1.5 bg-amber-50 dark:bg-amber-500/10 rounded-lg"
+                        class="flex justify-between items-center px-2.5 py-1.5 bg-warning/10 rounded-lg"
                     >
-                        <span class="text-sm font-medium text-neutral-600 dark:text-neutral-300">
+                        <span class="text-sm font-medium text-toned">
                             {{ deductions.find(i => deduction.id === i.id)?.description ?? 'Inconnue' }}
                         </span>
-                        <span class="text-sm font-semibold text-amber-700 dark:text-amber-400">
+                        <span class="text-sm font-semibold text-warning">
                             -{{ formatCurrency(deduction.amount) }}
                         </span>
                     </div>
@@ -236,7 +236,7 @@ const invoiceColor = computed(() => getMovementColor(data.type))
             </div>
 
             <div :class="[
-                'pt-3 border-t border-neutral-200 dark:border-neutral-800 flex',
+                'pt-3 border-t border-default flex',
                 data.status.toLowerCase() === 'pending' ? 'justify-between' : 'justify-end'
             ]">
                 <div v-if="data.status.toLowerCase() === 'pending'" class="flex items-end gap-3">
@@ -256,17 +256,17 @@ const invoiceColor = computed(() => getMovementColor(data.type))
                 </div>
 
                 <div class="space-y-1 min-w-[200px]">
-                    <div class="flex justify-between text-sm text-neutral-500 dark:text-neutral-400">
+                    <div class="flex justify-between text-sm text-muted">
                         <span>Sous-total</span>
-                        <span class="font-medium text-neutral-700 dark:text-neutral-200">{{ formatCurrency(data.subTotal) }}</span>
+                        <span class="font-medium text-default dark:text-toned">{{ formatCurrency(data.subTotal) }}</span>
                     </div>
                     <div v-if="data.deductions.length > 0" class="flex justify-between text-sm">
-                        <span class="text-neutral-500 dark:text-neutral-400">Déductions</span>
-                        <span class="font-medium text-amber-600">
+                        <span class="text-muted">Déductions</span>
+                        <span class="font-medium text-warning">
                             -{{ formatCurrency(data.deductions.reduce((s, d) => s + d.amount, 0)) }}
                         </span>
                     </div>
-                    <div class="flex justify-between text-base font-semibold pt-1.5 border-t border-neutral-200 dark:border-neutral-800">
+                    <div class="flex justify-between text-base font-semibold pt-1.5 border-t border-default">
                         <span>Total</span>
                         <span :style="{ color: invoiceColor }">{{ formatCurrency(data.total) }}</span>
                     </div>

@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { withPaletteAlpha } from '~/utils/palette'
+
+const palette = usePalette()
+
 const { 
     netWorthDates, 
     netWorthEvolutions,
@@ -36,7 +40,7 @@ const evolutionOptionChart = computed(() => ({
             border: { display: false },
             ticks: {
                 autoSkip: false,
-                color: '#94a3b8',
+                color: palette.value.textDimmed,
                 font: { size: 11 }
             }
         }
@@ -49,20 +53,20 @@ const evolutionOptionChart = computed(() => ({
 const evolutionDataChart = computed(() => {
     const ctx = document.createElement('canvas').getContext('2d')!
     const gradient = ctx.createLinearGradient(0, 0, 0, 200)
-    gradient.addColorStop(0, 'rgba(13, 148, 136, 0.35)')
-    gradient.addColorStop(1, 'rgba(13, 148, 136, 0.02)') // reste légèrement visible en bas au lieu de 0
+    gradient.addColorStop(0, withPaletteAlpha(palette.value.primary, 0.35))
+    gradient.addColorStop(1, withPaletteAlpha(palette.value.primary, 0.02)) // reste légèrement visible en bas au lieu de 0
     return {
         labels: netWorthDates.map(i => formatDate(i)),
         datasets: [{
             data: netWorthEvolutions,
-            borderColor: '#0d9488',
+            borderColor: palette.value.primary,
             borderWidth: 2.5,
             backgroundColor: gradient,
             fill: 'start',  // remplit jusqu'au bas de la zone visible, pas jusqu'au zéro absolu
             tension: 0,
             pointRadius: 0,
             pointHoverRadius: 5,
-            pointHoverBackgroundColor: '#0d9488',
+            pointHoverBackgroundColor: palette.value.primary,
             pointHitRadius: 10,
         }]
     }

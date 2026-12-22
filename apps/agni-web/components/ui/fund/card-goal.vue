@@ -18,20 +18,20 @@ function formatDayGoal(dueDate: Date, status: FundGoalState) {
 
 function formatColorByDayGoal(dueDate: Date, status: FundGoalState) {
     if (status === 'ACHIEVED')
-        return { text: 'text-green-700', bg: 'bg-green-700'}
+        return { text: 'text-success', bg: 'bg-success'}
 
     const remainDay = getDaysRemaining(dueDate)
     
     if (remainDay <= 3)
-        return { text: 'text-warning-700', bg: 'bg-warning-700'}
+        return { text: 'text-warning', bg: 'bg-warning'}
 
-    return { text: 'text-gray-700', bg: 'bg-gray-700'}
+    return { text: 'text-default', bg: 'bg-accented'}
 }
 
 </script>
 
 <template>
-    <div class="card-goal p-3 rounded-xl border border-gray-200">
+    <div class="card-goal p-3 rounded-xl border border-default">
         <div class="card-goal-dropdown hidden gap-2">
             <UButton 
                 icon="i-lucide-pen"
@@ -54,7 +54,7 @@ function formatColorByDayGoal(dueDate: Date, status: FundGoalState) {
                 </div>
 
                 <p :class="[
-                        'text-xs text-gray-400 font-semibold', 
+                        'text-xs text-dimmed font-semibold', 
                         formatColorByDayGoal(goal.dueDate, goal.status).text
                     ]">
                     {{ formatDayGoal(goal.dueDate, goal.status) }}
@@ -63,7 +63,7 @@ function formatColorByDayGoal(dueDate: Date, status: FundGoalState) {
 
             <p
                 v-if="goal.description"
-                class="mt-0.5 text-xs text-gray-500 truncate"
+                class="mt-0.5 text-xs text-muted truncate"
                 :title="goal.description">
                 {{ goal.description }}
             </p>
@@ -71,7 +71,7 @@ function formatColorByDayGoal(dueDate: Date, status: FundGoalState) {
             <UProgress 
                 class="mt-2"
                 :ui="{
-                    base: 'bg-gray-50',
+                    base: 'bg-default',
                 }"
                 v-bind:model-value="goal.percentage" 
                 :color="goal.percentage >= 90 ? 'success' : 'primary'"

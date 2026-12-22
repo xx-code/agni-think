@@ -180,8 +180,8 @@ function onDeleteTemplate(id: string, recurrence: string) {
         <UiCard>
             <div class="space-y-6">
                 <div>
-                    <h2 class="text-2xl font-bold tracking-tight text-gray-900">Profile</h2>
-                    <p class="text-sm text-gray-500">Regles de repartition de vos depenses et de votre epargne</p>
+                    <h2 class="text-2xl font-bold tracking-tight text-default">Profile</h2>
+                    <p class="text-sm text-muted">Regles de repartition de vos depenses et de votre epargne</p>
                 </div>
 
                 <UForm :validate="validate" :state="form" @submit="onSubmitProfile" class="space-y-4">
@@ -209,7 +209,7 @@ function onDeleteTemplate(id: string, recurrence: string) {
 
                     <div class="flex items-center gap-3">
                         <UButton label="Enregistrer" type="submit" :loading="isLoading" />
-                        <span class="text-xs text-gray-500">Total reparti : {{ totalPercentage }}%</span>
+                        <span class="text-xs text-muted">Total reparti : {{ totalPercentage }}%</span>
                     </div>
                 </UForm>
             </div>
@@ -219,8 +219,8 @@ function onDeleteTemplate(id: string, recurrence: string) {
             <div class="space-y-6">
                 <div class="flex items-end justify-between">
                     <div>
-                        <h2 class="text-2xl font-bold tracking-tight text-gray-900">Modeles de periode de depense</h2>
-                        <p class="text-sm text-gray-500">Recurrence de generation de vos periodes de depense</p>
+                        <h2 class="text-2xl font-bold tracking-tight text-default">Modeles de periode de depense</h2>
+                        <p class="text-sm text-muted">Recurrence de generation de vos periodes de depense</p>
                     </div>
                     <UButton
                         label="Nouveau modele"
@@ -231,43 +231,43 @@ function onDeleteTemplate(id: string, recurrence: string) {
                     />
                 </div>
 
-                <div class="overflow-hidden border border-gray-200 rounded-xl">
-                    <table class="min-w-full divide-y divide-gray-200">
-                        <thead class="bg-gray-50">
+                <div class="overflow-hidden border border-default rounded-xl">
+                    <table class="min-w-full divide-y divide-default">
+                        <thead class="bg-default">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                     Recurrence
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                     Budgets
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                     Date de debut
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                     Date de fin
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                     Actif
                                 </th>
-                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-right text-xs font-medium text-muted uppercase tracking-wider">
                                     Actions
                                 </th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
+                        <tbody class="bg-default divide-y divide-default">
                             <tr v-for="template of spendingPeriodTemplates"
                                 :key="template.id"
-                                class="hover:bg-gray-50 transition-colors">
+                                class="hover:bg-default transition-colors">
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center gap-3">
-                                        <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50">
+                                        <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-info/10">
                                             <UIcon
                                                 name="i-lucide-repeat"
-                                                class="w-4 h-4 text-blue-600"
+                                                class="w-4 h-4 text-info"
                                             />
                                         </div>
-                                        <span class="text-sm font-medium text-gray-900">
+                                        <span class="text-sm font-medium text-default">
                                             {{ recurrenceLabel(template) }}
                                         </span>
                                     </div>
@@ -277,21 +277,21 @@ function onDeleteTemplate(id: string, recurrence: string) {
                                     <div v-if="template.budgets.length > 0" class="flex flex-wrap gap-1.5">
                                         <span v-for="budget of template.budgets"
                                             :key="budget.id"
-                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
                                             {{ budget.title }}
                                         </span>
                                     </div>
-                                    <span v-else class="text-xs text-gray-400">Tous les budgets</span>
+                                    <span v-else class="text-xs text-dimmed">Tous les budgets</span>
                                 </td>
 
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="text-sm text-gray-600">
+                                    <span class="text-sm text-toned">
                                         {{ template.startDate.toLocaleDateString('fr-CA') }}
                                     </span>
                                 </td>
 
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="text-sm text-gray-600">
+                                    <span class="text-sm text-toned">
                                         {{ template.endDate ? template.endDate.toLocaleDateString('fr-CA') : 'Illimitee' }}
                                     </span>
                                 </td>
@@ -302,11 +302,11 @@ function onDeleteTemplate(id: string, recurrence: string) {
                                             :disabled="updatingTemplateId === template.id"
                                             @update:model-value="onToggleTemplate(template)" />
                                         <span v-if="template.isActive"
-                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">
                                             Actif
                                         </span>
                                         <span v-else
-                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-elevated text-toned">
                                             Inactif
                                         </span>
                                     </div>
@@ -336,9 +336,9 @@ function onDeleteTemplate(id: string, recurrence: string) {
                 </div>
 
                 <div v-if="!spendingPeriodTemplates || spendingPeriodTemplates.length === 0"
-                    class="text-center py-12 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
-                    <UIcon name="i-lucide-repeat" class="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                    <p class="text-gray-500 text-sm">Aucun modele de periode configure</p>
+                    class="text-center py-12 bg-default rounded-xl border-2 border-dashed border-default">
+                    <UIcon name="i-lucide-repeat" class="w-12 h-12 text-dimmed mx-auto mb-3" />
+                    <p class="text-muted text-sm">Aucun modele de periode configure</p>
                     <UButton
                         label="Creer le premier modele"
                         size="sm"

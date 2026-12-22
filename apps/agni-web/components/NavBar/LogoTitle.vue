@@ -28,12 +28,12 @@ const props = defineProps<{
 
 .logo-title,
 .logo-title-responsive {
-  color: #1e3050;
+  color: var(--ui-primary);
   font-size: 2rem;
   font-weight: 800;
   margin: 0;
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #1e3050 0%, #6755d7 100%);
+  background: linear-gradient(135deg, var(--ui-primary) 0%, var(--ui-text-muted) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

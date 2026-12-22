@@ -20,7 +20,7 @@ const isGroupActive = computed(() => !!props.item.children?.some(child => isPath
 // Shared look: a square icon button, gray rounded background when active
 const buttonClass = (active: boolean) => [
     'group flex size-9 items-center justify-center rounded-lg transition-colors duration-200 text-lg',
-    active ? 'bg-neutral-100 text-neutral-900' : 'text-neutral-400 hover:bg-neutral-50 hover:text-neutral-700'
+    active ? 'bg-elevated text-default' : 'text-dimmed hover:bg-default hover:text-default'
 ]
 </script>
 
@@ -57,15 +57,15 @@ const buttonClass = (active: boolean) => [
 
         <template #content>
             <div class="flex w-44 flex-col gap-0.5 p-1.5">
-                <p class="px-2 py-1 text-xs font-medium text-neutral-400">{{ item.label }}</p>
+                <p class="px-2 py-1 text-xs font-medium text-dimmed">{{ item.label }}</p>
                 <ULink
                     v-for="child in item.children"
                     :key="child.to as string"
                     :to="child.to"
                     class="flex h-8 items-center gap-2.5 rounded-md px-2 text-[13px] transition-colors"
                     :class="isPathActive(child.to)
-                        ? 'bg-neutral-100 font-medium text-neutral-900'
-                        : 'text-neutral-600 hover:bg-neutral-50'"
+                        ? 'bg-elevated font-medium text-default'
+                        : 'text-toned hover:bg-default'"
                 >
                     <UIcon v-if="child.icon" :name="child.icon" class="size-4 shrink-0" />
                     <span class="truncate">{{ child.label }}</span>

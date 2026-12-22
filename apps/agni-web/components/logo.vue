@@ -12,7 +12,7 @@
             <h1 
                 v-if="!isCollapsed" 
                 key="full" 
-                class="text-primary-700 font-bold text-2xl"> {{ title}} </h1>
+                class="text-primary font-bold text-2xl"> {{ title}} </h1>
         </transition>
     </div>  
 </template>

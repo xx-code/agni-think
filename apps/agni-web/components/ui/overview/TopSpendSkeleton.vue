@@ -2,7 +2,7 @@
     <div class="flex flex-col gap-2" aria-hidden="true">
         <USkeleton class="h-7 w-48" />
 
-        <div class="flex flex-col gap-3 bg-neutral-100 rounded-3xl p-5">
+        <div class="flex flex-col gap-3 bg-elevated rounded-3xl p-5">
             <div
                 v-for="row in 4"
                 :key="row"

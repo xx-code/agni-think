@@ -37,7 +37,7 @@ const isActive = computed(() => route.path === props.link)
 }
 
 .nav-item {
-  color: #475569;
+  color: var(--ui-text-muted);
   font-size: 0.95rem;
   font-weight: 500;
   border-radius: 12px;
@@ -50,8 +50,8 @@ const isActive = computed(() => route.path === props.link)
   gap: 0.75rem;
 
   &:hover {
-    background: rgba(103, 85, 215, 0.08);
-    color: #6755d7;
+    background: color-mix(in srgb, var(--ui-primary) 8%, transparent);
+    color: var(--ui-primary);
     transform: translateX(2px);
   }
 
@@ -61,13 +61,13 @@ const isActive = computed(() => route.path === props.link)
   }
 
   &-active {
-    background-color: #6755d7;
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(103, 85, 215, 0.25);
+    background-color: var(--ui-primary);
+    color: var(--ui-text-inverted);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--ui-primary) 25%, transparent);
 
     &:hover {
-      background-color: #5a47c7;
-      color: #ffffff;
+      background-color: var(--ui-primary);
+      color: var(--ui-text-inverted);
       transform: translateX(2px);
     }
 
@@ -100,7 +100,7 @@ const isActive = computed(() => route.path === props.link)
   transform: translateY(-50%);
   width: 4px;
   height: 60%;
-  background: #ffffff;
+  background: var(--ui-text-inverted);
   border-radius: 0 4px 4px 0;
   animation: slideIn 0.3s ease;
 }

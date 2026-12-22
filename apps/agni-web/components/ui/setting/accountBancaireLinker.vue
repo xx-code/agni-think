@@ -195,8 +195,8 @@ onMounted(() => {
         <div class="space-y-6">
             <div class="flex items-end justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold tracking-tight text-gray-900">Compte bancaire linker</h2>
-                    <p class="text-sm text-gray-500">Gestion des compte bancaire</p>
+                    <h2 class="text-2xl font-bold tracking-tight text-default">Compte bancaire linker</h2>
+                    <p class="text-sm text-muted">Gestion des compte bancaire</p>
                 </div>
 
                 <div class="flex items-center space-x-2">
@@ -221,7 +221,7 @@ onMounted(() => {
                         <div
                             v-for="account in row.original.accounts"
                             :key="account.bankAccountId"
-                            class="flex items-center gap-4 border-b border-gray-100 py-2 last:border-none"
+                            class="flex items-center gap-4 border-b border-muted py-2 last:border-none"
                         >
                             <span class="w-48 truncate text-sm font-medium">{{ account.bankName }}</span>
 
@@ -239,7 +239,7 @@ onMounted(() => {
                             /> -->
                         </div>
 
-                        <p v-if="!row.original.accounts.length" class="text-sm text-gray-400">
+                        <p v-if="!row.original.accounts.length" class="text-sm text-dimmed">
                             Aucun compte bancaire pour cette institution.
                         </p>
                     </div>
