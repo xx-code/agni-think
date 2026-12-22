@@ -40,7 +40,7 @@ class AnalyticController(
 
     @McpTool(
         name = "getSpendByCategory",
-        description = "Return spending grouped by category over time. Each item contains the category id, title, icon, color and the list of spending amounts per period. Use this to answer questions such as \"where does my money go?\" or to find the biggest spending categories.",
+        description = "Return spending grouped by category for a date range. Each item contains the category id, title, icon, color and the spending amounts for the range. Use this to answer questions such as \"where does my money go?\" or to find the biggest spending categories.",
         annotations = McpTool.McpAnnotations(
             title = "Get spending by category",
             readOnlyHint = true,
@@ -50,7 +50,7 @@ class AnalyticController(
         ),
     )
     fun getSpendByCategory(
-        @McpToolParam(description = "Analysis options: time period, number of periods, start date and pagination.")
+        @McpToolParam(description = "Analysis options: start date, end date and pagination.")
         input: SpendByCategoryAnalyticModel,
     ): ListOutput<GetSpendByCategoryOutput> {
         return runBlocking {

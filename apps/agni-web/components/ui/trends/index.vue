@@ -104,9 +104,8 @@ async function fetchSavings() {
 async function fetchSpendCategories() {
   try {
     const res = await ApiLinkBuilder.route<ListResponse<GetSpendCategoryResponse>>(API_ROUTES.ANALYTICS.SPEND_CATEGORIES).query({
-      period: calendarSelection.period.toLowerCase(),
-      interval: calendarSelection.interval,
       startDate: calendarSelection.startDate,
+      endDate: new Date().toISOString(),
       offset: 0,
       limit: 0,
       queryAll: true
@@ -423,7 +422,7 @@ function openPrevisionSpending() {
                   v-for="item in categoryTotals.slice(0, 5)"
                   :key="item.categoryId"
                   class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: getCategory(item.categoryId)?.color ?? palette.value.primary }" />
+                  <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: getCategory(item.categoryId)?.color ?? palette.primary }" />
                   <span class="flex-1 text-[11px] text-muted truncate">{{ getCategory(item.categoryId)?.title ?? '—' }}</span>
                   <span class="text-[11px] font-semibold text-default">{{ formatCurrency(item.total) }}</span>
                 </li>
@@ -451,7 +450,7 @@ function openPrevisionSpending() {
                   <UIcon
                     :name="getCategory(item.categoryId)?.icon ?? 'i-lucide-circle'"
                     class="flex-shrink-0 text-base"
-                    :style="{ color: getCategory(item.categoryId)?.color ?? palette.value.primary }" />
+                    :style="{ color: getCategory(item.categoryId)?.color ?? palette.primary }" />
                   <span class="w-20 flex-shrink-0 text-[11px] text-muted truncate font-medium">
                     {{ getCategory(item.categoryId)?.title ?? '—' }}
                   </span>
@@ -460,7 +459,7 @@ function openPrevisionSpending() {
                       class="h-full rounded-full transition-all duration-500"
                       :style="{
                         width: topCategories[0]?.spend ? `${(item.spend / topCategories[0].spend) * 100}%` : '0%',
-                        background: getCategory(item.categoryId)?.color ?? palette.value.primary,
+                        background: getCategory(item.categoryId)?.color ?? palette.primary,
                       }" />
                   </div>
                   <span class="text-[11px] font-semibold flex-shrink-0 text-default">{{ formatCurrency(item.spend) }}</span>
@@ -553,16 +552,16 @@ function openPrevisionSpending() {
         <!-- Spend -->
         <div v-if="modal === 'spend'" class="flex flex-col gap-5">
           <div class="h-52">
-            <DoughnutChart :data="spendDonutData" :options="{ ...donutOpts, plugins: { legend: { display: true, position: 'right', labels: { color: palette.value.textMuted, boxWidth: 10, font: { size: 11 } } } } }" />
+            <DoughnutChart :data="spendDonutData" :options="{ ...donutOpts, plugins: { legend: { display: true, position: 'right', labels: { color: palette.textMuted, boxWidth: 10, font: { size: 11 } } } } }" />
           </div>
           <ul class="flex flex-col gap-2.5">
             <li v-for="(item, i) in topCategories" :key="item.categoryId" class="flex items-center gap-3">
               <span class="text-[10px] text-dimmed w-3 text-right flex-shrink-0">{{ i + 1 }}</span>
-              <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: getCategory(item.categoryId)?.color ?? palette.value.primary }" />
+              <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: getCategory(item.categoryId)?.color ?? palette.primary }" />
               <span class="flex-1 text-xs text-muted truncate">{{ getCategory(item.categoryId)?.title ?? '—' }}</span>
               <div class="w-28 h-1.5 rounded-full bg-elevated overflow-hidden">
                 <div class="h-full rounded-full transition-all duration-500"
-                  :style="{ width: topCategories[0]?.spend ? `${(item.spend / topCategories[0].spend) * 100}%` : '0%', background: getCategory(item.categoryId)?.color ?? palette.value.primary }" />
+                  :style="{ width: topCategories[0]?.spend ? `${(item.spend / topCategories[0].spend) * 100}%` : '0%', background: getCategory(item.categoryId)?.color ?? palette.primary }" />
               </div>
               <span class="text-sm font-semibold flex-shrink-0 text-default">{{ formatCurrency(item.spend) }}</span>
             </li>
@@ -572,7 +571,7 @@ function openPrevisionSpending() {
         <!-- Saving -->
         <div v-if="modal === 'saving'" class="flex flex-col gap-5">
           <div class="h-52">
-            <BarChart :data="savingsChartData" :options="{ ...chartOpts, plugins: { legend: { display: true, labels: { color: palette.value.textMuted, boxWidth: 10, font: { size: 11 } } } } }" />
+            <BarChart :data="savingsChartData" :options="{ ...chartOpts, plugins: { legend: { display: true, labels: { color: palette.textMuted, boxWidth: 10, font: { size: 11 } } } } }" />
           </div>
           <div class="flex flex-wrap gap-2">
             <div v-for="(rate, i) in (savingData?.savingRates ?? [])" :key="i"
@@ -586,7 +585,7 @@ function openPrevisionSpending() {
         <!-- Budget -->
         <div v-if="modal === 'budget'" class="flex flex-col gap-5">
           <div class="h-52">
-            <DoughnutChart :data="budgetChartData" :options="{ ...donutOpts, plugins: { legend: { display: true, position: 'right', labels: { color: palette.value.textMuted, boxWidth: 10, font: { size: 11 } } } } }" />
+            <DoughnutChart :data="budgetChartData" :options="{ ...donutOpts, plugins: { legend: { display: true, position: 'right', labels: { color: palette.textMuted, boxWidth: 10, font: { size: 11 } } } } }" />
           </div>
           <ul class="flex flex-col gap-3">
             <li v-for="b in (utils?.budgets.items ?? [])" :key="b.id" class="flex flex-col gap-1.5">

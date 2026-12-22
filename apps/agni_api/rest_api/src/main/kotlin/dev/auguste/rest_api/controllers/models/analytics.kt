@@ -35,17 +35,17 @@ data class ApiGetScheduleInvoiceSummaryModel(
 )
 
 data class ApiGetCategoryAnalyticModel(
-    val period: String,
-    val interval: Int,
+    @field:DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
+    val startDate: LocalDateTime,
 
     @field:DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
-    val startDate: LocalDateTime = LocalDateTime.now(),
+    val endDate: LocalDateTime,
 
     val offset: Int = 0,
     val limit: Int = 10,
     val queryAll: Boolean = false
 
-    )
+)
 
 data class ApiGetTagAnalyticModel(
     val period: String,

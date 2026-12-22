@@ -129,21 +129,21 @@ data class CreateInvoiceTransactionModel(
         description = "Optional list of tag UUIDs to attach to this line. Send an empty list when there are no tags.",
         required = false,
     )
-    val tagIds: List<UUID> = emptyList(),
+    val tagIds: List<UUID>? = emptyList(),
 
     @field:McpToolParam(
         description = "Optional list of budget UUIDs linked to this line. Send an empty list when no budget applies.",
         required = false,
     )
-    val budgetIds: List<UUID> = emptyList(),
+    val budgetIds: List<UUID>? = emptyList(),
 ) {
     fun toDomain(): TransactionInput {
         return TransactionInput(
             amount = amount,
             categoryId = categoryId,
             description = description,
-            tagIds = tagIds.toSet(),
-            budgetIds = budgetIds.toSet(),
+            tagIds = tagIds?.toSet() ?: emptySet(),
+            budgetIds = budgetIds?.toSet() ?: emptySet(),
         )
     }
 }
@@ -201,7 +201,7 @@ data class CreateInvoiceModel(
         description = "Optional deductions (fees, taxes, ...) subtracted from the invoice total. Send an empty list when not applicable.",
         required = false,
     )
-    val deductions: List<CreateInvoiceDeductionModel> = emptyList(),
+    val deductions: List<CreateInvoiceDeductionModel>? = emptyList(),
 
     @field:McpToolParam(
         description = "Optional UUID of an existing invoice to reuse. Usually omit this field.",
@@ -213,7 +213,7 @@ data class CreateInvoiceModel(
         description = "When true, the invoice is frozen (money reserved but not debited). Default: false.",
         required = false,
     )
-    val isFreeze: Boolean = false,
+    val isFreeze: Boolean? = false,
 ) {
     fun toDomain(userId: UUID): CreateInvoiceInput {
         return CreateInvoiceInput(
@@ -226,8 +226,8 @@ data class CreateInvoiceModel(
             movementType = InvoiceMovementType.fromString(movementType),
             currency = currencyId,
             transactions = transactions.map { it.toDomain() }.toSet(),
-            deductions = deductions.map { it.toDomain() }.toSet(),
-            isFreeze = isFreeze,
+            deductions = deductions?.map { it.toDomain() }?.toSet() ?: emptySet(),
+            isFreeze = isFreeze ?: false
         )
     }
 }

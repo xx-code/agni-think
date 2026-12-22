@@ -91,12 +91,12 @@ class AnalyticConfig {
     @Bean
     fun getSpendCategoryAnalytic(
         categoryRepo: IGetAllCategoryReader,
-        getBalanceByPeriod: IUseCase<GetBalancesByPeriodInput, List<GetBalanceByPeriodOutput>>,
+        getBalance: IUseCase<GetBalanceInput, GetBalanceOutput>,
         auth: IAuthenticateAdapter
     ) : UseCase<GetSpendByCategoryInput, ListOutput<GetSpendByCategoryOutput>> {
         return GetSpendByCategoryAnalytic(
             categoryRepo = categoryRepo,
-            getBalanceByPeriod = getBalanceByPeriod,
+            getBalance = getBalance,
             auth = auth
         )
     }
