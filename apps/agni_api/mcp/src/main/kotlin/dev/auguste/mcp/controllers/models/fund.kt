@@ -7,7 +7,7 @@ import usecases.funds.dto.GetAllFundInput
 data class FundSearchModel(
     @field:McpToolParam(
         description = "Pagination and sorting options. Omit this field to get the first 15 funds.",
-        required = false,
+        required = true,
     )
     val page: PageQueryModel = PageQueryModel(),
 

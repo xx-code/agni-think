@@ -144,7 +144,7 @@ data class ForecastSpendingModel(
         description = "Optional UUIDs of budgets to include in the forecast. Send an empty list to use the default budgets.",
         required = false,
     )
-    val budgetIds: List<UUID> = emptyList(),
+    val budgetIds: List<UUID>? = null,
 
     @field:McpToolParam(
         description = "Optional replacement for the sum of all account balances. Omit to use the real current balances.",
@@ -163,7 +163,7 @@ data class ForecastSpendingModel(
             startDate = startDate,
             endDate = endDate,
             savingAdditionalIncome = savingAdditionalIncome.map { it.toDomain() },
-            budgetIds = budgetIds,
+            budgetIds = budgetIds ?: emptyList(),
             overrideAccountsBalance = overrideAccountsBalance,
             savingRate = savingRate,
         )

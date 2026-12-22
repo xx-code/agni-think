@@ -10,7 +10,7 @@ import java.util.UUID
 data class PatrimonySearchModel(
     @field:McpToolParam(
         description = "Pagination and sorting options. Omit this field to get the first 15 patrimonies.",
-        required = false,
+        required = true,
     )
     val page: PageQueryModel = PageQueryModel(),
 ) {

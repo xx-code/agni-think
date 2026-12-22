@@ -14,7 +14,7 @@ import java.util.UUID
 data class InvoiceSearchModel(
     @field:McpToolParam(
         description = "Pagination and sorting options. Omit this field to get the first 15 invoices. For invoice avoid QueryAll = true",
-        required = false,
+        required = true,
     )
     val page: PageQueryModel = PageQueryModel(),
 

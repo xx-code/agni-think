@@ -6,7 +6,7 @@ import usecases.schedule_Invoices.dto.GetAllScheduleInvoiceInput
 data class ScheduleInvoiceSearchModel(
     @field:McpToolParam(
         description = "Pagination and sorting options. Omit this field to get the first 15 scheduled invoices.",
-        required = false,
+        required = true,
     )
     val page: PageQueryModel = PageQueryModel(),
 ) {

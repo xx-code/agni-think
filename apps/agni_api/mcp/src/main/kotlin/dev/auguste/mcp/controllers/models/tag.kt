@@ -6,7 +6,7 @@ import usecases.tags.dto.GetAllTagInput
 data class TagSearchModel(
     @field:McpToolParam(
         description = "Pagination and sorting options. Omit this field to get the first 15 tags.",
-        required = false,
+        required = true,
     )
     val page: PageQueryModel = PageQueryModel(),
 

@@ -1,8 +1,6 @@
 package dev.auguste.mcp.controllers
 
-import dev.auguste.mcp.controllers.models.BudgetingRuleAnalyticModel
 import dev.auguste.mcp.controllers.models.ForecastSpendingModel
-import dev.auguste.mcp.controllers.models.SavingAnalyticModel
 import dev.auguste.mcp.controllers.models.SpendByCategoryAnalyticModel
 import kotlinx.coroutines.runBlocking
 import org.springframework.ai.mcp.annotation.McpTool
@@ -10,14 +8,7 @@ import org.springframework.ai.mcp.annotation.McpToolParam
 import org.springframework.stereotype.Component
 import usecases.analystics.dto.ForcastSpendingInput
 import usecases.analystics.dto.ForcastSpendingOutput
-import usecases.analystics.dto.GetAnnualOutlookOutput
-import usecases.analystics.dto.GetBudgetingRuleAnalyticInput
-import usecases.analystics.dto.GetBudgetingRuleAnalyticOutput
 import usecases.analystics.dto.GetFinanceProfileOutput
-import usecases.analystics.dto.GetSavingAnalyticInput
-import usecases.analystics.dto.GetSavingAnalyticOutput
-import usecases.analystics.dto.GetScheduleInvoiceSummaryInput
-import usecases.analystics.dto.GetScheduleInvoiceSummaryOutput
 import usecases.analystics.dto.GetSpendByCategoryInput
 import usecases.analystics.dto.GetSpendByCategoryOutput
 import usecases.dto.ListOutput

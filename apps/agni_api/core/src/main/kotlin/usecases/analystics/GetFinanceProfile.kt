@@ -37,6 +37,7 @@ import usecases.interfaces.IUseCase
 import usecases.invoices.dto.GetBalanceInput
 import usecases.invoices.dto.GetBalanceOutput
 import usecases.profiles.dto.GetProfileOutput
+import java.time.YearMonth
 
 class GetFinanceProfile(
     private val accountRepo: IRepository<Account>,
@@ -73,8 +74,9 @@ class GetFinanceProfile(
         )
         val spendingPeriods = spendingPeriodRepo.getAll(queryFilterSpPrd, spendingPeriodCondition)
         val spendingPeriod = spendingPeriods.items.firstOrNull()
-        val startDate = spendingPeriod?.startDate ?: LocalDate.now()
-        val endDate = spendingPeriod?.endDate ?: LocalDate.now()
+        val currentMonth = YearMonth.now()
+        val startDate = spendingPeriod?.startDate ?: currentMonth.atDay(1)
+        val endDate = spendingPeriod?.endDate ?: currentMonth.atEndOfMonth()
 
         val scheduleInvoiceCondition = QueryExtendBuilder<ScheduleInvoice>()
             .addCondition("userId", QueryComparator.Equal, currentUser.id)

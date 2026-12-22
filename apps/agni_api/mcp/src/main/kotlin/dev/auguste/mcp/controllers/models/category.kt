@@ -6,7 +6,7 @@ import usecases.categories.dto.GetAllCategoryInput
 data class CategorySearchModel(
     @field:McpToolParam(
         description = "Pagination and sorting options. Omit this field to get the first 15 categories.",
-        required = false,
+        required = true,
     )
     val page: PageQueryModel = PageQueryModel(),
 
