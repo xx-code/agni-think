@@ -3,21 +3,19 @@ package usecases.analystics
 import adapters.IAuthenticateAdapter
 import adapters.readers.IGetAllCategoryReader
 import usecases.UseCase
-import adapters.repositories.IRepository
 import adapters.repositories.QueryExtendBuilder
 import adapters.repositories.QueryComparator
 import domain.entities.Category
-import domain.entities.User
 import usecases.dto.ListOutput
 import usecases.analystics.dto.GetSpendByCategoryInput
 import usecases.analystics.dto.GetSpendByCategoryOutput
 import usecases.interfaces.IUseCase
-import usecases.invoices.dto.GetBalanceByPeriodOutput
-import usecases.invoices.dto.GetBalancesByPeriodInput
+import usecases.invoices.dto.GetBalanceInput
+import usecases.invoices.dto.GetBalanceOutput
 
 class GetSpendByCategoryAnalytic(
     private val categoryRepo: IGetAllCategoryReader,
-    private val getBalanceByPeriod : IUseCase<GetBalancesByPeriodInput, List<GetBalanceByPeriodOutput>>,
+    private val getBalance: IUseCase<GetBalanceInput, GetBalanceOutput>,
     auth: IAuthenticateAdapter
 ): UseCase<GetSpendByCategoryInput, ListOutput<GetSpendByCategoryOutput>>(auth = auth) {
 
@@ -26,15 +24,14 @@ class GetSpendByCategoryAnalytic(
 
         val condition = QueryExtendBuilder<Category>()
             .addCondition("isSystem", QueryComparator.Equal, false)
-        val categories = categoryRepo.read(input.query,  currentUser.id, condition)
+        val categories = categoryRepo.read(input.query, currentUser.id, condition)
 
         val result = mutableListOf<GetSpendByCategoryOutput>()
         for (category in categories.items) {
-            val categoryBalances = getBalanceByPeriod.processDirect(GetBalancesByPeriodInput(
+            val balance = getBalance.processDirect(GetBalanceInput(
                 userId = currentUser.id,
-                period = input.period,
-                interval = input.interval,
-                dateFrom = input.startDate,
+                startDate = input.startDate,
+                endDate = input.endDate,
                 categoryIds = setOf(category.id)
             ))
 
@@ -44,7 +41,7 @@ class GetSpendByCategoryAnalytic(
                     icon = category.icon,
                     title = category.title,
                     color = category.color.toString(),
-                    spends = categoryBalances.map { it.spend },
+                    spends = listOf(balance.spend),
                 )
             )
         }

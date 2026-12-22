@@ -1,5 +1,8 @@
 package usecases.analystics.dto
 
+import domain.enums.WealthIndicatorType
+import usecases.profiles.dto.GetProfileOutput
+import java.time.LocalDate
 import java.time.LocalDateTime
 
 data class AccountInfoOutput(
@@ -27,6 +30,11 @@ data class ComingRevenueOutput(
     val dueDate: LocalDateTime
 )
 
+data class SpendingPeriodOutput(
+    val startDate: LocalDate,
+    val endDate: LocalDate
+)
+
 data class IncomeSourceOutput(
     val title: String,
     val type: String,
@@ -43,5 +51,13 @@ data class GetFinanceProfileOutput (
     val principles: List<PrincipeToFollowOutput>,
     val comingSpending: List<ComingSpendingOutput>,
     val comingRevenue: List<ComingRevenueOutput>,
-    val incomeSources: List<IncomeSourceOutput>
+    val incomeSources: List<IncomeSourceOutput>,
+    val spendingPeriod: SpendingPeriodOutput,
+    val wealthIndicator: WealthIndicatorType,
+    val valueWealthIndicator: Double,
+    val descriptionWealthIndicator: String,
+    val totalNetworth: Double,
+    val totalAsset: Double,
+    val totalLiability: Double,
+    val userProfile: GetProfileOutput
 )

@@ -178,9 +178,8 @@ const { data: topSpendByCategories } = useAsyncData('top-spend-categories', asyn
     isLoadingTopSpend.value = true
 
     const res = await ApiLinkBuilder.route<ListResponse<GetSpendCategoryResponse>>(API_ROUTES.ANALYTICS.SPEND_CATEGORIES).query({
-        period: analyticRange.value.period,
-        interval: analyticRange.value.interval,
         startDate: analyticRange.value.startDate,
+        endDate: analyticRange.value.endDate ?? new Date().toISOString(),
         offset: 0,
         limit: 0,
         queryAll: true

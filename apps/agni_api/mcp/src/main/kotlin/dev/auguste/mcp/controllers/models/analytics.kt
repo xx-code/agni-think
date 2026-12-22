@@ -13,21 +13,14 @@ import java.util.UUID
 
 data class SpendByCategoryAnalyticModel(
     @field:McpToolParam(
-        description = "Time bucket used to group spending. Accepted values: \"Day\", \"Week\", \"Month\", \"Year\" (case-insensitive). Example: \"Month\" for monthly totals.",
+        description = "Start of the analysis window in ISO-8601 date-time format, for example \"2026-01-01T00:00:00\".",
     )
-    val period: String,
+    val startDate: LocalDateTime,
 
     @field:McpToolParam(
-        description = "Number of periods to include. Use 1 for the current period, 3 for the last three periods, etc. Default: 1.",
-        required = false,
+        description = "End of the analysis window in ISO-8601 date-time format, for example \"2026-01-31T23:59:59\".",
     )
-    val interval: Int = 1,
-
-    @field:McpToolParam(
-        description = "Start of the analysis window in ISO-8601 date-time format, for example \"2026-01-01T00:00:00\". Defaults to now when omitted.",
-        required = false,
-    )
-    val startDate: LocalDateTime? = null,
+    val endDate: LocalDateTime,
 
     @field:McpToolParam(
         description = "Pagination and sorting for the returned category list. Omit to get the first 15 categories.",
@@ -37,9 +30,8 @@ data class SpendByCategoryAnalyticModel(
 ) {
     fun toDomain(): GetSpendByCategoryInput {
         return GetSpendByCategoryInput(
-            period = PeriodType.fromString(period),
-            interval = interval,
-            startDate = startDate ?: LocalDateTime.now(),
+            startDate = startDate,
+            endDate = endDate,
             query = page.toDomain(),
         )
     }
@@ -144,7 +136,7 @@ data class ForecastSpendingModel(
         description = "Optional UUIDs of budgets to include in the forecast. Send an empty list to use the default budgets.",
         required = false,
     )
-    val budgetIds: List<UUID> = emptyList(),
+    val budgetIds: List<UUID>? = null,
 
     @field:McpToolParam(
         description = "Optional replacement for the sum of all account balances. Omit to use the real current balances.",
@@ -163,7 +155,7 @@ data class ForecastSpendingModel(
             startDate = startDate,
             endDate = endDate,
             savingAdditionalIncome = savingAdditionalIncome.map { it.toDomain() },
-            budgetIds = budgetIds,
+            budgetIds = budgetIds ?: emptyList(),
             overrideAccountsBalance = overrideAccountsBalance,
             savingRate = savingRate,
         )

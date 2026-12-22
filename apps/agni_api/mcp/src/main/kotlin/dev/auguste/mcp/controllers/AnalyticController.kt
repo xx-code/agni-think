@@ -1,8 +1,6 @@
 package dev.auguste.mcp.controllers
 
-import dev.auguste.mcp.controllers.models.BudgetingRuleAnalyticModel
 import dev.auguste.mcp.controllers.models.ForecastSpendingModel
-import dev.auguste.mcp.controllers.models.SavingAnalyticModel
 import dev.auguste.mcp.controllers.models.SpendByCategoryAnalyticModel
 import kotlinx.coroutines.runBlocking
 import org.springframework.ai.mcp.annotation.McpTool
@@ -10,14 +8,7 @@ import org.springframework.ai.mcp.annotation.McpToolParam
 import org.springframework.stereotype.Component
 import usecases.analystics.dto.ForcastSpendingInput
 import usecases.analystics.dto.ForcastSpendingOutput
-import usecases.analystics.dto.GetAnnualOutlookOutput
-import usecases.analystics.dto.GetBudgetingRuleAnalyticInput
-import usecases.analystics.dto.GetBudgetingRuleAnalyticOutput
 import usecases.analystics.dto.GetFinanceProfileOutput
-import usecases.analystics.dto.GetSavingAnalyticInput
-import usecases.analystics.dto.GetSavingAnalyticOutput
-import usecases.analystics.dto.GetScheduleInvoiceSummaryInput
-import usecases.analystics.dto.GetScheduleInvoiceSummaryOutput
 import usecases.analystics.dto.GetSpendByCategoryInput
 import usecases.analystics.dto.GetSpendByCategoryOutput
 import usecases.dto.ListOutput
@@ -27,11 +18,7 @@ import usecases.interfaces.IUseCase
 class AnalyticController(
     private val getSpendCategoryAnalytic: IUseCase<GetSpendByCategoryInput, ListOutput<GetSpendByCategoryOutput>>,
     private val getFinanceProfile: IUseCase<Unit, GetFinanceProfileOutput>,
-    private val getSavingAnalytic: IUseCase<GetSavingAnalyticInput, GetSavingAnalyticOutput>,
-    private val getBudgetingRuleAnalytic: IUseCase<GetBudgetingRuleAnalyticInput, GetBudgetingRuleAnalyticOutput>,
-    private val getAnnualOutlook: IUseCase<Unit, GetAnnualOutlookOutput>,
-    private val getScheduleInvoiceSummary: IUseCase<GetScheduleInvoiceSummaryInput, GetScheduleInvoiceSummaryOutput>,
-    private val forcastSpending: IUseCase<ForcastSpendingInput, ForcastSpendingOutput>,
+    private val forcastSpending: IUseCase<ForcastSpendingInput, ForcastSpendingOutput>
 ) {
 
     @McpTool(
@@ -46,12 +33,14 @@ class AnalyticController(
         ),
     )
     fun getFinanceProfile(): GetFinanceProfileOutput {
-        return runBlocking { getFinanceProfile.execute(Unit).getOrThrow() }
+        return runBlocking {
+            getFinanceProfile.execute(Unit).getOrThrow()
+        }
     }
 
     @McpTool(
         name = "getSpendByCategory",
-        description = "Return spending grouped by category over time. Each item contains the category id, title, icon, color and the list of spending amounts per period. Use this to answer questions such as \"where does my money go?\" or to find the biggest spending categories.",
+        description = "Return spending grouped by category for a date range. Each item contains the category id, title, icon, color and the spending amounts for the range. Use this to answer questions such as \"where does my money go?\" or to find the biggest spending categories.",
         annotations = McpTool.McpAnnotations(
             title = "Get spending by category",
             readOnlyHint = true,
@@ -61,76 +50,12 @@ class AnalyticController(
         ),
     )
     fun getSpendByCategory(
-        @McpToolParam(description = "Analysis options: time period, number of periods, start date and pagination.")
+        @McpToolParam(description = "Analysis options: start date, end date and pagination.")
         input: SpendByCategoryAnalyticModel,
     ): ListOutput<GetSpendByCategoryOutput> {
-        return runBlocking { getSpendCategoryAnalytic.execute(input.toDomain()).getOrThrow() }
-    }
-
-    @McpTool(
-        name = "getSavingAnalytic",
-        description = "Return savings analytics over time: saved amounts, invested amounts, saving rate and investment rate per period. Use this to evaluate saving habits or compare savings across months.",
-        annotations = McpTool.McpAnnotations(
-            title = "Get saving analytics",
-            readOnlyHint = true,
-            destructiveHint = false,
-            idempotentHint = true,
-            openWorldHint = false,
-        ),
-    )
-    fun getSavingAnalytic(
-        @McpToolParam(description = "Analysis options: time period, number of periods and start date.")
-        input: SavingAnalyticModel,
-    ): GetSavingAnalyticOutput {
-        return runBlocking { getSavingAnalytic.execute(input.toDomain()).getOrThrow() }
-    }
-
-    @McpTool(
-        name = "getBudgetingRuleAnalytic",
-        description = "Return how income is split between savings, fixed costs and variable costs, with amounts and ratios. Use this to check whether the user follows a budgeting rule such as 50/30/20.",
-        annotations = McpTool.McpAnnotations(
-            title = "Get budgeting rule analytics",
-            readOnlyHint = true,
-            destructiveHint = false,
-            idempotentHint = true,
-            openWorldHint = false,
-        ),
-    )
-    fun getBudgetingRuleAnalytic(
-        @McpToolParam(description = "Analysis options: optional period, interval, start date and end date.")
-        input: BudgetingRuleAnalyticModel,
-    ): GetBudgetingRuleAnalyticOutput {
-        return runBlocking { getBudgetingRuleAnalytic.execute(input.toDomain()).getOrThrow() }
-    }
-
-    @McpTool(
-        name = "getAnnualOutlook",
-        description = "Return the annual outlook: expected income, expected spending, budget outlook, saving margin and expected spending by category, both for the whole year and for the current point in time. Use this for long-term or end-of-year projections.",
-        annotations = McpTool.McpAnnotations(
-            title = "Get annual outlook",
-            readOnlyHint = true,
-            destructiveHint = false,
-            idempotentHint = true,
-            openWorldHint = false,
-        ),
-    )
-    fun getAnnualOutlook(): GetAnnualOutlookOutput {
-        return runBlocking { getAnnualOutlook.execute(Unit).getOrThrow() }
-    }
-
-    @McpTool(
-        name = "getScheduleInvoiceSummary",
-        description = "Return the summary of scheduled invoices: total plans, active plans, paused plans and total active amount. Use this to know how many recurring bills or incomes are planned.",
-        annotations = McpTool.McpAnnotations(
-            title = "Get scheduled invoice summary",
-            readOnlyHint = true,
-            destructiveHint = false,
-            idempotentHint = true,
-            openWorldHint = false,
-        ),
-    )
-    fun getScheduleInvoiceSummary(): GetScheduleInvoiceSummaryOutput {
-        return runBlocking { getScheduleInvoiceSummary.execute(GetScheduleInvoiceSummaryInput()).getOrThrow() }
+        return runBlocking {
+            getSpendCategoryAnalytic.execute(input.toDomain()).getOrThrow()
+        }
     }
 
     @McpTool(

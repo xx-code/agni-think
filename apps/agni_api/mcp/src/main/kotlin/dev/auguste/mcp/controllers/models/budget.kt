@@ -7,7 +7,7 @@ import usecases.budgets.dto.GetAllBudgetInput
 data class BudgetSearchModel(
     @field:McpToolParam(
         description = "Pagination and sorting options. Omit this field to get the first 15 budgets.",
-        required = false,
+        required = true,
     )
     val page: PageQueryModel = PageQueryModel(),
 
@@ -21,13 +21,13 @@ data class BudgetSearchModel(
         description = "When true, each budget includes its live current balance. Set false for a faster response when balances are not needed. Default: true.",
         required = false,
     )
-    val loadBalance: Boolean = true,
+    val loadBalance: Boolean? = true,
 ) {
     fun toDomain(): GetAllBudgetInput {
         return GetAllBudgetInput(
             query = page.toDomain(),
             periodTypes = periodTypes?.map { PeriodType.fromString(it) }?.toSet(),
-            loadBalance = loadBalance,
+            loadBalance = loadBalance ?: true,
         )
     }
 }

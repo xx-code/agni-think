@@ -6,7 +6,7 @@ import usecases.accounts.dto.GetAllAccountInput
 data class AccountSearchModel(
     @field:McpToolParam(
         description = "Pagination and sorting options. Omit this field to get the first 15 accounts.",
-        required = false,
+        required = true,
     )
     val page: PageQueryModel = PageQueryModel(),
 ) {

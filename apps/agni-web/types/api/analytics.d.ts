@@ -76,9 +76,8 @@ export type GetSpendCategoryResponse = {
 }
 
 export type GetSpendCategoryRequest = {
-    period: string
-    interval: number
-    startDate: string 
+    startDate: string
+    endDate: string
     offset: number
     limit: number
     queryAll: boolean

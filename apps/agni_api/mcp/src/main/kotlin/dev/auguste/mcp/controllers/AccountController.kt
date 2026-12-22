@@ -5,13 +5,11 @@ import kotlinx.coroutines.runBlocking
 import org.springframework.ai.mcp.annotation.McpTool
 import org.springframework.ai.mcp.annotation.McpToolParam
 import org.springframework.stereotype.Component
-import usecases.accounts.dto.GetAccountOutput
 import usecases.accounts.dto.GetAccountWithDetailOutput
 import usecases.accounts.dto.GetAllAccountInput
 import usecases.accounts.dto.GetTotalBalanceAmountOutput
 import usecases.dto.ListOutput
 import usecases.interfaces.IUseCase
-import java.util.UUID
 
 @Component
 class AccountController(
@@ -20,7 +18,7 @@ class AccountController(
 ) {
     @McpTool(
         name = "getAllAccountsWithDetail",
-        description = "List bank accounts with full detail for each account: balances, locks, and type-specific rules (credit limit, utilization, buffer). Use this for a complete financial overview of all accounts.",
+        description = "List accounts with full detail for each account: balances, locks, and type-specific rules (credit limit, utilization, buffer). Use this for a complete financial overview of all accounts.",
         annotations = McpTool.McpAnnotations(
             title = "List accounts with detail",
             readOnlyHint = true,
@@ -33,7 +31,9 @@ class AccountController(
         @McpToolParam(description = "Pagination and sorting options. Omit or send an empty object to get the first 15 accounts.")
         input: AccountSearchModel,
     ): ListOutput<GetAccountWithDetailOutput> {
-        return runBlocking { getAllAccountWithDetailUseCase.execute(input.toDomain()).getOrThrow() }
+        return runBlocking {
+            getAllAccountWithDetailUseCase.execute(input.toDomain()).getOrThrow()
+        }
     }
 
     @McpTool(
@@ -48,6 +48,8 @@ class AccountController(
         ),
     )
     fun getTotalBalance(): GetTotalBalanceAmountOutput {
-        return runBlocking { getTotalBalanceUseCase.execute(Unit).getOrThrow() }
+        return runBlocking {
+            getTotalBalanceUseCase.execute(Unit).getOrThrow()
+        }
     }
 }

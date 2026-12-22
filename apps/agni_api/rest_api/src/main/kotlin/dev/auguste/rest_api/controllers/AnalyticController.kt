@@ -65,9 +65,8 @@ class AnalyticController(
     suspend fun getSpendCategoriesAnalytic(query: ApiGetCategoryAnalyticModel) : ResponseEntity<ListOutput<GetSpendByCategoryOutput>> {
         return ResponseEntity.ok(getSpendCategoryAnalytic.execute(
             GetSpendByCategoryInput(
-                period = PeriodType.fromString(query.period),
-                interval = query.interval,
                 startDate = query.startDate,
+                endDate = query.endDate,
                 query = QueryFilter(
                     query.offset,
                     query.limit,
