@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { UiCard } from '#components';
+import { withPaletteAlpha } from '~/utils/palette'
+
+const palette = usePalette()
 
 const { 
     netWorthDates, 
@@ -45,20 +48,20 @@ const evolutionOptionChart = computed(() => ({
 const evolutionDataChart = computed(() => {
     const ctx = document.createElement('canvas').getContext('2d')!
     const gradient = ctx.createLinearGradient(0, 0, 0, 200)
-    gradient.addColorStop(0, 'rgba(30, 41, 59, 0.15)')
-    gradient.addColorStop(1, 'rgba(30, 41, 59, 0)')
+    gradient.addColorStop(0, withPaletteAlpha(palette.value.primary, 0.15))
+    gradient.addColorStop(1, withPaletteAlpha(palette.value.primary, 0))
     return {
         labels: netWorthDates.map(i => formatDate(i)),
         datasets: [{
             data: netWorthEvolutions,
-            borderColor: '#4338ca',
+            borderColor: palette.value.primary,
             borderWidth: 2,
             backgroundColor: gradient,
             fill: true,
             tension: 0.4,
             pointRadius: 0,
             pointHoverRadius: 5,
-            pointHoverBackgroundColor: '#4338ca',
+            pointHoverBackgroundColor: palette.value.primary,
             pointHitRadius: 10,
         }]
     }
@@ -79,25 +82,25 @@ const repartitionOptionChart = computed(() => ({
     elements: {
         arc: {
             borderWidth: 3,
-            borderColor: '#ffffff',   // séparation nette entre segments
+            borderColor: palette.value.bg,   // séparation nette entre segments
             hoverOffset: 8            // effet "pop" léger au survol
         }
     }
 }))
 
-const assetColors = computed(() => generateShades(155, assetLabels.length)) 
-const liabilityColors = computed(() => generateShades(2, liabilityLabels.length))
+const assetColors = computed(() => generateShades(assetLabels.length, palette.value.primary))
+const liabilityColors = computed(() => generateShades(liabilityLabels.length, palette.value.error))
 
 const repartitionAssetDataChart = computed(() => ({
     labels: assetLabels,
-    datasets: [{ data: assetAmounts, backgroundColor: assetColors.value, borderColor: '#fff', borderWidth: 3 }]
+    datasets: [{ data: assetAmounts, backgroundColor: assetColors.value, borderColor: palette.value.bg, borderWidth: 3 }]
 }))
 
 const repartitionLiabilityDataChart = computed(() => ({
     labels: liabilityLabels,
     datasets: [{
         data: liabilityAmounts,
-        backgroundColor: liabilityColors.value, borderColor: '#fff', borderWidth: 3
+        backgroundColor: liabilityColors.value, borderColor: palette.value.bg, borderWidth: 3
     }]
 }))
 
@@ -106,7 +109,7 @@ const repartitionLiabilityDataChart = computed(() => ({
 <template>
     <div class="flex flex-col gap-5">
         <UiCard>
-            <h2 class="text-sm text-gray-500 mb-1">Évolution du patrimoine</h2>
+            <h2 class="text-sm text-muted mb-1">Évolution du patrimoine</h2>
             <div class="h-40 mt-5">
                 <LineChart :data="evolutionDataChart" :options="evolutionOptionChart" />
             </div>
@@ -129,7 +132,7 @@ const repartitionLiabilityDataChart = computed(() => ({
                     />
                 </div>
                 <div class="flex flex-col gap-1.5 mt-4">
-                    <div v-for="(label, i) in assetLabels" :key="label" class="flex items-center gap-2 text-sm text-gray-600">
+                    <div v-for="(label, i) in assetLabels" :key="label" class="flex items-center gap-2 text-sm text-toned">
                         <span class="w-2 h-2 rounded-full shrink-0" :style="{ background: assetColors[i] }" />
                         {{ label }} · {{ formatCurrency(assetAmounts[i]!) }}
                     </div>
@@ -154,7 +157,7 @@ const repartitionLiabilityDataChart = computed(() => ({
                 </div>
                 
                 <div class="flex flex-col gap-1.5 mt-4">
-                    <div v-for="(label, i) in liabilityLabels" :key="label" class="flex items-center gap-2 text-sm text-gray-600">
+                    <div v-for="(label, i) in liabilityLabels" :key="label" class="flex items-center gap-2 text-sm text-toned">
                         <span class="w-2 h-2 rounded-full shrink-0" :style="{ background: liabilityColors[i] }" />
                         {{ label }} · {{ formatCurrency(liabilityAmounts[i]!) }}
                     </div>

@@ -62,7 +62,7 @@ const emit = defineEmits<{
             v-model="model"
         />
 
-        <div class="flex justify-between items-center border-t pt-4 border-neutral-200">
+        <div class="flex justify-between items-center border-t pt-4 border-default">
             <USwitch 
                 v-if="!isUpdate" 
                 label="Ajouter plus" 

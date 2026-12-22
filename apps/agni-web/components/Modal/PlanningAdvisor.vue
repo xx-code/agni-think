@@ -188,13 +188,13 @@ async function makePlanning() {
             <div v-else>
                 <div v-if="isLoading" class="space-y-3">
                     <div class="animate-pulse space-y-2">
-                        <div class="h-4 w-3/4 bg-gray-300 rounded"></div>
-                        <div class="h-4 w-1/2 bg-gray-300 rounded"></div>
+                        <div class="h-4 w-3/4 bg-accented rounded"></div>
+                        <div class="h-4 w-1/2 bg-accented rounded"></div>
                     </div>
                     <div class="flex space-x-2 mt-2">
-                        <span class="h-2 w-2 bg-gray-400 rounded-full animate-bounce"></span>
-                        <span class="h-2 w-2 bg-gray-400 rounded-full animate-bounce delay-150"></span>
-                        <span class="h-2 w-2 bg-gray-400 rounded-full animate-bounce delay-300"></span>
+                        <span class="h-2 w-2 bg-accented rounded-full animate-bounce"></span>
+                        <span class="h-2 w-2 bg-accented rounded-full animate-bounce delay-150"></span>
+                        <span class="h-2 w-2 bg-accented rounded-full animate-bounce delay-300"></span>
                     </div>
                 </div>
 
@@ -213,17 +213,17 @@ async function makePlanning() {
                         <template #header>
                             <div class="flex items-center justify-between">
                             <h4 class="font-semibold">{{ goal.title }}</h4>
-                            <span class="text-sm font-medium bg-primary-100 text-primary-600 px-2 py-0.5 rounded">
+                            <span class="text-sm font-medium bg-primary/10 text-primary px-2 py-0.5 rounded">
                                 +{{ goal.amountSuggest }}$
                             </span>
                             </div>
                         </template>
-                        <p class="text-gray-600">{{ goal.reason }}</p>
+                        <p class="text-toned">{{ goal.reason }}</p>
                         </UCard>
                     </div>
 
                     <div class="space-x-3 space-y-1">
-                        <UButton label="Voulez vous reessayer" class="bg-gray-500" @click="() => { isAsked = false } "/>
+                        <UButton label="Voulez vous reessayer" class="bg-accented" @click="() => { isAsked = false } "/>
                         <UButton label="On annule tous" color="neutral" @click="emit('close', false)" />
                         <UButton label="On garde la suggestion" @click="() => { }" />
                     </div>

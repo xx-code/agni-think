@@ -208,14 +208,14 @@
         />
 
         <div v-if="isLoading || isLoadingInProgress" class="flex justify-center py-10">
-            <UIcon name="i-lucide-loader-circle" class="w-6 h-6 animate-spin text-gray-400" />
+            <UIcon name="i-lucide-loader-circle" class="w-6 h-6 animate-spin text-dimmed" />
         </div>
 
         <div v-else-if="inProgressPeriod" class="space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
                 <div class="flex items-center gap-2">
-                    <UIcon name="i-lucide-play-circle" class="w-5 h-5 text-blue-500" />
-                    <h2 class="text-lg font-semibold text-gray-900">Periode en cours</h2>
+                    <UIcon name="i-lucide-play-circle" class="w-5 h-5 text-info" />
+                    <h2 class="text-lg font-semibold text-default">Periode en cours</h2>
                     <span :class="[
                         'px-2.5 py-0.5 font-medium text-[0.70rem] rounded-full',
                         getClassSpendingPeriodStateType(inProgressPeriod.state)
@@ -260,13 +260,13 @@
 
             <div
                 v-else
-                class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 text-gray-400 text-sm"
+                class="bg-default rounded-2xl shadow-sm border border-muted p-5 text-dimmed text-sm"
             >
                 La prevision de la periode est indisponible.
             </div>
         </div>
 
-        <div v-else-if="!isLoading" class="bg-white rounded-2xl shadow-sm border border-dashed border-gray-200 p-5 text-gray-400 text-sm">
+        <div v-else-if="!isLoading" class="bg-default rounded-2xl shadow-sm border border-dashed border-default p-5 text-dimmed text-sm">
             Aucune periode en cours.
         </div>
 
@@ -282,7 +282,7 @@
         </div>
 
         <div v-if="isLoading" class="flex justify-center py-10">
-            <UIcon name="i-lucide-loader-circle" class="w-6 h-6 animate-spin text-gray-400" />
+            <UIcon name="i-lucide-loader-circle" class="w-6 h-6 animate-spin text-dimmed" />
         </div>
 
         <div v-else class="grid grid-cols-1 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(340px,1fr))] md:gap-6">
@@ -301,11 +301,11 @@
                 v-if="displayedPeriods.length === 0"
                 class="col-span-full py-16 text-center"
             >
-                <UIcon name="i-lucide-calendar-range" class="w-12 h-12 mx-auto text-gray-300 mb-3" />
-                <h3 class="font-semibold text-gray-700">
+                <UIcon name="i-lucide-calendar-range" class="w-12 h-12 mx-auto text-dimmed mb-3" />
+                <h3 class="font-semibold text-default">
                     {{ selectedState === undefined ? 'Aucune periode de depense' : 'Aucune periode dans cet etat' }}
                 </h3>
-                <p class="text-gray-400 text-sm mt-1">
+                <p class="text-dimmed text-sm mt-1">
                     Les periodes sont creees automatiquement a partir de vos modeles de periode.
                 </p>
             </div>

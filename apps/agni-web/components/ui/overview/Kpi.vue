@@ -30,7 +30,7 @@ const daysRemaining = computed(() => {
                 <span
                     v-if="daysRemaining !== undefined"
                     class="px-2 py-0.5 rounded-full  font-medium"
-                    :class="daysRemaining > 0 ? ' text-gray-600' : 'text-danger'"
+                    :class="daysRemaining > 0 ? ' text-toned' : 'text-error'"
                 >
 
                     {{ daysRemaining > 0 ? `${daysRemaining} j restants` : 'Periode terminee' }}
@@ -39,22 +39,22 @@ const daysRemaining = computed(() => {
         </div>
 
         <div class="grid grid-cols-2 gap-4 mt-2">
-            <div class="bg-neutral-100 p-4 rounded-3xl">
-                <h4 class="text-neutral-400">
+            <div class="bg-elevated p-4 rounded-3xl">
+                <h4 class="text-dimmed">
                     {{ isSpendingPeriod ? 'Cashflow de la periode' : 'Cashflow ce mois' }}
                 </h4>
                 <h1 
                     :class="[
                         'text-xl p-2',
-                        cashflow > 0 ? 'text-primary' : 'text-danger'
+                        cashflow > 0 ? 'text-primary' : 'text-error'
                     ]">
                     <span>{{ cashflow > 0 ? '+' : '' }}</span>
                     {{ formatCurrency(cashflow) }}
                 </h1>
             </div>
 
-            <div class="bg-neutral-100 p-4 rounded-3xl">
-                <h4 class="text-neutral-400">
+            <div class="bg-elevated p-4 rounded-3xl">
+                <h4 class="text-dimmed">
                     Taux d'épargne
                 </h4>
                     <h1 class="text-primary text-xl p-2">{{ roundNumber(savingRate) }}%</h1>

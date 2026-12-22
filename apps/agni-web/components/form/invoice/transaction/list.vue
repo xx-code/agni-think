@@ -61,7 +61,7 @@ function duplicateTransaction(index: number) {
 <template>
     <div class="space-y-4" v-if="model">
         <div class="flex items-center justify-between">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+            <h3 class="text-lg font-semibold text-default dark:text-highlighted">
                 Articles ({{ model.transactions?.length || 0 }})
             </h3>
             <UButton 

@@ -36,13 +36,13 @@ watch(messages, () => nextTick(scrollToBottom), { deep: true })
 
 <template>
     <div class="flex h-120 w-96 flex-col overflow-hidden rounded-lg">
-        <div class="flex items-center gap-2 border-b border-gray-200 px-4 py-3 dark:border-gray-800">
-            <div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 dark:bg-primary-900">
-                <UIcon name="i-lucide-bot" class="h-4 w-4 text-primary-600 dark:text-primary-400" />
+        <div class="flex items-center gap-2 border-b border-default px-4 py-3">
+            <div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 dark:bg-primary">
+                <UIcon name="i-lucide-bot" class="h-4 w-4 text-primary dark:text-muted" />
             </div>
             <div class="flex-1">
-                <p class="text-sm font-semibold text-gray-900 dark:text-white">Agent CFO</p>
-                <p class="text-xs text-gray-500">Assistant financier</p>
+                <p class="text-sm font-semibold text-default dark:text-highlighted">Agent CFO</p>
+                <p class="text-xs text-muted">Assistant financier</p>
             </div>
             <UButton
                 v-if="messages.length"
@@ -57,8 +57,8 @@ watch(messages, () => nextTick(scrollToBottom), { deep: true })
 
         <div ref="scrollContainer" class="flex-1 space-y-3 overflow-y-auto px-4 py-3">
             <div v-if="!messages.length" class="flex h-full flex-col items-center justify-center gap-3 text-center">
-                <UIcon name="i-lucide-sparkles" class="h-6 w-6 text-gray-400" />
-                <p class="text-sm text-gray-500">Pose une question sur tes finances</p>
+                <UIcon name="i-lucide-sparkles" class="h-6 w-6 text-dimmed" />
+                <p class="text-sm text-muted">Pose une question sur tes finances</p>
                 <div class="flex w-full flex-col gap-1.5">
                     <UButton
                         v-for="s in suggestions"
@@ -83,10 +83,10 @@ watch(messages, () => nextTick(scrollToBottom), { deep: true })
                 <div
                     class="max-w-[80%] rounded-lg px-3 py-2 text-sm"
                     :class="msg.role === 'user'
-                        ? 'bg-primary-500 text-white'
+                        ? 'bg-primary text-inverted'
                         : msg.status === 'error'
-                            ? 'bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300'
-                            : 'bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-gray-100'"
+                            ? 'bg-error/10 text-error dark:bg-error dark:text-error/70'
+                            : 'bg-elevated text-default dark:text-highlighted'"
                 >
                     <template v-if="msg.status === 'sending'">
                         <span class="flex gap-1">
@@ -102,7 +102,7 @@ watch(messages, () => nextTick(scrollToBottom), { deep: true })
             </div>
         </div>
 
-        <div class="flex items-end gap-2 border-t border-gray-200 p-2 dark:border-gray-800">
+        <div class="flex items-end gap-2 border-t border-default p-2">
             <UTextarea
                 v-model="draft"
                 :rows="1"

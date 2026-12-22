@@ -1,5 +1,5 @@
 <template>
-  <body style="background-color: #f6f7fb;"> 
+  <body>
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

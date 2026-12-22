@@ -9,12 +9,12 @@
         </div>
 
         <div class="grid grid-cols-2 gap-4">
-            <div class="bg-neutral-100 rounded-3xl p-4">
+            <div class="bg-elevated rounded-3xl p-4">
                 <USkeleton class="h-5 w-20" />
                 <USkeleton class="mt-2 h-7 w-28" />
             </div>
 
-            <div class="bg-neutral-100 rounded-3xl p-4">
+            <div class="bg-elevated rounded-3xl p-4">
                 <USkeleton class="h-5 w-24" />
                 <USkeleton class="mt-2 h-7 w-28" />
             </div>

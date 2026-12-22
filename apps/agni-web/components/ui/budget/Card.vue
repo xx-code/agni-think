@@ -26,11 +26,11 @@ const isClosed = computed(() => {
 
 const budgetColorMap = computed(() => {
     if (props.budget.balance > props.budget.target)
-        return { textColor: 'text-red-600', progressColor: 'bg-red-500', bgColor: 'rgb(237, 28, 36, 0.1)', title: 'depasse'}
+        return { textColor: 'text-error', progressColor: 'bg-error', bgColor: 'color-mix(in srgb, var(--ui-error) 10%, transparent)', title: 'depasse'}
     else if (percEv.value === 100)
-        return { textColor: 'text-amber-600', progressColor: 'bg-amber-500', bgColor: 'rgb(255, 185, 0, 0.1)', title: 'atteint'}
+        return { textColor: 'text-warning', progressColor: 'bg-warning', bgColor: 'color-mix(in srgb, var(--ui-warning) 10%, transparent)', title: 'atteint'}
 
-    return { textColor: 'text-success-600', progressColor: 'bg-success-500', bgColor: 'rgb(88, 196, 42, 0.1)', title: ''}
+    return { textColor: 'text-success', progressColor: 'bg-success', bgColor: 'color-mix(in srgb, var(--ui-success) 10%, transparent)', title: ''}
 })
 
 const actionItems = computed<DropdownMenuItem[][]>(() => [
@@ -63,7 +63,7 @@ const actionItems = computed<DropdownMenuItem[][]>(() => [
 
 <template>
     <UiCard :class="['cursor-pointer',
-            percEv > 100 ? 'shadow-red-200' : ''
+            percEv > 100 ? 'shadow-error/20' : ''
         ]">
         <div class="flex items-start gap-1 mb-4">
             <h3 class="flex-1 truncate min-w-0 font-bold text-lg" :title="budget.title">{{ budget.title }}</h3>
@@ -81,7 +81,7 @@ const actionItems = computed<DropdownMenuItem[][]>(() => [
         </div>
 
         <div>
-            <h6 class="text-xs font-semibold text-gray-500">Restant</h6>
+            <h6 class="text-xs font-semibold text-muted">Restant</h6>
             <UiCardProgress 
                 class="mb-2"
                 :balance="budget.balance"
@@ -92,7 +92,7 @@ const actionItems = computed<DropdownMenuItem[][]>(() => [
                 :show-balance-remain="true"
             />
             <div class="flex items-center justify-between font-semibold text-sm">
-                <div class="flex items-center text-gray-500">
+                <div class="flex items-center text-muted">
                     <UIcon name="i-lucide-credit-card" />
                     <span class="ml-1">Depense</span>
                 </div>
@@ -106,7 +106,7 @@ const actionItems = computed<DropdownMenuItem[][]>(() => [
             <div class="flex items-center">
                 <UIcon :name="budget.repeater ? 'i-lucide-refresh-cw' : 'i-lucide-calendar-range'" />
                 <span class="ml-1">{{ budget.repeater ? 'Reprend le ' : 'Termine le ' }}</span>
-                <span class="ml-1">{{ formatDate(budget.dueDate) }}<span class="text-gray-400" v-if="isClosed">
+                <span class="ml-1">{{ formatDate(budget.dueDate) }}<span class="text-dimmed" v-if="isClosed">
                    {{ (budget.dueDate.getTime() < (new Date()).getTime()) ? ' (deja passe)' : ` (dans ${getDaysRemaining(budget.dueDate)} jours)`}}
                 </span> </span>
             </div>

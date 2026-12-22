@@ -266,21 +266,21 @@ watch(filterGoal, () => {
         <div class="grid md:grid-cols-3 gap-5 grid-cols-1">
             <UiBannerAccountant 
                 title="Objectif Total"
-                :icon="{ name: 'i-lucide-target', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7'}"
+                :icon="{ name: 'i-lucide-target', backgroundColor: 'color-mix(in srgb, var(--ui-primary) 10%, transparent)', fontColor: 'var(--ui-primary)'}"
                 :amount="summary?.totalTarget ?? 0"
                 :is-loading="loadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Économisé"
-                :icon="{ name: 'i-lucide-piggy-bank', backgroundColor: 'rgba(34, 197, 94, 0.1)', fontColor: '#22c55e'}"
+                :icon="{ name: 'i-lucide-piggy-bank', backgroundColor: 'color-mix(in srgb, var(--ui-success) 10%, transparent)', fontColor: 'var(--ui-success)'}"
                 :amount="summary?.totalBalance ?? 0"
                 :is-loading="loadingSummary"
             />
 
             <UiBannerAccountant 
                 title="Restant"
-                :icon="{ name: 'i-lucide-trending-up', backgroundColor: 'rgba(59, 130, 246, 0.1)', fontColor: '#3b82f6'}"
+                :icon="{ name: 'i-lucide-trending-up', backgroundColor: 'color-mix(in srgb, var(--ui-info) 10%, transparent)', fontColor: 'var(--ui-info)'}"
                 :amount="summary?.remain ?? 0"
                 :is-loading="loadingSummary"
             />
@@ -296,7 +296,7 @@ watch(filterGoal, () => {
             <!--  -->
             <div 
                 v-if="goalSummaries.length < totalGoalSummary"
-                class="min-w-48 p-5 rounded-xl bg-gray-50 border border-dashed border-gray-300 h-full flex justify-center cursor-pointer hover:shadow-xs"
+                class="min-w-48 p-5 rounded-xl bg-default border border-dashed border-accented h-full flex justify-center cursor-pointer hover:shadow-xs"
                 @click="showMoreGoalSummary()" >
                 <div class="flex items-center my-8">
                     <span>Afficher plus</span> 
@@ -347,7 +347,7 @@ watch(filterGoal, () => {
 
             <div 
                 v-if="!isLoading && funds.length < totalFund"
-                class="p-5 rounded-xl bg-gray-50 border border-dashed border-gray-300 h-full flex justify-center cursor-pointer hover:shadow-xs"
+                class="p-5 rounded-xl bg-default border border-dashed border-accented h-full flex justify-center cursor-pointer hover:shadow-xs"
                 @click="showMoreFund()" >
                 <div class="flex items-center my-8">
                     <span>Afficher plus</span> 

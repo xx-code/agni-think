@@ -28,7 +28,7 @@
 
 <style scoped lang="scss">
 .notification-button {
-    background-color: var(--color-neutral-50);
+    background-color: var(--ui-bg);
     border: none;
     border-radius: 12px;
     display: flex;
@@ -41,9 +41,9 @@
     position: relative;
 
     &:hover {
-        background: var(--color-primary-100);
+        background: var(--ui-bg-elevated);
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px var(--color-primary-50);
+        box-shadow: 0 4px 12px var(--ui-border);
     }
 
     &:active {
@@ -56,7 +56,7 @@
     }
   
     &:focus-visible {
-        outline: 2px solid #6755d7;
+        outline: 2px solid var(--ui-primary);
         outline-offset: 2px;
     }
 }

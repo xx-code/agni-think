@@ -12,9 +12,9 @@ const daysRemaining = computed(() => {
 
 // const remainStatus = computed(() => {
 //     if (expectedRemain.value <= 0)
-//         return 'text-gray-600'
+//         return 'text-toned'
 
-//     return currentRemain.value >= expectedRemain.value ? 'text-green-600' : 'text-red-600'
+//     return currentRemain.value >= expectedRemain.value ? 'text-success' : 'text-error'
 // })
 </script>
 
@@ -32,7 +32,7 @@ const daysRemaining = computed(() => {
                     <span
                         v-if="daysRemaining !== undefined"
                         class="px-2 py-0.5 rounded-full  font-medium"
-                        :class="daysRemaining > 0 ? ' text-gray-600' : 'text-danger'"
+                        :class="daysRemaining > 0 ? ' text-toned' : 'text-error'"
                     >
 
                         {{ daysRemaining > 0 ? `${daysRemaining} j restants` : 'Periode terminee' }}
@@ -40,25 +40,25 @@ const daysRemaining = computed(() => {
                 </div>
             </div>
 
-            <div v-if="!period" class="flex items-center gap-2 text-sm text-gray-400 py-2">
+            <div v-if="!period" class="flex items-center gap-2 text-sm text-dimmed py-2">
                 <UIcon name="i-lucide-calendar-range" class="w-4 h-4" />
                 Aucune periode en cours
             </div>
 
             <!-- <div v-else class="grid grid-cols-2 gap-4">
-                <div class="bg-neutral-100 rounded-3xl p-4">
-                    <h4 class="text-neutral-400">Reste total</h4>
+                <div class="bg-elevated rounded-3xl p-4">
+                    <h4 class="text-dimmed">Reste total</h4>
                     <h1 class="text-xl text-primary p-2">{{ formatCurrency(expectedRemain) }}</h1>
                 </div>
 
-                <div class="bg-neutral-100 rounded-3xl p-4">
-                    <h4 class="text-neutral-400">Reste actuel</h4>
+                <div class="bg-elevated rounded-3xl p-4">
+                    <h4 class="text-dimmed">Reste actuel</h4>
                     <h1 :class="['text-xl p-2', remainStatus]">{{ formatCurrency(currentRemain) }}</h1>
                 </div>
             </div> -->
 
-            <!-- <div v-if="period" class="flex items-center justify-end text-xs text-gray-500 px-2">
-                <NuxtLink to="/spending-periods" class="text-neutral-500 hover:underline mt-1">
+            <!-- <div v-if="period" class="flex items-center justify-end text-xs text-muted px-2">
+                <NuxtLink to="/spending-periods" class="text-muted hover:underline mt-1">
                     Voir la periode
                 </NuxtLink>
             </div> -->

@@ -40,7 +40,7 @@ function removeDeduction(index: number) {
 <template>
     <div v-if="model && model.type !== 'Income'" class="space-y-4">
         <div class="flex items-center justify-between">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+            <h3 class="text-lg font-semibold text-default dark:text-highlighted">
                 Déductions ({{ model.deductions?.length || 0 }})
             </h3>
             <UButton 
@@ -67,7 +67,7 @@ function removeDeduction(index: number) {
             />
         </div> 
 
-        <div v-else class="text-center py-8 text-gray-500 dark:text-gray-400">
+        <div v-else class="text-center py-8 text-muted">
             <UIcon name="i-lucide-info" class="text-2xl mb-2" />
             <p class="text-sm">Aucune déduction ajoutée</p>
         </div>

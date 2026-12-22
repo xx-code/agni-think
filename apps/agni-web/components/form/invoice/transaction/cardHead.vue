@@ -41,7 +41,7 @@ function getCategoryById(id: string) {
                     :style="{ color: getCategoryById(model?.categoryId)?.color }" 
                 />
             </div>
-            <span class="font-medium text-gray-700 dark:text-gray-300">
+            <span class="font-medium text-default dark:text-toned">
                 Article {{ order }}
             </span>
         </div>

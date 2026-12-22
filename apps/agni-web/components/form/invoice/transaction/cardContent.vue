@@ -119,7 +119,7 @@ const model = defineModel<{
                 >
                     <template #item="{ item }">
                         <div class="flex items-center gap-2">
-                            <UIcon name="i-lucide-pie-chart" class="text-primary-500" />
+                            <UIcon name="i-lucide-pie-chart" class="text-primary" />
                             <span>{{ item.label }}</span>
                         </div>
                     </template>

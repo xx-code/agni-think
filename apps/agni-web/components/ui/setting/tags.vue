@@ -68,8 +68,8 @@ async function unArchive(id: string) {
         <div class="space-y-6">
             <div class="flex items-end justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold tracking-tight text-gray-900">Tags</h2>
-                    <p class="text-sm text-gray-500">Classification secondaire</p>
+                    <h2 class="text-2xl font-bold tracking-tight text-default">Tags</h2>
+                    <p class="text-sm text-muted">Classification secondaire</p>
                 </div>
                 <UButton 
                     label="Ajouter tag" 
@@ -83,10 +83,10 @@ async function unArchive(id: string) {
                 <div v-for="tag of tags" :key="tag.id">
                     <div 
                         :class="[
-                            'bg-white flex items-center gap-2 border rounded-xl px-3 py-1'
+                            'bg-default flex items-center gap-2 border rounded-xl px-3 py-1'
                         ]" 
                         :style="{color: tag.color }">
-                        <p class="text-sm text-gray-500">
+                        <p class="text-sm text-muted">
                             {{ tag.value }}
                         </p>
 

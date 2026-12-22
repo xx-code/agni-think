@@ -63,7 +63,7 @@ const actionItems = ref<DropdownMenuItem[][]>([
             <div class="flex items-start gap-1 mb-4">
                 <div class="flex-1 min-w-0">
                     <h3 class="font-bold text-lg truncate" :title="fund.title">{{ fund.title }}</h3>
-                    <p class="truncate text-sm text-neutral-700 tracking-tighter" 
+                    <p class="truncate text-sm text-default tracking-tighter" 
                         :title="fund.description">{{ fund.description }}</p>
                     <span 
                         class="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.70rem] font-medium" 
@@ -73,8 +73,8 @@ const actionItems = ref<DropdownMenuItem[][]>([
                     </span>
                 </div>
                 <span 
-                    class="px-2.5 py-1 font-medium text-[0.70rem] text-primary-700 rounded-full" 
-                    style="background-color: rgba(103, 85, 215, 0.1);">{{ percEv }}%</span>
+                    class="px-2.5 py-1 font-medium text-[0.70rem] text-primary rounded-full" 
+                    style="background-color: color-mix(in srgb, var(--ui-primary) 10%, transparent);">{{ percEv }}%</span>
                 <UDropdownMenu :items="actionItems" >
                     <UButton 
                         @click.stop
@@ -95,7 +95,7 @@ const actionItems = ref<DropdownMenuItem[][]>([
 
             <div class="m-auto flex  items-center">
                 <div class="flex-1">
-                    <div class="flex text-gray-400 text-sm gap-1 items-center p-2" v-if="fund.goalSummary">
+                    <div class="flex text-dimmed text-sm gap-1 items-center p-2" v-if="fund.goalSummary">
                         <UIcon name="i-lucide-flag" />
                         <span>{{ fund.goalSummary.numberGoal }} Jalons</span>
                         <span>·</span>
@@ -112,7 +112,7 @@ const actionItems = ref<DropdownMenuItem[][]>([
                     />
                 </div>
 
-                <p class="text-primary-800 text-sm font-semibold">
+                <p class="text-primary text-sm font-semibold">
                     {{ formatCurrency(fund.target - fund.balance) }}
                 </p>
             </div>

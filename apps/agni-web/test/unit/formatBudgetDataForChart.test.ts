@@ -30,7 +30,7 @@ describe('formatBudgetDataForChart', () => {
     ])
     expect(result.labels).toEqual(['Groceries - 50.0%'])
     expect(result.datasets[0]!.data).toEqual([500])
-    expect(result.datasets[0]!.backgroundColor).toEqual(['rgba(102,85,215, 0.5)'])
+    expect(result.datasets[0]!.backgroundColor).toEqual(['rgba(17, 17, 17, 0.5)'])
   })
 
   it('formats multiple budgets correctly', () => {
@@ -41,8 +41,8 @@ describe('formatBudgetDataForChart', () => {
     expect(result.labels).toEqual(['Rent - 100.0%', 'Fun - 0.0%'])
     expect(result.datasets[0]!.data).toEqual([1000, 200])
     expect(result.datasets[0]!.backgroundColor).toEqual([
-      'rgba(102,85,215, 1)',
-      'rgba(102,85,215, 0)',
+      'rgba(17, 17, 17, 1)',
+      'rgba(17, 17, 17, 0)',
     ])
   })
 
@@ -51,7 +51,7 @@ describe('formatBudgetDataForChart', () => {
       makeBudget({ title: 'Over', target: 100, currentBalance: 150 }),
     ])
     expect(result.labels).toEqual(['Over - 150.0%'])
-    expect(result.datasets[0]!.backgroundColor).toEqual(['rgba(102,85,215, 1.5)'])
+    expect(result.datasets[0]!.backgroundColor).toEqual(['rgba(17, 17, 17, 1.5)'])
   })
 
   it('returns datasets with correct structure', () => {

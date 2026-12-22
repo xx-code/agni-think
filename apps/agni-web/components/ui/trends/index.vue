@@ -17,6 +17,9 @@ import type { GetBalanceResponse, GetInvoiceResponse, QueryBalanceByPeriod } fro
 import type { SavingAnalysticType } from '~/types/ui/analytics'
 import type { InvoiceFilter } from '~/types/ui/transaction'
 import { ModalForecastSpending } from '#components'
+import { withPaletteAlpha } from '~/utils/palette'
+
+const palette = usePalette()
 import { listAccountsResponseToListAccountWithDetail, listAccountsToListAccount } from '~/mappers/account'
 import type { GetAccountResponse } from '~/types/api/account'
 
@@ -181,8 +184,8 @@ const donutOpts = { responsive: true, maintainAspectRatio: false, cutout: '70%',
 const cashflowChartData = computed(() => ({
   labels: labels.value,
   datasets: [
-    { label: 'Revenus', data: balanceData.value.map(b => b.income), backgroundColor: '#10b981', borderRadius: 6, borderWidth: 0 },
-    { label: 'Dépenses', data: balanceData.value.map(b => b.spend), backgroundColor: '#f43f5e', borderRadius: 6, borderWidth: 0 },
+    { label: 'Revenus', data: balanceData.value.map(b => b.income), backgroundColor: palette.value.success, borderRadius: 6, borderWidth: 0 },
+    { label: 'Dépenses', data: balanceData.value.map(b => b.spend), backgroundColor: palette.value.error, borderRadius: 6, borderWidth: 0 },
   ],
 }))
 
@@ -191,8 +194,8 @@ const balanceLineData = computed(() => ({
   datasets: [{
     label: 'Solde net',
     data: balanceData.value.map(b => b.balance),
-    borderColor: '#6366f1',
-    backgroundColor: 'rgba(99,102,241,0.08)',
+    borderColor: palette.value.primary,
+    backgroundColor: withPaletteAlpha(palette.value.primary, 0.08),
     fill: true, tension: 0.4, borderWidth: 2, pointRadius: 3,
   }],
 }))
@@ -208,7 +211,7 @@ const spendDonutData = computed(() => {
   const cats = top.map(i => getCategory(i.categoryId))
   return {
     labels: cats.map(c => c?.title ?? '?'),
-    datasets: [{ data: top.map(i => i.total), backgroundColor: cats.map(c => c?.color ?? '#6366f1'), borderWidth: 2, borderColor: '#ffffff', hoverOffset: 8 }],
+    datasets: [{ data: top.map(i => i.total), backgroundColor: cats.map(c => c?.color ?? palette.value.primary), borderWidth: 2, borderColor: palette.value.bg, hoverOffset: 8 }],
   }
 })
 
@@ -221,8 +224,8 @@ const topCategories = computed(() =>
 const savingsChartData = computed(() => ({
   labels: labels.value,
   datasets: [
-    { label: 'Épargne', data: savingData.value?.savings ?? [], backgroundColor: '#8b5cf6', borderRadius: 6, borderWidth: 0 },
-    { label: 'Investissement', data: savingData.value?.investments ?? [], backgroundColor: '#ec4899', borderRadius: 6, borderWidth: 0 },
+    { label: 'Épargne', data: savingData.value?.savings ?? [], backgroundColor: palette.value.primary, borderRadius: 6, borderWidth: 0 },
+    { label: 'Investissement', data: savingData.value?.investments ?? [], backgroundColor: withPaletteAlpha(palette.value.primary, 0.5), borderRadius: 6, borderWidth: 0 },
   ],
 }))
 
@@ -249,15 +252,15 @@ function openPrevisionSpending() {
 
 <template>
   <!-- Root: warm off-white, no dark -->
-  <div class="text-slate-800">
+  <div class="text-default">
 
     <div class="mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
 
       <!-- ── Header ── -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <p class="text-xs uppercase tracking-widest text-slate-400 font-medium mb-1">Vue d'ensemble</p>
-          <h1 class="text-2xl font-bold tracking-tight text-slate-900">Tableau de Bord</h1>
+          <p class="text-xs uppercase tracking-widest text-dimmed font-medium mb-1">Vue d'ensemble</p>
+          <h1 class="text-2xl font-bold tracking-tight text-default">Tableau de Bord</h1>
         </div>
         <div class="flex items-center gap-2">
             <UButton
@@ -268,18 +271,18 @@ function openPrevisionSpending() {
                 @click="openPrevisionSpending"
             />
             <UDropdownMenu :items="periodOptions">
-                <button class="flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer">
-                    <UIcon name="i-lucide-calendar-days" class="text-slate-400" />
+                <button class="flex items-center gap-2 px-4 py-2 rounded-xl border border-default bg-default text-sm font-medium text-default shadow-sm hover:border-accented hover:bg-elevated transition-colors cursor-pointer">
+                    <UIcon name="i-lucide-calendar-days" class="text-dimmed" />
                     {{ dateDisplayed }}
-                    <UIcon name="i-lucide-chevron-down" class="text-slate-400 text-xs" />
+                    <UIcon name="i-lucide-chevron-down" class="text-dimmed text-xs" />
                 </button>
             </UDropdownMenu>
         </div>
       </div>
 
       <!-- ── Loading ── -->
-      <div v-if="isLoading" class="flex flex-col items-center justify-center gap-3 py-24 text-slate-400">
-        <div class="w-8 h-8 rounded-full border-2 border-slate-200 border-t-indigo-500 animate-spin" />
+      <div v-if="isLoading" class="flex flex-col items-center justify-center gap-3 py-24 text-dimmed">
+        <div class="w-8 h-8 rounded-full border-2 border-default border-t-indigo-500 animate-spin" />
         <span class="text-sm">Chargement…</span>
       </div>
 
@@ -289,14 +292,14 @@ function openPrevisionSpending() {
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
 
           <!-- Income — green tint -->
-          <div class="flex items-center gap-4 p-5 rounded-2xl bg-emerald-50 border border-emerald-100 hover:shadow-md hover:shadow-emerald-100 transition-all duration-200">
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-emerald-500 text-white shrink-0 shadow-sm">
+          <div class="flex items-center gap-4 p-5 rounded-2xl bg-success/10 border border-success/30 hover:shadow-md hover:shadow-success/20 transition-all duration-200">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-success text-inverted shrink-0 shadow-sm">
               <UIcon name="i-lucide-arrow-down-to-line" class="text-lg" />
             </div>
             <div class="min-w-0 flex flex-col gap-0.5">
-              <span class="text-[10px] uppercase tracking-widest text-emerald-600 font-semibold">Revenus</span>
-              <span class="text-xl font-bold tracking-tight text-slate-900 truncate">{{ formatCurrency(incomeKpi.current) }}</span>
-              <span :class="['inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full w-fit', incomeKpi.positive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700']">
+              <span class="text-[10px] uppercase tracking-widest text-success font-semibold">Revenus</span>
+              <span class="text-xl font-bold tracking-tight text-default truncate">{{ formatCurrency(incomeKpi.current) }}</span>
+              <span :class="['inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full w-fit', incomeKpi.positive ? 'bg-success/10 text-success' : 'bg-error/10 text-error']">
                 <UIcon :name="incomeKpi.positive ? 'i-lucide-trending-up' : 'i-lucide-trending-down'" />
                 {{ incomeKpi.change > 0 ? '+' : '' }}{{ incomeKpi.change.toFixed(1) }}%
               </span>
@@ -304,14 +307,14 @@ function openPrevisionSpending() {
           </div>
 
           <!-- Spend — rose tint -->
-          <div class="flex items-center gap-4 p-5 rounded-2xl bg-rose-50 border border-rose-100 hover:shadow-md hover:shadow-rose-100 transition-all duration-200">
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-rose-500 text-white flex-shrink-0 shadow-sm">
+          <div class="flex items-center gap-4 p-5 rounded-2xl bg-error/10 border border-error/30 hover:shadow-md hover:shadow-error/20 transition-all duration-200">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-error text-inverted flex-shrink-0 shadow-sm">
               <UIcon name="i-lucide-arrow-up-from-line" class="text-lg" />
             </div>
             <div class="min-w-0 flex flex-col gap-0.5">
-              <span class="text-[10px] uppercase tracking-widest text-rose-600 font-semibold">Dépenses</span>
-              <span class="text-xl font-bold tracking-tight text-slate-900 truncate">{{ formatCurrency(spendKpi.current) }}</span>
-              <span :class="['inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full w-fit', spendKpi.positive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700']">
+              <span class="text-[10px] uppercase tracking-widest text-error font-semibold">Dépenses</span>
+              <span class="text-xl font-bold tracking-tight text-default truncate">{{ formatCurrency(spendKpi.current) }}</span>
+              <span :class="['inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full w-fit', spendKpi.positive ? 'bg-success/10 text-success' : 'bg-error/10 text-error']">
                 <UIcon :name="spendKpi.positive ? 'i-lucide-trending-down' : 'i-lucide-trending-up'" />
                 {{ spendKpi.change > 0 ? '+' : '' }}{{ spendKpi.change.toFixed(1) }}%
               </span>
@@ -319,16 +322,16 @@ function openPrevisionSpending() {
           </div>
 
           <!-- Cashflow — blue tint -->
-          <div class="flex items-center gap-4 p-5 rounded-2xl bg-sky-50 border border-sky-100 hover:shadow-md hover:shadow-sky-100 transition-all duration-200">
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-sky-500 text-white flex-shrink-0 shadow-sm">
+          <div class="flex items-center gap-4 p-5 rounded-2xl bg-info/10 border border-info/30 hover:shadow-md hover:shadow-info/20 transition-all duration-200">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-info text-inverted flex-shrink-0 shadow-sm">
               <UIcon name="i-lucide-arrow-right-left" class="text-lg" />
             </div>
             <div class="min-w-0 flex flex-col gap-0.5">
-              <span class="text-[10px] uppercase tracking-widest text-sky-600 font-semibold">Solde net</span>
-              <span :class="['text-xl font-bold tracking-tight truncate', cashflowKpi.positive ? 'text-emerald-600' : 'text-rose-600']">
+              <span class="text-[10px] uppercase tracking-widest text-info font-semibold">Solde net</span>
+              <span :class="['text-xl font-bold tracking-tight truncate', cashflowKpi.positive ? 'text-success' : 'text-error']">
                 {{ formatCurrency(cashflowKpi.current) }}
               </span>
-              <span :class="['inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full w-fit', cashflowKpi.positive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700']">
+              <span :class="['inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full w-fit', cashflowKpi.positive ? 'bg-success/10 text-success' : 'bg-error/10 text-error']">
                 <UIcon :name="cashflowKpi.positive ? 'i-lucide-trending-up' : 'i-lucide-trending-down'" />
                 {{ cashflowKpi.change > 0 ? '+' : '' }}{{ cashflowKpi.change.toFixed(1) }}%
               </span>
@@ -336,16 +339,16 @@ function openPrevisionSpending() {
           </div>
 
           <!-- Saving rate — violet tint -->
-          <div class="flex items-center gap-4 p-5 rounded-2xl bg-violet-50 border border-violet-100 hover:shadow-md hover:shadow-violet-100 transition-all duration-200">
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-violet-500 text-white flex-shrink-0 shadow-sm">
+          <div class="flex items-center gap-4 p-5 rounded-2xl bg-primary/10 border border-primary/30 hover:shadow-md hover:shadow-primary/20 transition-all duration-200">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-primary text-inverted flex-shrink-0 shadow-sm">
               <UIcon name="i-lucide-piggy-bank" class="text-lg" />
             </div>
             <div class="min-w-0 flex flex-col gap-0.5">
-              <span class="text-[10px] uppercase tracking-widest text-violet-600 font-semibold">Taux d'épargne</span>
-              <span :class="['text-xl font-bold tracking-tight', savingKpi.positive ? 'text-emerald-600' : 'text-rose-600']">
+              <span class="text-[10px] uppercase tracking-widest text-primary font-semibold">Taux d'épargne</span>
+              <span :class="['text-xl font-bold tracking-tight', savingKpi.positive ? 'text-success' : 'text-error']">
                 {{ savingKpi.rate.toFixed(1) }}%
               </span>
-              <span :class="['inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full w-fit', savingKpi.positive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700']">
+              <span :class="['inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full w-fit', savingKpi.positive ? 'bg-success/10 text-success' : 'bg-error/10 text-error']">
                 <UIcon :name="savingKpi.positive ? 'i-lucide-check-circle-2' : 'i-lucide-alert-circle'" />
                 {{ savingKpi.positive ? '≥ 10 % ✓' : '< 10 %' }}
               </span>
@@ -357,12 +360,12 @@ function openPrevisionSpending() {
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
 
           <!-- Money Flow (2 cols) -->
-          <div class="lg:col-span-2 rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-              <h2 class="text-sm font-semibold text-slate-800">Money Flow</h2>
-              <div class="flex items-center gap-4 text-[11px] text-slate-400 font-medium">
-                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500" />Revenus</span>
-                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500" />Dépenses</span>
+          <div class="lg:col-span-2 rounded-2xl bg-default border border-muted shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-muted">
+              <h2 class="text-sm font-semibold text-default">Money Flow</h2>
+              <div class="flex items-center gap-4 text-[11px] text-dimmed font-medium">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-success" />Revenus</span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-error" />Dépenses</span>
               </div>
             </div>
             <div class="p-5 h-56">
@@ -371,11 +374,11 @@ function openPrevisionSpending() {
           </div>
 
           <!-- Net balance line -->
-          <div class="rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-              <h2 class="text-sm font-semibold text-slate-800">Solde net</h2>
-              <span class="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium">
-                <span class="w-2 h-2 rounded-full bg-indigo-500" />Solde
+          <div class="rounded-2xl bg-default border border-muted shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-200">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-muted">
+              <h2 class="text-sm font-semibold text-default">Solde net</h2>
+              <span class="flex items-center gap-1.5 text-[11px] text-dimmed font-medium">
+                <span class="w-2 h-2 rounded-full bg-info" />Solde
               </span>
             </div>
             <div class="p-5 h-56">
@@ -389,13 +392,13 @@ function openPrevisionSpending() {
 
           <!-- Savings (2 cols) -->
           <div
-            class="lg:col-span-2 rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden cursor-pointer hover:shadow-md transition-shadow duration-200"
+            class="lg:col-span-2 rounded-2xl bg-default border border-muted shadow-sm overflow-hidden cursor-pointer hover:shadow-md transition-shadow duration-200"
             @click="modal = 'saving'">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-              <h2 class="text-sm font-semibold text-slate-800">Épargne & Investissements</h2>
-              <div class="flex items-center gap-4 text-[11px] text-slate-400 font-medium">
-                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-violet-500" />Épargne</span>
-                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-pink-500" />Invest.</span>
+            <div class="flex items-center justify-between px-5 py-4 border-b border-muted">
+              <h2 class="text-sm font-semibold text-default">Épargne & Investissements</h2>
+              <div class="flex items-center gap-4 text-[11px] text-dimmed font-medium">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary" />Épargne</span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary" />Invest.</span>
               </div>
             </div>
             <div class="p-5 h-48">
@@ -405,11 +408,11 @@ function openPrevisionSpending() {
 
           <!-- Spend donut -->
           <div
-            class="rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden cursor-pointer hover:shadow-md transition-shadow duration-200"
+            class="rounded-2xl bg-default border border-muted shadow-sm overflow-hidden cursor-pointer hover:shadow-md transition-shadow duration-200"
             @click="modal = 'spend'">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-              <h2 class="text-sm font-semibold text-slate-800">Catégories</h2>
-              <UIcon name="i-lucide-external-link" class="text-slate-400 text-sm" />
+            <div class="flex items-center justify-between px-5 py-4 border-b border-muted">
+              <h2 class="text-sm font-semibold text-default">Catégories</h2>
+              <UIcon name="i-lucide-external-link" class="text-dimmed text-sm" />
             </div>
             <div class="p-5">
               <div class="h-36">
@@ -420,9 +423,9 @@ function openPrevisionSpending() {
                   v-for="item in categoryTotals.slice(0, 5)"
                   :key="item.categoryId"
                   class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: getCategory(item.categoryId)?.color ?? '#6366f1' }" />
-                  <span class="flex-1 text-[11px] text-slate-500 truncate">{{ getCategory(item.categoryId)?.title ?? '—' }}</span>
-                  <span class="text-[11px] font-semibold text-slate-700">{{ formatCurrency(item.total) }}</span>
+                  <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: getCategory(item.categoryId)?.color ?? palette.value.primary }" />
+                  <span class="flex-1 text-[11px] text-muted truncate">{{ getCategory(item.categoryId)?.title ?? '—' }}</span>
+                  <span class="text-[11px] font-semibold text-default">{{ formatCurrency(item.total) }}</span>
                 </li>
               </ul>
             </div>
@@ -433,34 +436,34 @@ function openPrevisionSpending() {
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
           <!-- Top-5 categories -->
-          <div class="rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100">
-              <h2 class="text-sm font-semibold text-slate-800">Top dépenses — période actuelle</h2>
+          <div class="rounded-2xl bg-default border border-muted shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-muted">
+              <h2 class="text-sm font-semibold text-default">Top dépenses — période actuelle</h2>
             </div>
             <div class="p-5">
-              <div v-if="topCategories.length === 0" class="flex flex-col items-center gap-2 py-8 text-slate-300 text-sm">
+              <div v-if="topCategories.length === 0" class="flex flex-col items-center gap-2 py-8 text-dimmed text-sm">
                 <UIcon name="i-lucide-inbox" class="text-3xl" />
                 <span>Aucune dépense</span>
               </div>
               <ul v-else class="flex flex-col gap-3.5">
                 <li v-for="(item, i) in topCategories" :key="item.categoryId" class="flex items-center gap-2.5">
-                  <span class="text-[10px] text-slate-300 w-3 text-right flex-shrink-0 font-medium">{{ i + 1 }}</span>
+                  <span class="text-[10px] text-dimmed w-3 text-right flex-shrink-0 font-medium">{{ i + 1 }}</span>
                   <UIcon
                     :name="getCategory(item.categoryId)?.icon ?? 'i-lucide-circle'"
                     class="flex-shrink-0 text-base"
-                    :style="{ color: getCategory(item.categoryId)?.color ?? '#6366f1' }" />
-                  <span class="w-20 flex-shrink-0 text-[11px] text-slate-500 truncate font-medium">
+                    :style="{ color: getCategory(item.categoryId)?.color ?? palette.value.primary }" />
+                  <span class="w-20 flex-shrink-0 text-[11px] text-muted truncate font-medium">
                     {{ getCategory(item.categoryId)?.title ?? '—' }}
                   </span>
-                  <div class="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="flex-1 h-1.5 rounded-full bg-elevated overflow-hidden">
                     <div
                       class="h-full rounded-full transition-all duration-500"
                       :style="{
                         width: topCategories[0]?.spend ? `${(item.spend / topCategories[0].spend) * 100}%` : '0%',
-                        background: getCategory(item.categoryId)?.color ?? '#6366f1',
+                        background: getCategory(item.categoryId)?.color ?? palette.value.primary,
                       }" />
                   </div>
-                  <span class="text-[11px] font-semibold flex-shrink-0 text-slate-700">{{ formatCurrency(item.spend) }}</span>
+                  <span class="text-[11px] font-semibold flex-shrink-0 text-default">{{ formatCurrency(item.spend) }}</span>
                 </li>
               </ul>
             </div>
@@ -468,32 +471,32 @@ function openPrevisionSpending() {
 
           <!-- Goals -->
           <div
-            class="rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden cursor-pointer hover:shadow-md transition-shadow duration-200"
+            class="rounded-2xl bg-default border border-muted shadow-sm overflow-hidden cursor-pointer hover:shadow-md transition-shadow duration-200"
             @click="modal = 'goals'">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-              <h2 class="text-sm font-semibold text-slate-800">Etat des fonds</h2>
-              <UIcon name="i-lucide-external-link" class="text-slate-400 text-sm" />
+            <div class="flex items-center justify-between px-5 py-4 border-b border-muted">
+              <h2 class="text-sm font-semibold text-default">Etat des fonds</h2>
+              <UIcon name="i-lucide-external-link" class="text-dimmed text-sm" />
             </div>
             <div class="p-5">
-              <div v-if="utils?.goals.items?.length" class="flex flex-col items-center gap-2 py-8 text-slate-300 text-sm">
+              <div v-if="utils?.goals.items?.length" class="flex flex-col items-center gap-2 py-8 text-dimmed text-sm">
                 <UIcon name="i-lucide-target" class="text-3xl" />
                 <span>Aucun objectif</span>
               </div>
               <ul v-else class="flex flex-col gap-4">
                 <li v-for="goal in utils?.goals.items" :key="goal.id" class="flex flex-col gap-1.5">
                   <div class="flex items-baseline justify-between">
-                    <span class="text-sm font-medium text-slate-800 truncate">{{ goal.title }}</span>
-                    <span class="text-[11px] font-bold text-violet-500 flex-shrink-0 ml-2">
+                    <span class="text-sm font-medium text-default truncate">{{ goal.title }}</span>
+                    <span class="text-[11px] font-bold text-primary flex-shrink-0 ml-2">
                       {{ ((goal.balance / goal.target) * 100).toFixed(0) }}%
                     </span>
                   </div>
-                  <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-2 rounded-full bg-elevated overflow-hidden">
                     <div
-                      class="h-full rounded-full bg-gradient-to-r from-violet-500 to-pink-500 transition-all duration-500"
+                      class="h-full rounded-full bg-gradient-to-r from-primary to-primary transition-all duration-500"
                       :style="{ width: `${Math.min((goal.balance / goal.target) * 100, 100)}%` }" />
                   </div>
-                  <div class="flex gap-1 text-[10px] text-slate-400 font-medium">
-                    <span class="text-violet-600">{{ formatCurrency(goal.balance) }}</span>
+                  <div class="flex gap-1 text-[10px] text-dimmed font-medium">
+                    <span class="text-primary">{{ formatCurrency(goal.balance) }}</span>
                     <span>/ {{ formatCurrency(goal.target) }}</span>
                   </div>
                 </li>
@@ -502,27 +505,27 @@ function openPrevisionSpending() {
           </div>
 
           <!-- Pending transactions -->
-          <div class="rounded-2xl bg-white border border-slate-100 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100">
-              <h2 class="text-sm font-semibold text-slate-800">Transactions en attente</h2>
+          <div class="rounded-2xl bg-default border border-muted shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-muted">
+              <h2 class="text-sm font-semibold text-default">Transactions en attente</h2>
             </div>
             <div class="p-5">
-              <div v-if="!transactions?.items?.length" class="flex flex-col items-center gap-2 py-8 text-slate-300 text-sm">
+              <div v-if="!transactions?.items?.length" class="flex flex-col items-center gap-2 py-8 text-dimmed text-sm">
                 <UIcon name="i-lucide-clock" class="text-3xl" />
                 <span>Aucune transaction</span>
               </div>
               <ul v-else class="flex flex-col gap-3">
                 <li v-for="tx in transactions.items" :key="tx.id" class="flex items-center gap-3">
-                  <div :class="['w-9 h-9 rounded-xl flex items-center justify-center text-sm flex-shrink-0 font-medium', tx.mouvement === 'INCOME' ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600']">
+                  <div :class="['w-9 h-9 rounded-xl flex items-center justify-center text-sm flex-shrink-0 font-medium', tx.mouvement === 'INCOME' ? 'bg-success/10 text-success' : 'bg-error/10 text-error']">
                     <UIcon :name="tx.mouvement === 'INCOME' ? 'i-lucide-arrow-down-left' : 'i-lucide-arrow-up-right'" />
                   </div>
                   <div class="flex-1 min-w-0">
-                    <p class="text-sm font-medium text-slate-800 truncate">
+                    <p class="text-sm font-medium text-default truncate">
                       {{ (tx.transactions?.length > 0 && tx.transactions[0]?.description) ?? '—' }}
                     </p>
-                    <p class="text-[10px] text-slate-400">{{ new Date(tx.date).toLocaleDateString('fr-FR') }}</p>
+                    <p class="text-[10px] text-dimmed">{{ new Date(tx.date).toLocaleDateString('fr-FR') }}</p>
                   </div>
-                  <span :class="['text-sm font-bold flex-shrink-0', tx.mouvement === 'INCOME' ? 'text-emerald-600' : 'text-rose-600']">
+                  <span :class="['text-sm font-bold flex-shrink-0', tx.mouvement === 'INCOME' ? 'text-success' : 'text-error']">
                     {{ tx.mouvement === 'INCOME' ? '+' : '-' }}{{ formatCurrency(tx.total) }}
                   </span>
                 </li>
@@ -536,12 +539,12 @@ function openPrevisionSpending() {
 
     <!-- ── Modal ── -->
     <UModal v-model="modal" :ui="{ wrapper: 'max-w-2xl' }">
-      <div v-if="modal" class="bg-white rounded-2xl border border-slate-100 shadow-xl p-6">
+      <div v-if="modal" class="bg-default rounded-2xl border border-muted shadow-xl p-6">
 
         <div class="flex items-center justify-between mb-6">
-          <h2 class="text-base font-bold text-slate-900">{{ modalTitles[modal] }}</h2>
+          <h2 class="text-base font-bold text-default">{{ modalTitles[modal] }}</h2>
           <button
-            class="w-8 h-8 rounded-xl border border-slate-200 text-slate-400 flex items-center justify-center hover:bg-slate-50 transition-colors cursor-pointer"
+            class="w-8 h-8 rounded-xl border border-default text-dimmed flex items-center justify-center hover:bg-default transition-colors cursor-pointer"
             @click="modal = null">
             <UIcon name="i-lucide-x" class="text-sm" />
           </button>
@@ -550,18 +553,18 @@ function openPrevisionSpending() {
         <!-- Spend -->
         <div v-if="modal === 'spend'" class="flex flex-col gap-5">
           <div class="h-52">
-            <DoughnutChart :data="spendDonutData" :options="{ ...donutOpts, plugins: { legend: { display: true, position: 'right', labels: { color: '#64748b', boxWidth: 10, font: { size: 11 } } } } }" />
+            <DoughnutChart :data="spendDonutData" :options="{ ...donutOpts, plugins: { legend: { display: true, position: 'right', labels: { color: palette.value.textMuted, boxWidth: 10, font: { size: 11 } } } } }" />
           </div>
           <ul class="flex flex-col gap-2.5">
             <li v-for="(item, i) in topCategories" :key="item.categoryId" class="flex items-center gap-3">
-              <span class="text-[10px] text-slate-300 w-3 text-right flex-shrink-0">{{ i + 1 }}</span>
-              <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: getCategory(item.categoryId)?.color ?? '#6366f1' }" />
-              <span class="flex-1 text-xs text-slate-500 truncate">{{ getCategory(item.categoryId)?.title ?? '—' }}</span>
-              <div class="w-28 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+              <span class="text-[10px] text-dimmed w-3 text-right flex-shrink-0">{{ i + 1 }}</span>
+              <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: getCategory(item.categoryId)?.color ?? palette.value.primary }" />
+              <span class="flex-1 text-xs text-muted truncate">{{ getCategory(item.categoryId)?.title ?? '—' }}</span>
+              <div class="w-28 h-1.5 rounded-full bg-elevated overflow-hidden">
                 <div class="h-full rounded-full transition-all duration-500"
-                  :style="{ width: topCategories[0]?.spend ? `${(item.spend / topCategories[0].spend) * 100}%` : '0%', background: getCategory(item.categoryId)?.color ?? '#6366f1' }" />
+                  :style="{ width: topCategories[0]?.spend ? `${(item.spend / topCategories[0].spend) * 100}%` : '0%', background: getCategory(item.categoryId)?.color ?? palette.value.primary }" />
               </div>
-              <span class="text-sm font-semibold flex-shrink-0 text-slate-800">{{ formatCurrency(item.spend) }}</span>
+              <span class="text-sm font-semibold flex-shrink-0 text-default">{{ formatCurrency(item.spend) }}</span>
             </li>
           </ul>
         </div>
@@ -569,12 +572,12 @@ function openPrevisionSpending() {
         <!-- Saving -->
         <div v-if="modal === 'saving'" class="flex flex-col gap-5">
           <div class="h-52">
-            <BarChart :data="savingsChartData" :options="{ ...chartOpts, plugins: { legend: { display: true, labels: { color: '#64748b', boxWidth: 10, font: { size: 11 } } } } }" />
+            <BarChart :data="savingsChartData" :options="{ ...chartOpts, plugins: { legend: { display: true, labels: { color: palette.value.textMuted, boxWidth: 10, font: { size: 11 } } } } }" />
           </div>
           <div class="flex flex-wrap gap-2">
             <div v-for="(rate, i) in (savingData?.savingRates ?? [])" :key="i"
-              :class="['flex flex-col items-center px-3 py-2 rounded-xl border text-xs font-semibold', rate >= 0.1 ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-rose-50 border-rose-200 text-rose-700']">
-              <span class="text-[10px] font-normal text-slate-400 mb-0.5">{{ labels[i] }}</span>
+              :class="['flex flex-col items-center px-3 py-2 rounded-xl border text-xs font-semibold', rate >= 0.1 ? 'bg-success/10 border-success/30 text-success' : 'bg-error/10 border-error/30 text-error']">
+              <span class="text-[10px] font-normal text-dimmed mb-0.5">{{ labels[i] }}</span>
               <span>{{ (rate * 100).toFixed(1) }}%</span>
             </div>
           </div>
@@ -583,16 +586,16 @@ function openPrevisionSpending() {
         <!-- Budget -->
         <div v-if="modal === 'budget'" class="flex flex-col gap-5">
           <div class="h-52">
-            <DoughnutChart :data="budgetChartData" :options="{ ...donutOpts, plugins: { legend: { display: true, position: 'right', labels: { color: '#64748b', boxWidth: 10, font: { size: 11 } } } } }" />
+            <DoughnutChart :data="budgetChartData" :options="{ ...donutOpts, plugins: { legend: { display: true, position: 'right', labels: { color: palette.value.textMuted, boxWidth: 10, font: { size: 11 } } } } }" />
           </div>
           <ul class="flex flex-col gap-3">
             <li v-for="b in (utils?.budgets.items ?? [])" :key="b.id" class="flex flex-col gap-1.5">
               <div class="flex justify-between text-sm">
-                <span class="font-medium text-slate-800">{{ b.title }}</span>
-                <span class="text-xs text-slate-400">{{ formatCurrency(b.currentBalance) }} / {{ formatCurrency(b.target) }}</span>
+                <span class="font-medium text-default">{{ b.title }}</span>
+                <span class="text-xs text-dimmed">{{ formatCurrency(b.currentBalance) }} / {{ formatCurrency(b.target) }}</span>
               </div>
-              <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
-                <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-all duration-500"
+              <div class="h-2 rounded-full bg-elevated overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-info to-info transition-all duration-500"
                   :style="{ width: `${Math.min((b.currentBalance / b.target) * 100, 100)}%` }" />
               </div>
             </li>
@@ -603,18 +606,18 @@ function openPrevisionSpending() {
         <div v-if="modal === 'goals'">
           <ul class="flex flex-col gap-4">
             <li v-for="goal in (utils?.goals.items ?? [])" :key="goal.id"
-              class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex flex-col gap-2">
+              class="p-4 rounded-xl bg-default border border-muted flex flex-col gap-2">
               <div class="flex justify-between items-baseline">
-                <span class="font-semibold text-slate-900">{{ goal.title }}</span>
-                <span class="text-sm font-bold text-violet-500">{{ ((goal.balance / goal.target) * 100).toFixed(1) }}%</span>
+                <span class="font-semibold text-default">{{ goal.title }}</span>
+                <span class="text-sm font-bold text-primary">{{ ((goal.balance / goal.target) * 100).toFixed(1) }}%</span>
               </div>
-              <div class="h-2 rounded-full bg-slate-200 overflow-hidden">
-                <div class="h-full rounded-full bg-linear-to-r from-violet-500 to-pink-500 transition-all duration-500"
+              <div class="h-2 rounded-full bg-accented overflow-hidden">
+                <div class="h-full rounded-full bg-linear-to-r from-primary to-primary transition-all duration-500"
                   :style="{ width: `${Math.min((goal.balance / goal.target) * 100, 100)}%` }" />
               </div>
               <div class="flex gap-1.5 text-xs">
-                <span class="font-semibold text-violet-600">{{ formatCurrency(goal.balance) }}</span>
-                <span class="text-slate-400">/ {{ formatCurrency(goal.target) }}</span>
+                <span class="font-semibold text-primary">{{ formatCurrency(goal.balance) }}</span>
+                <span class="text-dimmed">/ {{ formatCurrency(goal.target) }}</span>
               </div>
             </li>
           </ul>

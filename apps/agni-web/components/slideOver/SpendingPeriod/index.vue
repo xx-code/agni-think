@@ -53,7 +53,7 @@ async function completePeriod() {
 <template>
     <USlideover v-on:update:open="emit('close', doRefresh)">
         <template #content>
-            <div class="p-6 bg-neutral-50 h-full overflow-auto">
+            <div class="p-6 bg-default h-full overflow-auto">
                 <div class="flex justify-between items-center mb-3">
                     <span
                         v-if="period"
@@ -81,7 +81,7 @@ async function completePeriod() {
 
                     <div
                         v-else-if="isReview"
-                        class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 text-gray-400 text-sm"
+                        class="bg-default rounded-2xl shadow-sm border border-muted p-5 text-dimmed text-sm"
                     >
                         La prevision de la periode est indisponible.
                     </div>
@@ -100,13 +100,13 @@ async function completePeriod() {
                         />
                     </div>
 
-                    <div v-else-if="isComplete" class="text-gray-400 text-sm">
+                    <div v-else-if="isComplete" class="text-dimmed text-sm">
                         Cette periode est terminee, les montants du snapshot sont figes.
                     </div>
                 </div>
 
                 <div v-else class="flex justify-center py-10">
-                    <UIcon name="i-lucide-loader-circle" class="w-6 h-6 animate-spin text-gray-400" />
+                    <UIcon name="i-lucide-loader-circle" class="w-6 h-6 animate-spin text-dimmed" />
                 </div>
             </div>
         </template>

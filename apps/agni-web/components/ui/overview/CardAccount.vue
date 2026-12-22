@@ -51,11 +51,11 @@ const showNegativeIndicator = computed(() => {
     <div class="px-4">
         <div class="flex py-4 cursor-pointer items-start justify-between">
             <div class="flex items-center gap-2">
-                <UAvatar :alt="account.title" size="lg" class="bg-white" />
+                <UAvatar :alt="account.title" size="lg" class="bg-default" />
                 <div>
                     <h1 class="text-pretty text-primary">{{ account.title }}</h1>
                     <div class="flex items-center gap-1 text-xs">
-                        <h5 class=" text-neutral-500">{{ getLabelAccountType(account.type)  }}</h5>
+                        <h5 class=" text-muted">{{ getLabelAccountType(account.type)  }}</h5>
                         <UIcon :name="getIconAccountType(account.type)" />
                     </div>
                 </div>
@@ -64,7 +64,7 @@ const showNegativeIndicator = computed(() => {
             <div class="flex items-center">
                 <span :class="[
                     'text-primary',
-                    showNegativeIndicator && account.balance < 0 ? 'text-danger' : ''
+                    showNegativeIndicator && account.balance < 0 ? 'text-error' : ''
                 ]">{{ formatCurrency(account.balance) }}</span>
                 <UDropdownMenu :items="actionItems" >
                     <UButton 
@@ -77,6 +77,6 @@ const showNegativeIndicator = computed(() => {
             </div>
         </div>
 
-        <div v-if="displaydiveder" class="bg-neutral-200 w-full h-px" />
+        <div v-if="displaydiveder" class="bg-accented w-full h-px" />
     </div> 
 </template>

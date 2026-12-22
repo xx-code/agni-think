@@ -1,6 +1,6 @@
 <template>
     <div
-        class="p-5 rounded-xl border-solid border border-neutral-200"
+        class="p-5 rounded-xl border-solid border border-default"
         aria-hidden="true"
     >
         <div class="flex items-center gap-2 mb-4">

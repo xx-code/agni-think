@@ -24,7 +24,7 @@ const formatedDate = props.date.toLocaleString('fr-FR', {
 
 <template>
     <UPopover mode="hover" :content="{ align: 'end', side: 'top', sideOffset: 8}">
-        <div class="row-transaction rounded-md border border-gray-400">
+        <div class="row-transaction rounded-md border border-accented">
             <div class="flex justify-between items-center">
                 <div class="col-span-2">
                     <div class="flex items-center gap-1">
@@ -36,12 +36,12 @@ const formatedDate = props.date.toLocaleString('fr-FR', {
                                 <h3 class="font-semibold">{{ title }}</h3>
                                 <p class="">{{ description }}</p>
                             </div>
-                            <p class="text-xs text-gray-500">{{ formatedDate }}</p>
+                            <p class="text-xs text-muted">{{ formatedDate }}</p>
                         </div> 
                     </div>
                 </div>
                 <div class="justify-self-end">
-                    <h3 class="font-semibold" :style="{color: recordType == 'Debit' ? '#1f2d38' : '#1abc9c'}">
+                    <h3 class="font-semibold" :style="{color: recordType == 'Debit' ? 'var(--ui-text)' : 'var(--ui-success)'}">
                         {{ new Intl.NumberFormat('en-US', {style: 'currency',currency: 'CAD'}).format(balance) }}
                     </h3>
                 </div>
@@ -65,7 +65,7 @@ const formatedDate = props.date.toLocaleString('fr-FR', {
 <style scoped lang="scss">
 .row-transaction {
     padding: 0.5rem;
-    background-color: white;
+    background-color: var(--ui-bg);
 }
 .icon {
     width: 35px;

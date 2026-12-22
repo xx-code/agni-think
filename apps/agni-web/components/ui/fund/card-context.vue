@@ -105,7 +105,7 @@ async function onClickDeleteGoal(id: string) {
                 <div class="flex items-start justify-between mb-4">
                     <div class="flex-1">
                         <h3 class="font-bold text-lg" :title="fund.title">{{ fund.title }}</h3>
-                        <p class="text-sm text-neutral-700 tracking-tighter">{{ fund.description }}</p>
+                        <p class="text-sm text-default tracking-tighter">{{ fund.description }}</p>
                     </div>
                     <UButton 
                         color="neutral"
@@ -126,7 +126,7 @@ async function onClickDeleteGoal(id: string) {
 
                 <div >
                     <div class="flex justify-between items-center mb-2">
-                        <h3 class="font-semibold text-lg text-gray-400">Jalons</h3>
+                        <h3 class="font-semibold text-lg text-dimmed">Jalons</h3>
                         <UButton 
                             variant="ghost"
                             icon="i-lucide-plus"

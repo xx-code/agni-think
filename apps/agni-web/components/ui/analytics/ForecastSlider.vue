@@ -17,7 +17,7 @@ const model = defineModel<{
 
 <template>
     <div>
-        <label class="text-sm text-neutral-500">{{ label }}</label>
+        <label class="text-sm text-muted">{{ label }}</label>
 
         <div v-if="model" class="flex items-center gap-2">
             <USlider

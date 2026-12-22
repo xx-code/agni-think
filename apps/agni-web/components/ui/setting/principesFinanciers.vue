@@ -45,8 +45,8 @@ const onDeletePrinciple = async (id: string) => {
         <div class="space-y-6">
             <div class="flex items-end justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold tracking-tight text-gray-900">Principes Financiers</h2>
-                    <p class="text-sm text-gray-500">Règles et contraintes budgétaires automatiques</p>
+                    <h2 class="text-2xl font-bold tracking-tight text-default">Principes Financiers</h2>
+                    <p class="text-sm text-muted">Règles et contraintes budgétaires automatiques</p>
                 </div>
                 <UButton 
                     label="Nouveau principe" 
@@ -58,71 +58,71 @@ const onDeletePrinciple = async (id: string) => {
             </div>
 
             <!-- Table view for principles -->
-            <div class="overflow-hidden border border-gray-200 rounded-xl">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
+            <div class="overflow-hidden border border-default rounded-xl">
+                <table class="min-w-full divide-y divide-default">
+                    <thead class="bg-default">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                 Nom
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                 Description
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                 Type
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                                 Rigueur
                             </th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            <th class="px-6 py-3 text-right text-xs font-medium text-muted uppercase tracking-wider">
                                 Actions
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
+                    <tbody class="bg-default divide-y divide-default">
                         <tr v-for="principle of data?.financePrinciples" 
                             :key="principle.id"
-                            class="hover:bg-gray-50 transition-colors">
+                            class="hover:bg-default transition-colors">
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center gap-3">
-                                    <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-50">
+                                    <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-info/10">
                                         <UIcon 
                                             name="i-lucide-shield-check" 
-                                            class="w-4 h-4 text-indigo-600"
+                                            class="w-4 h-4 text-info"
                                         />
                                     </div>
-                                    <span class="text-sm font-medium text-gray-900">
+                                    <span class="text-sm font-medium text-default">
                                         {{ principle.name }}
                                     </span>
                                 </div>
                             </td>
 
                             <td class="px-6 py-4">
-                                <span class="text-sm text-gray-600 line-clamp-2">
+                                <span class="text-sm text-toned line-clamp-2">
                                     {{ principle.description || 'Aucune description' }}
                                 </span>
                             </td>
 
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-info/10 text-info">
                                     {{ data?.principleTypes?.find(t => t.id === principle.targetType)?.value || principle.targetType }}
                                 </span>
                             </td>
 
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="flex items-center gap-2">
-                                    <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden max-w-[80px]">
+                                    <div class="flex-1 h-2 bg-accented rounded-full overflow-hidden max-w-[80px]">
                                         <div 
                                             class="h-full rounded-full transition-all"
                                             :class="{
-                                                'bg-green-500': principle.strictness <= 3,
-                                                'bg-yellow-500': principle.strictness > 3 && principle.strictness <= 7,
-                                                'bg-red-500': principle.strictness > 7
+                                                'bg-success': principle.strictness <= 3,
+                                                'bg-warning': principle.strictness > 3 && principle.strictness <= 7,
+                                                'bg-error': principle.strictness > 7
                                             }"
                                             :style="{ width: (principle.strictness * 10) + '%' }">
                                         </div>
                                     </div>
-                                    <span class="text-xs font-medium text-gray-600">
+                                    <span class="text-xs font-medium text-toned">
                                         {{ principle.strictness }}/10
                                     </span>
                                 </div>
@@ -153,9 +153,9 @@ const onDeletePrinciple = async (id: string) => {
 
             <!-- Empty state -->
             <div v-if="!data?.financePrinciples || data.financePrinciples.length === 0" 
-                class="text-center py-12 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
-                <UIcon name="i-lucide-shield-check" class="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                <p class="text-gray-500 text-sm">Aucun principe financier configuré</p>
+                class="text-center py-12 bg-default rounded-xl border-2 border-dashed border-default">
+                <UIcon name="i-lucide-shield-check" class="w-12 h-12 text-dimmed mx-auto mb-3" />
+                <p class="text-muted text-sm">Aucun principe financier configuré</p>
                 <UButton 
                     label="Créer le premier principe" 
                     size="sm" 

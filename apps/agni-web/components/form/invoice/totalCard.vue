@@ -53,12 +53,12 @@ const totalWithDeductions = computed(() => {
 </script>
 
 <template>
-    <div v-if="model" class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 space-y-3">
+    <div v-if="model" class="bg-default dark:bg-elevated rounded-lg p-4 space-y-3">
         <div class="flex justify-between items-center">
-            <span class="text-sm text-gray-600 dark:text-gray-400">
+            <span class="text-sm text-toned dark:text-muted">
                 Sous-total
             </span>
-            <span class="text-lg font-semibold text-gray-900 dark:text-white">
+            <span class="text-lg font-semibold text-default dark:text-highlighted">
                 {{ new Intl.NumberFormat('fr-CA', { 
                     style: 'currency', 
                     currency: 'CAD' 
@@ -66,7 +66,7 @@ const totalWithDeductions = computed(() => {
             </span>
         </div>
 
-        <div v-if="deductionsTotal > 0" class="flex justify-between items-center text-orange-600">
+        <div v-if="deductionsTotal > 0" class="flex justify-between items-center text-warning">
             <span class="text-sm">
                 Déductions
             </span>
@@ -78,14 +78,14 @@ const totalWithDeductions = computed(() => {
             </span>
         </div>
 
-        <div class="border-t border-gray-200 dark:border-gray-700 pt-3">
+        <div class="border-t border-default pt-3">
             <div class="flex justify-between items-center">
-                <span class="text-lg font-semibold text-gray-900 dark:text-white">
+                <span class="text-lg font-semibold text-default dark:text-highlighted">
                     Total
                 </span>
                 <span 
                     class="text-2xl font-bold"
-                    :class="model.type !== 'Income' ? 'text-red-600' : 'text-green-600'"
+                    :class="model.type !== 'Income' ? 'text-error' : 'text-success'"
                 >
                     {{ new Intl.NumberFormat('fr-CA', { 
                         style: 'currency', 
@@ -93,7 +93,7 @@ const totalWithDeductions = computed(() => {
                     }).format(totalWithDeductions) }}
                 </span>
             </div>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+            <p class="text-sm text-toned dark:text-muted mt-1">
                 {{ model.transactions?.length || 0 }} article{{ (model.transactions?.length || 0) > 1 ? 's' : '' }}
                 <span v-if="model.deductions && model.deductions.length > 0">
                     · {{ model.deductions.length }} déduction{{ model.deductions.length > 1 ? 's' : '' }}

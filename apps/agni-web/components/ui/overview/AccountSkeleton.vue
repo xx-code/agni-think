@@ -9,7 +9,7 @@ withDefaults(defineProps<{
 <template>
     <div>
         <USkeleton class="mb-5 h-6 w-40" />
-        <div class="bg-neutral-100 p-1 rounded-3xl">
+        <div class="bg-elevated p-1 rounded-3xl">
             <div
                 v-for="index in count"
                 :key="index"
@@ -30,7 +30,7 @@ withDefaults(defineProps<{
                     </div>
                 </div>
 
-                <div v-if="index !== count" class="h-px w-full bg-neutral-200" />
+                <div v-if="index !== count" class="h-px w-full bg-accented" />
             </div>
         </div>
     </div>

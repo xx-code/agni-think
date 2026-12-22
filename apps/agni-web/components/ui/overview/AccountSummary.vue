@@ -18,25 +18,25 @@ const bufferStyle = computed(() => {
     switch (level) {
         case 'warning':
             return {
-                text: 'text-orange-500',
-                title: 'text-orange-600',
-                progress: 'bg-orange-500',
+                text: 'text-warning',
+                title: 'text-warning',
+                progress: 'bg-warning',
                 icon: 'i-lucide-triangle-alert',
                 label: 'Buffer proche'
             }
         case 'error':
             return {
-                text: 'text-red-500',
-                title: 'text-red-600',
-                progress: 'bg-red-500',
+                text: 'text-error',
+                title: 'text-error',
+                progress: 'bg-error',
                 icon: 'i-lucide-triangle-alert',
                 label: 'Buffer enfreint'
             }
         default:
             return {
-                text: 'text-green-500',
-                title: 'text-green-600',
-                progress: 'bg-green-500',
+                text: 'text-success',
+                title: 'text-success',
+                progress: 'bg-success',
                 icon: 'i-lucide-shield',
                 label: 'Buffer respecté'
             }
@@ -61,12 +61,12 @@ const bufferDifference = computed(() => {
         <div class="flex flex-col gap-3">
             <div>
                 <div class="flex items-center gap-1.5">
-                    <h6 class="text-gray-500 text-sm">Solde total</h6>
+                    <h6 class="text-muted text-sm">Solde total</h6>
 
                     <UPopover v-if="indicatorBalanceBuffer" :content="{ side: 'bottom' }">
                         <UIcon :name="bufferStyle.icon" class="w-4 h-4 cursor-help" :class="bufferStyle.text" />
                         <template #content>
-                            <div class="max-w-64 space-y-1.5 bg-white text-gray-700 text-xs p-2.5 rounded-lg">
+                            <div class="max-w-64 space-y-1.5 bg-default text-default text-xs p-2.5 rounded-lg">
                                 <p class="font-bold" :class="bufferStyle.title">{{ isBufferAlert ? 'Buffer à surveiller' : bufferStyle.label }}</p>
                                 <p>{{ indicatorBalanceBuffer.description }}</p>
                                 <p>
@@ -76,10 +76,10 @@ const bufferDifference = computed(() => {
                                 <p class="font-semibold">{{ bufferDifference }}</p>
                                 <UProgress
                                     :model-value="indicatorBalanceBuffer.coverage"
-                                    :ui="{ indicator: indicatorBalanceBuffer.level === 'success' ? 'bg-green-500' : indicatorBalanceBuffer.level === 'warning' ? 'bg-orange-500' : 'bg-red-500' }"
+                                    :ui="{ indicator: indicatorBalanceBuffer.level === 'success' ? 'bg-success' : indicatorBalanceBuffer.level === 'warning' ? 'bg-warning' : 'bg-error' }"
                                     size="xs"
                                 />
-                                <p class="font-semibold" :class="indicatorBalanceBuffer.estimateLevel === 'success' ? 'text-green-600' : indicatorBalanceBuffer.estimateLevel === 'warning' ? 'text-orange-600' : 'text-red-600'">
+                                <p class="font-semibold" :class="indicatorBalanceBuffer.estimateLevel === 'success' ? 'text-success' : indicatorBalanceBuffer.estimateLevel === 'warning' ? 'text-warning' : 'text-error'">
                                     Solde estimé {{ formatCurrency(indicatorBalanceBuffer.projectedBuffer) }}
                                 </p>
                                 <p>
@@ -87,7 +87,7 @@ const bufferDifference = computed(() => {
                                 </p>
                                 <UProgress
                                     :model-value="indicatorBalanceBuffer.estimateCoverage"
-                                    :ui="{ indicator: indicatorBalanceBuffer.estimateLevel === 'success' ? 'bg-green-500' : indicatorBalanceBuffer.estimateLevel === 'warning' ? 'bg-orange-500' : 'bg-red-500' }"
+                                    :ui="{ indicator: indicatorBalanceBuffer.estimateLevel === 'success' ? 'bg-success' : indicatorBalanceBuffer.estimateLevel === 'warning' ? 'bg-warning' : 'bg-error' }"
                                     size="xs"
                                 />
                             </div>
@@ -97,27 +97,27 @@ const bufferDifference = computed(() => {
                 <h1 class="text-3xl font-semibold text-primary">{{ formatCurrency(totalBalance) }}</h1>
             </div>
             
-            <div class="flex flex-wrap gap-2 text-xs text-neutral-400">
+            <div class="flex flex-wrap gap-2 text-xs text-dimmed">
                 <div class="flex items-center">
-                    <Icon name="i-lucide-circle-check" class="text-green-500" />
+                    <Icon name="i-lucide-circle-check" class="text-success" />
                     <span class="ml-1">Disponible</span>
                     <span class="ml-1">{{ formatCurrency(disponible) }}</span>
                 </div>
 
                 <div class="flex items-center">
-                    <Icon name="i-lucide-snowflake" class="text-blue-300" />
+                    <Icon name="i-lucide-snowflake" class="text-info/70" />
                     <span class="ml-1">Gelé</span>
                     <span class="ml-1">{{ formatCurrency(freeze) }}</span>
                 </div>
 
                 <div class="flex items-center">
-                    <Icon name="i-lucide-lock-keyhole" class="text-gray-500" />
+                    <Icon name="i-lucide-lock-keyhole" class="text-muted" />
                     <span class="ml-1">Verrouillé</span>
                     <span class="ml-1">{{ formatCurrency(lock) }}</span>
                 </div>
 
                 <div class="flex items-center">
-                    <Icon name="i-lucide-lock-keyhole" class="text-gray-500" />
+                    <Icon name="i-lucide-lock-keyhole" class="text-muted" />
                     <span class="ml-1">Credit utilisation</span>
                     <span class="ml-1">{{ creditUsage }} %</span>
                 </div>

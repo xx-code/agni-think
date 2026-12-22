@@ -30,9 +30,9 @@ const segments = computed(() => {
 
 <template>
     <div class="space-y-2">
-        <p class="text-sm text-neutral-800">Répartition des postes de dépenses</p>
+        <p class="text-sm text-default">Répartition des postes de dépenses</p>
 
-        <div class="flex h-4 w-full overflow-hidden rounded-full bg-neutral-200" title="revenu">
+        <div class="flex h-4 w-full overflow-hidden rounded-full bg-accented" title="revenu">
             <div
                 v-for="segment in segments"
                 :key="segment.label"

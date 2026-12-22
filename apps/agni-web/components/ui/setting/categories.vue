@@ -74,8 +74,8 @@ async function unArchive(id: string) {
         <div class="space-y-6">
             <div class="flex items-end justify-between">
                 <div>
-                    <h2 class="text-2xl font-bold tracking-tight text-gray-900">Catégories</h2>
-                    <p class="text-sm text-gray-500">Gérez vos enveloppes budgétaires</p>
+                    <h2 class="text-2xl font-bold tracking-tight text-default">Catégories</h2>
+                    <p class="text-sm text-muted">Gérez vos enveloppes budgétaires</p>
                 </div>
                 <UButton 
                     label="Nouvelle catégorie" 
@@ -96,7 +96,7 @@ async function unArchive(id: string) {
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 <div v-for="category of categories" 
                     :key="category.id"
-                    class="group relative flex flex-col p-4 bg-white border border-gray-100 rounded-2xl shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-1">
+                    class="group relative flex flex-col p-4 bg-default border border-muted rounded-2xl shadow-sm transition-all duration-200 hover:shadow-md hover:-translate-y-1">
 
                     <div v-if="category.isArchive" class="flex items-center justify-end">
                         <UKbd color="warning">Archiver</UKbd>
@@ -145,7 +145,7 @@ async function unArchive(id: string) {
                     </div>
 
                     <div>
-                        <h3 class="font-bold text-gray-800 capitalize">{{ category.title }}</h3>
+                        <h3 class="font-bold text-default capitalize">{{ category.title }}</h3>
                         <div 
                             class="mt-2 h-1.5 w-12 rounded-full"
                             :style="{ backgroundColor: category.color }">

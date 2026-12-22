@@ -207,7 +207,7 @@ useInfiniteScroll(
                 title="Total active planifié"
                 :amount="utils?.scheduleInvoiceSummary.totalPlan ?? 0"
                 :is-money="false"
-                :icon="{ name: 'i-lucide-shield-check', backgroundColor: 'rgba(168, 85, 247, 0.1)', fontColor: '#a855f7' }"
+                :icon="{ name: 'i-lucide-shield-check', backgroundColor: 'color-mix(in srgb, var(--ui-primary) 10%, transparent)', fontColor: 'var(--ui-primary)' }"
                 :is-loading="isLoading"
             /> 
 
@@ -215,7 +215,7 @@ useInfiniteScroll(
                 :title="`Total montant - Period: ${period ? `${formatDate(period.startDate)} - ${formatDate(period.endDate)}` : 'Mois'} `"
                 :amount="utils?.scheduleInvoiceSummary.totalAmount ?? 0 "
                 :is-money="true"
-                :icon="{ name: 'i-lucide-pause-circle', backgroundColor: 'rgb(255, 115, 4, 0.1)', fontColor: '#ff7304' }"
+                :icon="{ name: 'i-lucide-pause-circle', backgroundColor: 'color-mix(in srgb, var(--ui-warning) 10%, transparent)', fontColor: 'var(--ui-warning)' }"
                 :is-loading="isLoading"
             />
         </div>
@@ -265,8 +265,8 @@ useInfiniteScroll(
 
         <div  v-if="loading" class="flex justify-center items-center py-12">
             <div class="flex flex-col items-center gap-3">
-                <UIcon name="i-lucide-loader-2" class="w-8 h-8 animate-spin text-primary-500" />
-                <p class="text-gray-600 dark:text-gray-400">Chargement...</p>
+                <UIcon name="i-lucide-loader-2" class="w-8 h-8 animate-spin text-primary" />
+                <p class="text-toned dark:text-muted">Chargement...</p>
             </div>
         </div>
     </UiPage>

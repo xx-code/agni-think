@@ -19,12 +19,12 @@
             <USkeleton class="h-2 w-full rounded-full" />
         </div>
 
-        <div class="grid grid-cols-3 gap-2 border-t border-gray-50 pt-2">
+        <div class="grid grid-cols-3 gap-2 border-t border-muted pt-2">
             <div class="flex flex-col items-center gap-1">
                 <USkeleton class="h-3 w-16 max-w-full" />
                 <USkeleton class="h-4 w-20 max-w-full" />
             </div>
-            <div class="flex flex-col items-center gap-1 border-x border-gray-100">
+            <div class="flex flex-col items-center gap-1 border-x border-muted">
                 <USkeleton class="h-3 w-16 max-w-full" />
                 <USkeleton class="h-4 w-20 max-w-full" />
             </div>

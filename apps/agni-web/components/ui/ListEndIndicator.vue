@@ -26,19 +26,19 @@ const progressPercent = computed(() => {
             class="flex flex-col items-center gap-3 max-w-sm mx-auto"
         >
             <div class="w-full">
-                <div class="flex justify-between text-xs text-neutral-400 mb-1.5">
+                <div class="flex justify-between text-xs text-dimmed mb-1.5">
                     <span>{{ currentSize }} sur {{ totalData }} articles</span>
                     <span>{{ progressPercent }}%</span>
                 </div>
-                <div class="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
+                <div class="h-1.5 w-full rounded-full bg-elevated overflow-hidden">
                     <div
-                        class="h-full rounded-full bg-primary-500 transition-all duration-300"
+                        class="h-full rounded-full bg-primary transition-all duration-300"
                         :style="{ width: `${progressPercent}%` }"
                     />
                 </div>
             </div>
 
-            <p class="text-sm text-neutral-400 text-center">
+            <p class="text-sm text-dimmed text-center">
                 Affichage limité à {{ maxToDisplay }} articles à la fois.
                 Continuez ou affinez avec un filtre pour aller plus vite.
             </p>
@@ -56,10 +56,10 @@ const progressPercent = computed(() => {
 
         <!-- Fin de liste -->
         <div v-else-if="!hasMore" class="flex flex-col items-center gap-1.5">
-            <UIcon name="i-lucide-check-circle-2" class="text-lg text-emerald-500" />
-            <p class="text-sm text-neutral-400 text-center">
+            <UIcon name="i-lucide-check-circle-2" class="text-lg text-success" />
+            <p class="text-sm text-dimmed text-center">
                 Vous avez atteint la fin de la liste 
-                <span class="font-semibold text-neutral-600 dark:text-neutral-300">{{ totalData }} articles</span>
+                <span class="font-semibold text-toned">{{ totalData }} articles</span>
                 au total.
             </p>
         </div>

@@ -36,11 +36,11 @@ function calculateDeductionAmount(deduction: { deductionId: string; amount: numb
 </script>
 
 <template>
-    <div class="border border-gray-200 rounded-lg p-4 bg-white" v-if="model">
+    <div class="border border-default rounded-lg p-4 bg-default" v-if="model">
         <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
-                <UIcon name="i-lucide-minus-circle" class="text-orange-500" />
-                <span class="font-medium text-gray-700 dark:text-gray-300">
+                <UIcon name="i-lucide-minus-circle" class="text-warning" />
+                <span class="font-medium text-default dark:text-toned">
                     Déduction {{ index + 1 }}
                 </span>
                 <UBadge 
@@ -80,7 +80,7 @@ function calculateDeductionAmount(deduction: { deductionId: string; amount: numb
                     <template #item="{ item }">
                         <div class="flex flex-col gap-1">
                             <span class="font-medium">{{ item.label }}</span>
-                            <span class="text-xs text-gray-500">{{ item.description }}</span>
+                            <span class="text-xs text-muted">{{ item.description }}</span>
                         </div>
                     </template>
                 </USelectMenu>
@@ -104,10 +104,10 @@ function calculateDeductionAmount(deduction: { deductionId: string; amount: numb
         <!-- Affichage du montant calculé -->
         <div 
             v-if="model.deductionId && model.amount > 0"
-            class="mt-3 p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg"
+            class="mt-3 p-3 bg-warning/10 dark:bg-warning/20 rounded-lg"
         >
             <div class="flex items-center justify-between text-sm">
-                <span class="text-gray-600 dark:text-gray-400">
+                <span class="text-toned dark:text-muted">
                     Montant calculé
                     <span class="text-xs ml-1">
                         ({{ getDeductionById(model.deductionId)?.mode === 'Rate' 
@@ -115,7 +115,7 @@ function calculateDeductionAmount(deduction: { deductionId: string; amount: numb
                             : 'Montant fixe' }})
                     </span>
                 </span>
-                <span class="font-semibold text-orange-600">
+                <span class="font-semibold text-warning">
                     - {{ new Intl.NumberFormat('fr-CA', { 
                         style: 'currency', 
                         currency: 'CAD' 

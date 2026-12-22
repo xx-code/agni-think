@@ -8,11 +8,11 @@
         <USkeleton class="h-10 w-40" />
 
         <div class="flex gap-3 p-1">
-            <div class="flex-1 bg-neutral-50 p-2 rounded-lg">
+            <div class="flex-1 bg-default p-2 rounded-lg">
                 <USkeleton class="h-5 w-16" />
                 <USkeleton class="mt-1 h-5 w-24" />
             </div>
-            <div class="flex-1 bg-neutral-50 p-2 rounded-lg">
+            <div class="flex-1 bg-default p-2 rounded-lg">
                 <USkeleton class="h-5 w-16" />
                 <USkeleton class="mt-1 h-5 w-24" />
             </div>

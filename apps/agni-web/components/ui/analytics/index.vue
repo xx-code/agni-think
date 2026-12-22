@@ -177,17 +177,17 @@ const adjustedPercentage = computed<AdjustedPrecentage>(() => {
 
     return {
         fixSpend: percentage(spending?.expectedFixExpense),
-        fixColor: 'bg-[#3385ff]',
+        fixColor: 'bg-info',
         variableSpend: percentage(spending?.expectedVariableExpense),
-        variableColor: 'bg-[#62d476]',
+        variableColor: 'bg-success',
         contributionSpend: computeWithContributions.value
             ? percentage(spending?.expectedContribution)
             : 0,
-        contributionColor: 'bg-[#ffdb14]',
+        contributionColor: 'bg-warning',
         freezeSpend: percentage(spending?.expectedPlanFreezeExpense),
-        freezeColor: 'bg-[#a78bfa]',
+        freezeColor: 'bg-primary/50',
         budgetSpend: percentage(spending?.expectedBudgetExpense),
-        budgetColor: 'bg-[#2693e6]'
+        budgetColor: 'bg-info/70'
     }
 })
 
@@ -244,7 +244,7 @@ watch(canRunForecast, canRun => {
 
 <template>
     <UiPage>
-        <div v-if="isLoadingSetup" class="flex items-center gap-2 text-sm text-neutral-500">
+        <div v-if="isLoadingSetup" class="flex items-center gap-2 text-sm text-muted">
             <UIcon name="i-lucide-loader-circle" class="size-4 animate-spin" />
             <span>Chargement du profil et de la période en cours…</span>
         </div>
@@ -299,8 +299,8 @@ watch(canRunForecast, canRun => {
                 />
             </div>
 
-            <p v-if="errorMessage" class="text-sm text-red-500">{{ errorMessage }}</p>
-            <p v-if="endDate.compare(startDate) < 0" class="text-sm text-red-500">
+            <p v-if="errorMessage" class="text-sm text-error">{{ errorMessage }}</p>
+            <p v-if="endDate.compare(startDate) < 0" class="text-sm text-error">
                 La date de fin doit être postérieure ou égale à la date de début.
             </p>
 
@@ -311,7 +311,7 @@ watch(canRunForecast, canRun => {
                     :saving="adjustedSpending.expectedSaving"
                 />
 
-                <section class="space-y-4 rounded-xl border border-neutral-200 p-4 sm:p-5">
+                <section class="space-y-4 rounded-xl border border-default p-4 sm:p-5">
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         <UFormField label="Solde">
                             <UInputNumber
@@ -365,7 +365,7 @@ watch(canRunForecast, canRun => {
                     :value="adjustedPercentage"
                     :compute-contribution="computeWithContributions" />
 
-                <div class="divide-y divide-neutral-200">
+                <div class="divide-y divide-default">
                     <UiAnalyticsListForecastSlider
                         v-for="section in [
                             { key: 'budgetExpenses', title: 'Budgets', percentage: adjustedPercentage.budgetSpend, color: adjustedPercentage.budgetColor, total: adjustedSpending.expectedBudgetExpense },

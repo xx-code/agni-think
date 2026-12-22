@@ -15,10 +15,10 @@ const sizeClasses = {
 }
 
 const colorClasses = {
-  default: 'text-gray-900',
-  success: 'text-green-600',
-  error: 'text-red-600',
-  warning: 'text-orange-600'
+  default: 'text-default',
+  success: 'text-success',
+  error: 'text-error',
+  warning: 'text-warning'
 }
 
 const formattedAmount = computed(() => {
@@ -62,7 +62,7 @@ const isNegative = computed(() => props.amount < 0)
   gap: 0.125rem;
   
   &.negative {
-    color: #ef4444;
+    color: var(--ui-error);
   }
 }
 

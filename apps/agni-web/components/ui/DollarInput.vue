@@ -29,7 +29,7 @@ const amountText = computed({
     <div>
         <label 
             v-if="label"
-            class="text-neutral-500 text-sm"
+            class="text-muted text-sm"
         >{{ label }}</label>
         <UInput
             v-model="amountText"
@@ -38,10 +38,10 @@ const amountText = computed({
             variant="none"
             type="text"
             inputmode="numeric"
-            :ui="{ base: 'rounded-lg bg-neutral-100 text-right tabular-nums' }"
+            :ui="{ base: 'rounded-lg bg-elevated text-right tabular-nums' }"
         >
             <template #leading>
-                <span class="text-neutral-500">{{ isPercentage ? '%' : '$' }}</span>
+                <span class="text-muted">{{ isPercentage ? '%' : '$' }}</span>
             </template>
         </UInput>
     </div>
