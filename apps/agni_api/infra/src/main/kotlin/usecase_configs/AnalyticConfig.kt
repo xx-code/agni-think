@@ -17,6 +17,7 @@ import domain.entities.Profile
 import domain.entities.Provision
 import domain.entities.Fund
 import domain.entities.ScheduleInvoice
+import domain.entities.SpendingPeriod
 import domain.entities.User
 import org.springframework.context.annotation.Bean
 import usecases.dto.ListOutput
@@ -67,6 +68,8 @@ import usecases.UseCase
 import usecases.analystics.dto.FundSummaryInput
 import usecases.analystics.dto.GetScheduleInvoiceSummaryInput
 import usecases.patrimonies.dto.GetAllPatrimonyInput
+import usecases.patrimonies.dto.GetPatrimonyInput
+import usecases.profiles.dto.GetProfileOutput
 
 
 @Configuration
@@ -128,15 +131,23 @@ class AnalyticConfig {
         accountRepo: IRepository<Account>,
         principleRepo: IRepository<FinancePrinciple>,
         incomeSourceRepo: IRepository<IncomeSource>,
-        scheduleInvoice: IRepository<ScheduleInvoice>,
+        scheduleInvoiceRepo: IRepository<ScheduleInvoice>,
+        spendingPeriodRepo: IRepository<SpendingPeriod>,
+        profileRepo: IRepository<Profile>,
+        getPatrimonySummary: IUseCase<Unit, GetPatrimonySummaryOutput>,
+        getBalance: IUseCase<GetBalanceInput, GetBalanceOutput>,
         auth: IAuthenticateAdapter
     ) : UseCase<Unit, GetFinanceProfileOutput> {
         return GetFinanceProfile(
-            auth=auth,
+            auth = auth,
             accountRepo = accountRepo,
             principleRepo = principleRepo,
             incomeSourceRepo = incomeSourceRepo,
-            scheduleInvoice = scheduleInvoice
+            scheduleInvoiceRepo = scheduleInvoiceRepo,
+            profileRepo = profileRepo,
+            spendingPeriodRepo = spendingPeriodRepo,
+            getPatrimonySummary = getPatrimonySummary,
+            getBalance = getBalance,
         )
     }
 

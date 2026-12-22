@@ -27,7 +27,7 @@ import usecases.interfaces.IUseCase
 class AnalyticController(
     private val getSpendCategoryAnalytic: IUseCase<GetSpendByCategoryInput, ListOutput<GetSpendByCategoryOutput>>,
     private val getFinanceProfile: IUseCase<Unit, GetFinanceProfileOutput>,
-    private val forcastSpending: IUseCase<ForcastSpendingInput, ForcastSpendingOutput>,
+    private val forcastSpending: IUseCase<ForcastSpendingInput, ForcastSpendingOutput>
 ) {
 
     @McpTool(
@@ -42,7 +42,9 @@ class AnalyticController(
         ),
     )
     fun getFinanceProfile(): GetFinanceProfileOutput {
-        return runBlocking { getFinanceProfile.execute(Unit).getOrThrow() }
+        return runBlocking {
+            getFinanceProfile.execute(Unit).getOrThrow()
+        }
     }
 
     @McpTool(
@@ -60,7 +62,9 @@ class AnalyticController(
         @McpToolParam(description = "Analysis options: time period, number of periods, start date and pagination.")
         input: SpendByCategoryAnalyticModel,
     ): ListOutput<GetSpendByCategoryOutput> {
-        return runBlocking { getSpendCategoryAnalytic.execute(input.toDomain()).getOrThrow() }
+        return runBlocking {
+            getSpendCategoryAnalytic.execute(input.toDomain()).getOrThrow()
+        }
     }
 
     @McpTool(

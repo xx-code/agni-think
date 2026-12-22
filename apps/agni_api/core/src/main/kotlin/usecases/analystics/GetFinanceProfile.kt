@@ -3,14 +3,16 @@ package usecases.analystics
 import adapters.IAuthenticateAdapter
 import usecases.UseCase
 import adapters.dto.QueryFilter
+import adapters.dto.QuerySortBy
 import adapters.repositories.IRepository
 import adapters.repositories.QueryComparator
 import adapters.repositories.QueryExtendBuilder
 import domain.entities.Account
 import domain.entities.FinancePrinciple
 import domain.entities.IncomeSource
+import domain.entities.Profile
 import domain.entities.ScheduleInvoice
-import domain.entities.User
+import domain.entities.SpendingPeriod
 import domain.roundTo
 import usecases.analystics.dto.AccountInfoOutput
 import usecases.analystics.dto.ComingRevenueOutput
@@ -27,12 +29,24 @@ import java.time.LocalDate
 import kotlin.math.abs
 import domain.enums.AccountType
 import domain.enums.InvoiceType
+import domain.enums.WealthIndicatorType
+import domain.exceptions.NotFoundException
+import usecases.analystics.dto.GetPatrimonySummaryOutput
+import usecases.analystics.dto.SpendingPeriodOutput
+import usecases.interfaces.IUseCase
+import usecases.invoices.dto.GetBalanceInput
+import usecases.invoices.dto.GetBalanceOutput
+import usecases.profiles.dto.GetProfileOutput
 
 class GetFinanceProfile(
     private val accountRepo: IRepository<Account>,
     private val principleRepo: IRepository<FinancePrinciple>,
     private val incomeSourceRepo: IRepository<IncomeSource>,
-    private val scheduleInvoice: IRepository<ScheduleInvoice>,
+    private val scheduleInvoiceRepo: IRepository<ScheduleInvoice>,
+    private val spendingPeriodRepo: IRepository<SpendingPeriod>,
+    private val profileRepo: IRepository<Profile>,
+    private val getPatrimonySummary: IUseCase<Unit, GetPatrimonySummaryOutput>,
+    private val getBalance: IUseCase<GetBalanceInput, GetBalanceOutput>,
     auth: IAuthenticateAdapter
 ): UseCase<Unit, GetFinanceProfileOutput>(auth = auth) {
     override suspend fun process(input: Unit): GetFinanceProfileOutput {
@@ -50,18 +64,60 @@ class GetFinanceProfile(
             .addCondition("userId", QueryComparator.Equal, currentUser.id)
         val incomes = incomeSourceRepo.getAll(QueryFilter.queryAll(), incomeSourceCondition)
 
+        val spendingPeriodCondition = QueryExtendBuilder<SpendingPeriod>()
+            .addCondition("userId", QueryComparator.Equal, currentUser.id)
+        val queryFilterSpPrd = QueryFilter(
+            offset = 0,
+            limit = 1,
+            sortBy = QuerySortBy("endDate", ascending = false)
+        )
+        val spendingPeriods = spendingPeriodRepo.getAll(queryFilterSpPrd, spendingPeriodCondition)
+        val spendingPeriod = spendingPeriods.items.firstOrNull()
+        val startDate = spendingPeriod?.startDate ?: LocalDate.now()
+        val endDate = spendingPeriod?.endDate ?: LocalDate.now()
+
         val scheduleInvoiceCondition = QueryExtendBuilder<ScheduleInvoice>()
             .addCondition("userId", QueryComparator.Equal, currentUser.id)
-        val scheduleInvoices = scheduleInvoice.getAll(QueryFilter.queryAll(), scheduleInvoiceCondition)
+            .addCondition("scheduler.date", QueryComparator.GreaterOrEquals, startDate)
+            .addCondition("scheduler.date", QueryComparator.LesserOrEquals, endDate)
+        val scheduleInvoices = scheduleInvoiceRepo.getAll(QueryFilter.queryAll(), scheduleInvoiceCondition)
+
+        val patrimonies = getPatrimonySummary.processDirect(Unit)
+
+        val profileCondition =  QueryExtendBuilder<Profile>()
+            .addCondition("userId", QueryComparator.Equal, currentUser.id)
+        val profile = profileRepo.getAll(QueryFilter.queryAll(), profileCondition).items.firstOrNull()
+            ?: throw NotFoundException.SingleEntity(currentUser.id, "profile")
+
+        val balance = getBalance.processDirect(GetBalanceInput(userId = currentUser.id))
+        val wealthIndicator = WealthIndicatorType.indicatorFromNetworth(patrimonies.networth, balance.income)
+        val percentNetworth = (patrimonies.networth * 100 / balance.income)
 
         return GetFinanceProfileOutput(
             currentBalanceTotalWithFreeze = accounts.items.sumOf { it.balance },
-            currentCreditUtilization = "${computeTotalCreditUtilization(accounts.items)}%"  ,
+            currentCreditUtilization = "${computeTotalCreditUtilization(accounts.items)}%",
             accountInfos = formatAccounts(accounts.items),
             principles = formatFinancePrinciple(principles.items),
             comingSpending = formatComingSpend(scheduleInvoices.items),
             comingRevenue = formatComingRevenue(scheduleInvoices.items),
-            incomeSources = formaIncomeSource(incomes.items)
+            incomeSources = formaIncomeSource(incomes.items),
+            totalNetworth = patrimonies.networth,
+            totalAsset = patrimonies.totalAsset,
+            totalLiability = patrimonies.totalLiability,
+            spendingPeriod = SpendingPeriodOutput(
+                startDate = startDate,
+                endDate = endDate
+            ),
+            wealthIndicator = wealthIndicator,
+            valueWealthIndicator = percentNetworth.roundTo(2),
+            descriptionWealthIndicator = wealthIndicator.description(),
+            userProfile = GetProfileOutput(
+                maxWishlistAmount = profile.maxWishlistAmount,
+                fixSpendPercentage = profile.fixSpendPercentage,
+                varialSpendPercentage = profile.varialSpendPercentage,
+                savingPercentage = profile.savingPercentage,
+                balanceBuffer = profile.balanceBuffer
+            )
         )
 
     }
