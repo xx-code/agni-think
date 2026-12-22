@@ -10,7 +10,7 @@ jobs:
     outputs:
       frontend: ${{ steps.filter.outputs.frontend }}
       api: ${{ steps.filter.outputs.api }}
-      agent: ${{ steps.filter.outputs.agent }}
+      mcp: ${{ steps.filter.outputs.mcp }}
     steps:
       - uses: actions/checkout@v4
 
@@ -20,6 +20,7 @@ jobs:
           filters: |
             frontend: ['apps/agni-web/**', 'config/frontend/**']
             api:      ['apps/agni_api/**', 'config/api/**']
+            mcp:      ['apps/agni_api/**', 'config/mcp/**']
 
   test-frontend:
     needs: changes
@@ -73,3 +74,27 @@ jobs:
         run: bash ./gradlew assemble
 
       # Add API test execution here when API tests are ready.
+
+  test-mcp:
+    needs: changes
+    if: needs.changes.outputs.mcp == 'true'
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: apps/agni_api
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Build MCP
+        run: bash ./gradlew :mcp:bootJar
+
+      # Add API test execution here when MCP tests are ready.
