@@ -68,6 +68,7 @@ onMounted(async () => {
                 :disabled="isLoading"
                 :has-notifications="hasNotifications"
             />
+            <LayoutNavbarColorMode class="ml-6" />
             <LayoutNavbarUser class="ml-6" />
             <UDashboardSidebarToggle 
                 :ui="{

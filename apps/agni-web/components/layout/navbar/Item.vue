@@ -52,7 +52,7 @@ const buttonClass = (active: boolean) => [
             :aria-label="item.label"
             :class="buttonClass(isGroupActive)"
         >
-            <UIcon :name="item.icon!" class="size-[18px] shrink-0" />
+            <UIcon :name="item.icon!" class="size-4.5 shrink-0" />
         </button>
 
         <template #content>
