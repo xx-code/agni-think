@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@nuxt/ui';
 import type { FundCard } from '~/types/ui/fund';
-import { getClassFundType, getIconFundType, getLabelFundType } from '~/types/constants/fund';
+import { getClassFundType, getIconFundType, getLabelFundType } from '~/shared/constants/fund';
 
 const { fund } = defineProps<{
     fund: FundCard

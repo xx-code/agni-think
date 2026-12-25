@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AuditLogType, AUDIT_LOG_TYPE_LABEL } from '~/types/constants/auditLog'
+import { AuditLogType, AUDIT_LOG_TYPE_LABEL } from '~/shared/constants/auditLog'
 
 const { data, columns, pagination, loading, search, actionFilter } = useAuditLogTable()
 

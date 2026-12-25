@@ -1,5 +1,5 @@
 import type { GetPatrimonyResponse } from "~/types/api/patrimony";
-import type { SourcePatrimonyType, TypePatrimony } from "~/types/constants/patrimony";
+import type { SourcePatrimonyType, TypePatrimony } from "~/shared/constants/patrimony";
 import type { PatrimonyCard, PatrimonyType } from "~/types/ui/patrimony";
 
 const computeEvolution = (pastBalance: number, currentBalance: number) => {

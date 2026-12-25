@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@nuxt/ui';
-import { AccountType, getIconAccountType, getLabelAccountType } from '~/types/constants/account';
+import { AccountType, getIconAccountType, getLabelAccountType } from '~/shared/constants/account';
 import type { AccountCard } from '~/types/ui/account';
 
 const props  = withDefaults(

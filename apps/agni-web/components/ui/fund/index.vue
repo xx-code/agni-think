@@ -16,8 +16,8 @@ import type { GetFundTotalSummary } from '~/types/api/analytics'
 import type { Fund } from "~/types/ui/fund"
 import type { Goal } from "~/types/ui/goal"
 import { toFund, toFundCard, toFundForm } from "~/mappers/fund"
-import { FUND_TYPE_LIST, FundType, getIconFundType, getLabelFundType } from '~/types/constants/fund'
-import { GoalStatus } from "~/types/constants/goal"
+import { FUND_TYPE_LIST, FundType, getIconFundType, getLabelFundType } from '~/shared/constants/fund'
+import { GoalStatus } from "~/shared/constants/goal"
 
 const loadingSummary = ref(false)
 const isLoading = ref(false)

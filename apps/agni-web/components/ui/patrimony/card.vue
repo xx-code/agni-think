@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@nuxt/ui';
-import { getLabelPatrimonyType } from '~/types/constants/patrimony';
+import { getLabelPatrimonyType } from '~/shared/constants/patrimony';
 import type { PatrimonyCard } from '~/types/ui/patrimony';
 
 const { patrimony } = defineProps<{

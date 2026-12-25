@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AccountType } from '~/types/constants/account';
+import { AccountType } from '~/shared/constants/account';
 import type { QuickViewTransactionBalanceInfo } from '~/types/ui/account';
 
 const { accountInfo } = defineProps<{

@@ -2,7 +2,7 @@
 import type { FormError, FormSubmitEvent } from '@nuxt/ui';
 import type { FundForm } from '~/types/form/fund';
 import type { Account } from '~/types/ui/account';
-import { FUND_TYPE_LIST, FundType, getLabelFundType } from '~/types/constants/fund';
+import { FUND_TYPE_LIST, FundType, getLabelFundType } from '~/shared/constants/fund';
 import { CalendarDate, DateFormatter, getLocalTimeZone } from '@internationalized/date';
 import { ref, watch, shallowRef } from 'vue';
 

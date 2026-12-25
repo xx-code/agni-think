@@ -4,7 +4,7 @@ import { ModalEditSnapshotPatrimony } from '#components';
 import { getLocalTimeZone } from '@internationalized/date';
 import type { AddSnapshotPatrimonyRequest, GetPatrimonyResponse, GetSnapshotPatrimonyResponse, UpdateSnapshotPatrimonyRequest } from '~/types/api/patrimony';
 import { patrimonyResponseToPatrimony } from '~/mappers/patrimony';
-import { getLabelPatrimonyType, SourcePatrimonyType } from '~/types/constants/patrimony';
+import { getLabelPatrimonyType, SourcePatrimonyType } from '~/shared/constants/patrimony';
 import type { EditSnapshotPatrimony, PatrimonyType, SnapshotPatrimonyType } from '~/types/ui/patrimony';
 import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder';
 import { API_ROUTES } from '~/shared/routes';

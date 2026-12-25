@@ -1,7 +1,7 @@
 import type { FundForm } from "~/types/form/fund"
 import type { CreatedRequest } from "~/types/api"
 import type { CreateFundRequest } from "~/types/api/fund"
-import { FundType } from "~/types/constants/fund"
+import { FundType } from "~/shared/constants/fund"
 import { toCreateFundRequest } from "~/mappers/fund"
 import { ApiLinkBuilder } from "~/utils/ApiLinkBuilder"
 import { API_ROUTES } from "~/shared/routes"

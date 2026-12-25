@@ -1,6 +1,6 @@
 import type { ListResponse } from "~/types/api";
 import type { GetInvoiceResponse } from "~/types/api/transaction";
-import type { InvoiceModuleLinkerType } from "~/types/constants/invoice";
+import type { InvoiceModuleLinkerType } from "~/shared/constants/invoice";
 import type { List } from "~/types/ui";
 import type { InvoiceType } from "~/types/ui/transaction";
 

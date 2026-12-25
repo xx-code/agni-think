@@ -4,7 +4,7 @@ import { toListAuditLog } from '~/mappers/auditLog'
 import { API_ROUTES } from '~/shared/routes'
 import type { ListResponse } from '~/types/api'
 import type { AuditLogQueryFilter, AuditLogResponse } from '~/types/api/audit-log'
-import { getClassTagAuditLogType, getLabelAuditLogType } from '~/types/constants/auditLog'
+import { getClassTagAuditLogType, getLabelAuditLogType } from '~/shared/constants/auditLog'
 import type { AuditLog } from '~/types/ui/audit-log'
 import { UBadge } from '#components'
 

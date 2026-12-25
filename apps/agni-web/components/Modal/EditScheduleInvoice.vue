@@ -13,7 +13,7 @@ import { listTagsResponseToListTags } from '~/mappers/tag';
 import { listAccountsToListAccount } from '~/mappers/account';
 import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder';
 import { API_ROUTES } from '~/shared/routes';
-import { ScheduleInvoiceType } from '~/types/constants/scheduleInvoice';
+import { ScheduleInvoiceType } from '~/shared/constants/scheduleInvoice';
 
 const { scheduleInvoice } = defineProps<{
     scheduleInvoice?: ScheduleInvoice

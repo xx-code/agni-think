@@ -20,7 +20,7 @@ import type { ListResponse } from "~/types/api";
 import useLazyInifinteScroll from "~/composables/ui/useLazyInfiniteScroll";
 import { useInfiniteScroll } from "@vueuse/core";
 import useConfirmModal from "~/composables/modal/useConfirmModal";
-import { InvoiceModuleLinkerType, InvoiceType as Type } from "~/types/constants/invoice";
+import { InvoiceModuleLinkerType, InvoiceType as Type } from "~/shared/constants/invoice";
 
 const MAX_ITEMS_TO_DISPLAY=250
 

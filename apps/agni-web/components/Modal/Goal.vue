@@ -6,7 +6,7 @@ import type { CreatedRequest } from '~/types/api';
 import type { GetInternalTypeResponse } from '~/types/api/internal';
 import type { GoalForm } from '~/types/form/goal';
 import { goalFormToCreateRequest, goalFormToUpdateRequest } from '~/mappers/goal';
-import type { GoalType } from '~/types/constants/goal';
+import type { GoalType } from '~/shared/constants/goal';
 import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder';
 import { API_ROUTES } from '~/shared/routes';
 

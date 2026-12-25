@@ -8,7 +8,7 @@ import { goalToGoalForm } from '~/mappers/goal';
 import type { ListResponse } from '~/types/api';
 import type { GetFundResponse, QueryFilterFundRequest } from '~/types/api/fund';
 import type { GoalQueryFilterRequest, GoalResponse } from '~/types/api/goal';
-import { GoalType } from '~/types/constants/goal';
+import { GoalType } from '~/shared/constants/goal';
 import type { FundContext } from '~/types/ui/fund';
 import type { GoalForm } from '~/types/form/goal';
 import { ModalGoal } from '#components';
