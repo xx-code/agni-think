@@ -1,7 +1,7 @@
-import type { PlaidLinkOnSuccessMetadata, PlaidLinkOptions } from "@jcss/vue-plaid-link"
+﻿import type { PlaidLinkOnSuccessMetadata, PlaidLinkOptions } from "@jcss/vue-plaid-link"
 import { bankRegisterResponseToBankRegister } from "~/mappers/bankRegister"
 import { API_ROUTES } from "~/shared/routes"
-import type {  CreateBankRegisterRequest, ExchangePublicTokenResponse, GetBankRegisterResponse, PlaidAccessCodeRequest, PlaidAccessCodeResponse, UpdateBankRegisterRequest } from "~/types/api/bank-register"
+import type {  CreateBankRegisterRequest, ExchangePublicTokenResponse, GetBankRegisterResponse, PlaidAccessCodeRequest, PlaidAccessCodeResponse, PlaidUpdateBankLinkerRequest, UpdateBankRegisterRequest } from "~/types/api/bank-register"
 
 import { ref, computed } from 'vue'
 import type { BankRegisterType, PlaidAccessCode } from "~/types/ui/bank-register"
@@ -21,6 +21,23 @@ export function useBankLinker(callBack?: () => void) {
         } catch (err: any) {
             toast.add({
                 title: 'Erreur lors de la création du lien',
+                description: err.message,
+                color: 'error'
+            })
+        }
+    }
+
+    const createUpdateAccessLink = async (accessCode: string) => {
+        try {
+            const res = await ApiLinkBuilder
+                .route<ExchangePublicTokenResponse>(API_ROUTES.BANK_REGISTERS.CREATE_UPDATE_BANK_LINKER)
+                .body({ accessCode } satisfies PlaidUpdateBankLinkerRequest)
+                .execute()
+
+            token.value = res.publicToken
+        } catch (err: any) {
+            toast.add({
+                title: 'Erreur lors de la mise à jour du lien',
                 description: err.message,
                 color: 'error'
             })
@@ -55,11 +72,13 @@ export function useBankLinker(callBack?: () => void) {
                     .route(API_ROUTES.BANK_REGISTERS.UPDATE_BANK_REGISTER)
                     .params({ id: register.id })
                     .body({
+                        accessCode: res.accessCode,
                         accounts: metadata.accounts.map(i => ({
-                        accountId: register.accounts.find(acc => acc.bankAccountId === i.id)?.accountId,
-                        bankAccountId: i.id,
-                        bankName: i.name
-                    }))} satisfies UpdateBankRegisterRequest)
+                            accountId: register.accounts.find(acc => acc.bankAccountId === i.id)?.accountId,
+                            bankAccountId: i.id,
+                            bankName: i.name
+                        }))
+                    } satisfies UpdateBankRegisterRequest)
                     .execute()
             } else {
                 await ApiLinkBuilder
@@ -97,6 +116,7 @@ export function useBankLinker(callBack?: () => void) {
         token,
         isReady,
         createLink,
+        createUpdateAccessLink,
         config
     }
 }

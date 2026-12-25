@@ -2,6 +2,7 @@ package usecases.audit_logs
 
 import adapters.IAuthenticateAdapter
 import adapters.dto.QueryFilter
+import adapters.dto.QuerySortBy
 import adapters.repositories.IRepository
 import adapters.repositories.QueryComparator
 import adapters.repositories.QueryExtendBuilder
@@ -23,7 +24,13 @@ class GetAllAuditLogs(
         if (input.action != null)
             condition.addCondition("action", QueryComparator.Equal, input.action.value)
 
-        val logs = auditLogRepo.getAll(input.queryFilter, condition)
+        val query = QueryFilter(
+            input.queryFilter.offset,
+            input.queryFilter.limit,
+            input.queryFilter.queryAll,
+            QuerySortBy("performAt", false)
+        )
+        val logs = auditLogRepo.getAll(query, condition)
 
         return ListOutput(
             items = logs.items.map {

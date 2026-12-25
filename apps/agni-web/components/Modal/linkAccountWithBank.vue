@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import type { FormError, FormSubmitEvent } from '@nuxt/ui';
 import { listAccountsToListAccount } from '~/mappers/account';
 import { listBankRegistersResponseToListBankRegisters } from '~/mappers/bankRegister';
@@ -80,7 +80,6 @@ async function onSubmit(event: FormSubmitEvent<EditAddBankRegister>) {
                     accountName: bankAccounts[indexAccount]!.accountName,
                     bankAccountId: bankInput.bankRegisterAccountId,
                     bankName: bankAccounts[indexAccount]!.accountName,
-                    isActive: bankAccounts[indexAccount]!.isActive,
                     accountId: bankInput.accountId 
                 })
 

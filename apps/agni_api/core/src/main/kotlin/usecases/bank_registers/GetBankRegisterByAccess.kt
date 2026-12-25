@@ -43,7 +43,7 @@ class GetBankRegisterByAccess(
             title = bankRegister.title,
             accessCode = bankRegister.accessCode,
             cursor = bankRegister.cursor,
-            isActive = bankRegister.isActive,
+            status = bankRegister.status.value,
             accounts = bankRegister.accountsLinked.map { AccountLinkerOutput(
                 accountId = it.accountId,
                 accountName = accounts.items.find { acc -> acc.id == it.accountId }?.title ?: "__NULL__",

@@ -1,8 +1,9 @@
-package persistences.jbdc_model
+﻿package persistences.jbdc_model
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.readValue
 import domain.entities.BankRegister
+import domain.enums.BankRegisterStatusType
 import domain.value_objects.AccountLinked
 import org.springframework.data.annotation.Id
 import org.springframework.data.relational.core.mapping.Column
@@ -22,8 +23,7 @@ data class JdbcBankRegisterModel(
     val accessCode: String,
     val title: String,
     val cursor: String,
-    @Column("is_active")
-    val isActive: Boolean,
+    val status: String,
     @Column("accounts_linked")
     val accountsLinked: String,
 
@@ -52,7 +52,7 @@ class JdbcBankRegisterModelMapper(
             title = model.title,
             accountsLinked = accountsLinkedJson.map { AccountLinked.fromMap(it) }.toSet(),
             cursor = model.cursor,
-            isActive = model.isActive,
+            status = BankRegisterStatusType.fromString(model.status),
             createdAt = model.createdAt,
             updatedAt = model.updatedAt
         )
@@ -66,7 +66,7 @@ class JdbcBankRegisterModelMapper(
             institutionId = entity.institutionId,
             accessCode = entity.accessCode,
             cursor = entity.cursor,
-            isActive = entity.isActive,
+            status = entity.status.value,
             accountsLinked = objectMapper.writeValueAsString(entity.accountsLinked.map { it.toMap() }),
             createdAt = entity.createdAt,
             updatedAt = entity.updatedAt
@@ -80,7 +80,7 @@ class JdbcBankRegisterModelMapper(
         "accessCode" to "access_code",
         "title" to "title",
         "cursor" to "cursor",
-        "isActive" to "is_active",
+        "status" to "status",
         "accountsLinked" to "accounts_linked",
         "accountsLinked.accountId" to  "accounts_linked.accountId",
         "accountsLinked.bankAccountId" to "accounts_linked.bankAccountId",
@@ -92,7 +92,7 @@ class JdbcBankRegisterModelMapper(
     override fun getTableName(): String = "bank_registers"
 
     override fun getSortField(): Set<String> {
-        return setOf("isActive", "cursor", "createdAt", "updatedAt")
+        return setOf("status", "cursor", "createdAt", "updatedAt")
     }
 
     override fun getModelClass(): Class<JdbcBankRegisterModel> = JdbcBankRegisterModel::class.java

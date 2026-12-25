@@ -8,6 +8,7 @@ import adapters.repositories.QueryComparator
 import adapters.repositories.QueryExtendBuilder
 import domain.entities.Account
 import domain.entities.BankRegister
+import domain.enums.BankRegisterStatusType
 import usecases.dto.ListOutput
 import usecases.bank_registers.dto.AccountLinkerOutput
 import usecases.bank_registers.dto.GetAllBankRegisterInput
@@ -36,7 +37,7 @@ class GetAllBankRegisters(
                     title = it.title,
                     accessCode = it.accessCode,
                     cursor = it.cursor,
-                    isActive = it.isActive,
+                    status = it.status.value,
                     accounts = it.accountsLinked.map { accLink ->
                         val accountName = accounts.find { acc -> acc.id == accLink.accountId }?.title
                         AccountLinkerOutput(

@@ -1,5 +1,6 @@
 package usecases.bank_registers.dto
 
+import domain.enums.BankRegisterStatusType
 import java.util.UUID
 
 data class AccountLinkerOutput(
@@ -14,6 +15,6 @@ data class GetBankRegisterOutput(
     val title: String,
     val accessCode: String,
     val cursor: String,
-    val isActive: Boolean,
+    val status: String,
     val accounts: List<AccountLinkerOutput>
 )

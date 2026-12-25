@@ -1,4 +1,5 @@
-import type { GetBankRegisterResponse, PlaidAccessCodeResponse } from "../api/bank-register"
+﻿import type { GetBankRegisterResponse, PlaidAccessCodeResponse } from "../api/bank-register"
+import type { BankRegisterStatusType } from "~/shared/constants/bankRegister"
 
 export type EditBankLinker = {
     title: string
@@ -13,17 +14,18 @@ export type EditAddBankRegister = {
 }
 
 type BankRegisterAccount = {
-    accountId?: string    
+    accountId?: string
     bankAccountId: string
     accountName: string
     bankName: string
-    isActive: boolean
 }
 
-export type BankRegisterType = Omit<GetBankRegisterResponse, 'isActive' | 'bankRegisterId' | 'accounts'> & {
+export type BankRegisterType = Omit<GetBankRegisterResponse, 'status' | 'accounts'> & {
     id: string
-    isActive: boolean
+    accessCode?: string
+    status: BankRegisterStatusType
     accounts: BankRegisterAccount[]
 }
 
 export interface PlaidAccessCode extends PlaidAccessCodeResponse {}
+
