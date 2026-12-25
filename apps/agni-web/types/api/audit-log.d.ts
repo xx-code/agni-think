@@ -1,5 +1,5 @@
 import type { QueryFilterRequest } from ".";
-import type { AuditLogType } from "../constants/auditLog";
+import type { AuditLogType } from "../../shared/constants/auditLog";
 
 export type AuditLogResponse = {
     id: string;

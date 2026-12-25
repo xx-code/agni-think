@@ -1,4 +1,4 @@
-import type { SpendingPeriodType } from "../constants/spendingPeriod"
+import type { SpendingPeriodType } from "../../shared/constants/spendingPeriod"
 import type { ForcastSpendingAchieveItemResponse, GetForcastSpendingPeriodResponse, GetSpendingPeriodResponse, GetSpendingPeriodSnapshotResponse, GetSpendingPeriodItemResponse, GetAllSpendingPeriodResponse } from "../api/spending-period"
 
 export interface SpendingPeriodSnapshot extends GetSpendingPeriodSnapshotResponse {}

@@ -1,4 +1,4 @@
-package dev.auguste.rest_api.controllers
+﻿package dev.auguste.rest_api.controllers
 
 import adapters.IAuthenticateAdapter
 import adapters.dto.QueryFilter
@@ -9,6 +9,7 @@ import dev.auguste.rest_api.controllers.models.ApiUpdateBankRegisterModel
 import dev.auguste.rest_api.controllers.models.PlaidAccessCodeRequest
 import dev.auguste.rest_api.controllers.models.PlaidAccessCodeResponse
 import dev.auguste.rest_api.controllers.models.PlaidExchangePublicTokenResponse
+import dev.auguste.rest_api.controllers.models.PlaidUpdateBankLinkerRequest
 import dev.auguste.rest_api.controllers.models.mapApiCreateBankRegister
 import dev.auguste.rest_api.controllers.models.mapApiUpdateBankRegister
 import dev.auguste.rest_api.controllers.models.mapBankRegisterToSecure
@@ -18,6 +19,7 @@ import usecases.dto.ListOutput
 import usecases.bank_registers.dto.CreateBankRegisterInput
 import usecases.bank_registers.dto.GetBankRegisterByAccessCodeInput
 import usecases.bank_registers.dto.GetBankRegisterOutput
+import usecases.bank_registers.dto.GetExternalTransactionBankOutput
 import usecases.bank_registers.dto.UpdateBankRegisterInput
 import usecases.interfaces.IUseCase
 import org.springframework.http.ResponseEntity
@@ -44,6 +46,7 @@ class BankRegisterController(
     private val syncBankTransaction: IUseCase<SyncBankTransactionInput, Unit>,
     @Qualifier("syncBankTransactionsByBankRegister")
     private val syncBankTransactionByBankRegister: IUseCase<UUID, Unit>,
+    private val getAllExternalTransactionBank: IUseCase<Unit, ListOutput<GetExternalTransactionBankOutput>>,
     private val auth: IAuthenticateAdapter,
 ) {
 
@@ -53,6 +56,12 @@ class BankRegisterController(
         val token = plaidAuth.createLinkToken(currentUser.id).getOrThrow()
         return ResponseEntity.ok(PlaidExchangePublicTokenResponse(token))
     }
+    @PostMapping("/update-bank-linker")
+    suspend fun updateBankLinker(@RequestBody request: PlaidUpdateBankLinkerRequest): ResponseEntity<PlaidExchangePublicTokenResponse> {
+        val currentUser = auth.getCurrentUser()
+        val token = plaidAuth.createUpdateLinkToken(currentUser.id, request.accessCode).getOrThrow()
+        return ResponseEntity.ok(PlaidExchangePublicTokenResponse(token))
+    }
 
     @PostMapping("/exchange-public-token")
     suspend fun exchangePublicToken(@RequestBody request: PlaidAccessCodeRequest): ResponseEntity<PlaidAccessCodeResponse> {
@@ -60,6 +69,7 @@ class BankRegisterController(
         val accessCode = plaidAuth.tokenExchangeRequest(publicToken = request.publicToken).getOrThrow()
         return ResponseEntity.ok(PlaidAccessCodeResponse(accessCode))
     }
+
 
     @PostMapping
     suspend fun createBankRegister(@RequestBody input: ApiCreateBankRegisterModel): ResponseEntity<CreatedOutput> {
@@ -104,5 +114,10 @@ class BankRegisterController(
     @PostMapping("{id}/sync-bank-transactions")
     suspend fun syncBankTransactionsByBankRegister(@PathVariable id: UUID): ResponseEntity<Unit> {
         return ResponseEntity.ok(syncBankTransactionByBankRegister.execute(id).getOrThrow())
+    }
+
+    @GetMapping("/external-transactions")
+    suspend fun getAllExternalTransactionBank(): ResponseEntity<ListOutput<GetExternalTransactionBankOutput>> {
+        return ResponseEntity.ok(getAllExternalTransactionBank.execute(Unit).getOrThrow())
     }
 }

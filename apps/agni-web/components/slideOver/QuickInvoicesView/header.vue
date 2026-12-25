@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { SlideOverQuickInvoicesViewHeaderSkeleton } from '#components';
 import { accountWithDetailToQuickInvoiceViewBalanceInfo } from '~/mappers/account';
-import { getLabelAccountType, type AccountType } from '~/types/constants/account';
+import { getLabelAccountType, type AccountType } from '~/shared/constants/account';
 import type { QuickViewTransactionBalanceInfo } from '~/types/ui/account';
 
 const { accountInfo } = defineProps<{

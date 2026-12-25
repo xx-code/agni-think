@@ -6,7 +6,7 @@ import { ModalEditAccount, SlideOverQuickInvoicesView } from "#components";
 import { accountWithDetailResponseToAccountWithDetail, listAccountsResponseToListAccountWithDetail, toAccountBalance } from "~/mappers/account";
 import { savingAnalyticResponseToSavingAnalytic } from "~/mappers/analytics";
 import { goalResponseToGoal, goalToFundGoalCards } from "~/mappers/goal";
-import { AccountType } from "~/types/constants/account";
+import { AccountType } from "~/shared/constants/account";
 import type { ListResponse } from "~/types/api";
 import type { AccountQueryFilter, GetAccountWithDetailResponse } from "~/types/api/account";
 import type { GetSavingAnalysticResponse, GetSpendCategoryResponse } from "~/types/api/analytics";

@@ -1,5 +1,5 @@
 import type {  CalendarDate } from "@internationalized/date"
-import type { SourcePatrimonyType, TypePatrimony } from "../constants/patrimony"
+import type { SourcePatrimonyType, TypePatrimony } from "../../shared/constants/patrimony"
 import type { GetPatrimonyResponse } from "../api/patrimony"
 
 

@@ -9,7 +9,7 @@ import { patrimonyEvolutionResponseToPatrimonyEvolution } from '~/mappers/analyt
 import type { CreatedRequest, ListResponse, QueryFilterRequest } from '~/types/api';
 import type { GetPatrimonyResponse } from '~/types/api/patrimony';
 import type { QueryPatrimonyEvolution, PatrimonySummaryResponse } from '~/types/api/analytics';
-import { SourcePatrimonyType } from '~/types/constants/patrimony';
+import { SourcePatrimonyType } from '~/shared/constants/patrimony';
 
 const isLoadingSummary = ref(false)
 const isLoadingEvolution = ref(false)

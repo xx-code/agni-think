@@ -1,6 +1,6 @@
 import type { CalendarDate } from "@internationalized/date"
 import type { GetProvisionInvoiceResponse, GetProvisionResponse, ProvisionScheduleInvoiceRequest } from "../api/provision"
-import type { DepreciateType, ProvisionType } from "../constants/provision"
+import type { DepreciateType, ProvisionType } from "../../shared/constants/provision"
 import type { GetScheduleInvoiceResponse } from "../api/scheduleTransaction"
 
 export type ProvisionDepreciationCriteria = {

@@ -1,7 +1,8 @@
-package adapters
+﻿package adapters
 
 import adapters.repositories.IRepository
 import adapters.repositories.IUnitOfWork
+import com.plaid.client.model.PlaidError
 import com.plaid.client.model.RemovedTransaction
 import com.plaid.client.model.Transaction
 import com.plaid.client.model.TransactionsSyncRequest
@@ -9,7 +10,11 @@ import configs.PlaidAuth
 import domain.entities.AuditLog
 import domain.entities.BankRegister
 import domain.entities.ExternalTransaction
+import domain.entities.Notification
 import domain.enums.AuditLogActionType
+import domain.enums.BankRegisterStatusType
+import domain.exceptions.UnExpectedException
+import exceptions.PlaidItemLoginRequiredException
 import org.springframework.stereotype.Component
 import java.time.LocalDateTime
 import java.util.UUID
@@ -19,6 +24,7 @@ class PlaidBankingHandler(
     private val bankRegisterRepo: IRepository<BankRegister>,
     private val auditLogRepo: IRepository<AuditLog>,
     private val externalTransactionRepo: IRepository<ExternalTransaction>,
+    private val notificationRepo: IRepository<Notification>,
     private val plaid: PlaidAuth,
     private val uow: IUnitOfWork
 ): IBankingHandlerAdapter {
@@ -111,23 +117,61 @@ class PlaidBankingHandler(
     }
 
     override suspend fun syncBankTransactions(bankRegisters: List<BankRegister>) {
-        uow.execute {
-            val newExternalTransactions = mutableListOf<ExternalTransaction>()
-            for (bank in bankRegisters) {
+        val newExternalTransactions = mutableListOf<ExternalTransaction>()
+        val banksToUpdate = mutableListOf<BankRegister>()
+
+        for (bank in bankRegisters) {
+            try {
                 val res = loopTransactions(bank.userId, bank.accessCode, bank.cursor)
                 bank.cursor = res.newCursor
+                bank.status = BankRegisterStatusType.ACTIVE
+                banksToUpdate.add(bank)
                 newExternalTransactions.addAll(res.externalTransactions)
-                bankRegisterRepo.update(bank)
+            } catch(ex: PlaidItemLoginRequiredException)  {
+                bank.status = BankRegisterStatusType.NEED_AUTH
+                uow.execute {
+                    bankRegisterRepo.update(bank)
+                    auditLogRepo.create(AuditLog(
+                        userId = bank.userId,
+                        module = "EXTERNAL_PLAID",
+                        description = "item login required for bankRegisterId=${bank.id}; skipping sync",
+                        action = AuditLogActionType.UPDATE,
+                        success = false,
+                    ))
+                    notificationRepo.create(Notification(
+                        userId = bank.userId,
+                        title = "Compte bancaire connexion echect",
+                        content = "a besoin d'etre reconnecter",
+                    ))
+                }
+            } catch(ex: Exception) {
+                bank.status = BankRegisterStatusType.UN_ACTIVE
+                uow.execute {
+                    bankRegisterRepo.update(bank)
+                    auditLogRepo.create(AuditLog(
+                        userId = bank.userId,
+                        module = "EXTERNAL_PLAID",
+                        description = "sync failed for bankRegisterId=${bank.id}; status set to UN_ACTIVE; error=${ex.message}",
+                        action = AuditLogActionType.UPDATE,
+                        success = false,
+                    ))
+                }
             }
-            auditLogRepo.createMany(newExternalTransactions.map {
-                AuditLog(
-                    userId = it.userId,
-                    module = "EXTERNAL_PLAID",
-                    description = "sync bank transaction merchant:${it.merchantName}; amount:${it.amount}; category:${it.categoryPrimary}-${it.categoryDetail}; date:${it.dateTransaction}",
-                    action = AuditLogActionType.CREATE,
-                )
-            })
-            externalTransactionRepo.createMany(newExternalTransactions)
+        }
+
+        if (banksToUpdate.isNotEmpty() || newExternalTransactions.isNotEmpty()) {
+            uow.execute {
+                bankRegisterRepo.updateMany(banksToUpdate)
+                auditLogRepo.createMany(newExternalTransactions.map {
+                    AuditLog(
+                        userId = it.userId,
+                        module = "EXTERNAL_PLAID",
+                        description = "sync bank transaction merchant:${it.merchantName}; amount:${it.amount}; category:${it.categoryPrimary}-${it.categoryDetail}; date:${it.dateTransaction}",
+                        action = AuditLogActionType.CREATE,
+                    )
+                })
+                externalTransactionRepo.createMany(newExternalTransactions)
+            }
         }
     }
 }

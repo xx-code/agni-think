@@ -1,4 +1,4 @@
-import type { ApiRouteDefinition } from "~/types/shared/routes";
+﻿import type { ApiRouteDefinition } from "~/types/shared/routes";
 
 export const API_ROUTES = {
     AUTH: {
@@ -235,6 +235,11 @@ export const API_ROUTES = {
         },
         CREATE_BANK_LINKER: {
             serverPath: '/api/bank-registers/create-bank-linker',
+            apiPath: '/bank-registers/create-bank-linker',
+            method: 'POST'
+        },
+        CREATE_UPDATE_BANK_LINKER: {
+            serverPath: '/api/bank-register/update-bank-linker',
             apiPath: '/bank-registers/create-bank-linker',
             method: 'POST'
         },
@@ -934,3 +939,4 @@ export const API_ROUTES = {
         }
     }
 } satisfies Record<string, Record<string, ApiRouteDefinition>>
+

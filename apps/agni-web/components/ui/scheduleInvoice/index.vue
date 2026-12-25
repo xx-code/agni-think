@@ -16,7 +16,7 @@ import { scheduleInvoiceSummaryResponseToScheduleInvoiceSummary } from '~/mapper
 import useLazyInifinteScroll from '~/composables/ui/useLazyInfiniteScroll';
 import { useInfiniteScroll } from '@vueuse/core';
 import useConfirmModal from '~/composables/modal/useConfirmModal';
-import { getLabelScheduleInvoiceType, SCHEDULE_INVOICE_TYPE_CONFIG, ScheduleInvoiceType } from '~/types/constants/scheduleInvoice';
+import { getLabelScheduleInvoiceType, SCHEDULE_INVOICE_TYPE_CONFIG, ScheduleInvoiceType } from '~/shared/constants/scheduleInvoice';
 
 const MAX_ITEMS_TO_DISPLAY=100
 

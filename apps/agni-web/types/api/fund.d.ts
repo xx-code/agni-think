@@ -1,5 +1,5 @@
 import type { QueryFilterRequest } from "."
-import type { FundType } from "../constants/fund"
+import type { FundType } from "../../shared/constants/fund"
 
 export type SinkingFundDetailResponse = {
     numberOfContributions: number

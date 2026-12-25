@@ -6,7 +6,7 @@ import type { GetAccountResponse } from '~/types/api/account';
 import { listAccountsToListAccount } from '~/mappers/account';
 import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder';
 import { API_ROUTES } from '~/shared/routes';
-import type { TypePatrimony } from '~/types/constants/patrimony';
+import type { TypePatrimony } from '~/shared/constants/patrimony';
 import type { EditePatrimony, PatrimonyType } from '~/types/ui/patrimony';
 
 const { patrimony } = defineProps<{

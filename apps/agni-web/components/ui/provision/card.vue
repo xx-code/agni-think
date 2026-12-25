@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DepreciateType, ProvisionType } from '~/types/constants/provision';
+import { DepreciateType, ProvisionType } from '~/shared/constants/provision';
 import type { ProvisionCard } from '~/types/ui/provision';
 
 

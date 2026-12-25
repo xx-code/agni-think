@@ -1,17 +1,17 @@
-import type { ListResponse } from "~/types/api";
+﻿import type { ListResponse } from "~/types/api";
 import type { GetBankRegisterResponse } from "~/types/api/bank-register";
 import type { BankRegisterType } from "~/types/ui/bank-register";
+import { BankRegisterStatusType } from "~/shared/constants/bankRegister";
 
 export function bankRegisterResponseToBankRegister(data: GetBankRegisterResponse): BankRegisterType {
     return {
         ...data,
-        isActive: data.active,
+        status: data.status as BankRegisterStatusType,
         accounts: data.accounts.map(i => ({
             accountId: i.accountId,
             accountName: i.accountName,
             bankAccountId: i.bankRegisterId,
-            bankName: i.bankAccountName,
-            isActive: (i.accountId !== undefined && i.accountId !== null)
+            bankName: i.bankAccountName
         }))
     }
 }

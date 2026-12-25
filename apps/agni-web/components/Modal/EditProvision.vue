@@ -14,11 +14,11 @@ import { listTagsResponseToListTags } from '~/mappers/tag';
 import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder';
 import { API_ROUTES } from '~/shared/routes';
 import { CalendarDate, DateFormatter, getLocalTimeZone } from '@internationalized/date';
-import { ProvisionType, DEPRECIATE_TYPE_CONFIG, DepreciateType } from '~/types/constants/provision';
+import { ProvisionType, DEPRECIATE_TYPE_CONFIG, DepreciateType } from '~/shared/constants/provision';
 import type { EditProvision, Provision } from '~/types/ui/provision';
 import type { CreateProvisionRequest, UpdateProvisionRequest } from "~/types/api/provision";
 import type { GetFundResponse, QueryFilterFundRequest } from "~/types/api/fund";
-import { FundType } from "~/types/constants/fund";
+import { FundType } from "~/shared/constants/fund";
 import { tolistFund } from "~/mappers/fund";
 
 

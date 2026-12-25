@@ -8,7 +8,7 @@ import type { FundForm } from '~/types/form/fund';
 import { toCreateFundRequest, toUpdateFundRequest } from "~/mappers/fund";
 import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder';
 import { API_ROUTES } from '~/shared/routes';
-import { FundType } from '~/types/constants/fund';
+import { FundType } from '~/shared/constants/fund';
 
 const { fundId, initData } = defineProps<{
     fundId?: string

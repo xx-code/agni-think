@@ -1,26 +1,29 @@
-<script setup lang="ts">
-import { UButton, USwitch, USelectMenu } from '#components';
+﻿<script setup lang="ts">
+import { UBadge, UButton, USelectMenu } from '#components';
+import { h } from 'vue';
 import { usePlaidLink } from '@jcss/vue-plaid-link';
 import type { TableColumn } from '@nuxt/ui';
 import { listAccountsToListAccount } from '~/mappers/account';
 import { listBankRegistersResponseToListBankRegisters } from '~/mappers/bankRegister';
+import { bankRegisterResponseToBankRegister } from '~/mappers/bankRegister';
 import { ApiLinkBuilder } from '~/utils/ApiLinkBuilder';
 import { API_ROUTES } from '~/shared/routes';
 import type { ListResponse } from '~/types/api';
 import type { GetAccountResponse } from '~/types/api/account';
-import type { UpdateBankRegisterRequest } from '~/types/api/bank-register';
+import type { GetBankRegisterResponse, UpdateBankRegisterRequest } from '~/types/api/bank-register';
+import { BankRegisterStatusType } from '~/shared/constants/bankRegister';
 
 type BankAccountRow = {
     bankAccountId: string
     bankName: string
     accountId?: string
-    isActive: boolean
 }
 
 type BankRow = {
     id: string
+    institutionId: string
     name: string
-    active: boolean
+    status: BankRegisterStatusType
     numAccount: number
     accounts: BankAccountRow[]
 }
@@ -40,21 +43,21 @@ const { data: appAccounts } = useAsyncData("banking+app+accounts", async () => {
 
 const { data, refresh } = useAsyncData("banking+all+register", async () => {
     const res = await ApiLinkBuilder
-        .route(API_ROUTES.BANK_REGISTERS.GET_BANK_REGISTERS)
+        .route<ListResponse<GetBankRegisterResponse>>(API_ROUTES.BANK_REGISTERS.GET_BANK_REGISTERS)
         .query({ offset: 0, limit: 1, queryAll: true })
         .mapper(listBankRegistersResponseToListBankRegisters)
         .execute()
 
     return res.items.map(i => ({
         id: i.id,
+        institutionId: i.institutionId,
         name: i.title,
-        active: i.active,
-        numAccount: i.accounts.filter(a => a.isActive).length,
+        status: i.status,
+        numAccount: i.accounts.filter(a => !!a.accountId).length,
         accounts: i.accounts.map(a => ({
             bankAccountId: a.bankAccountId,
             bankName: a.bankName,
-            accountId: a.accountId ?? undefined,
-            isActive: a.isActive
+            accountId: a.accountId ?? undefined
         }))
     } satisfies BankRow))
 })
@@ -66,7 +69,7 @@ const accountOptions = computed(() => {
     ]
 })
 
-const { isReady, createLink, config } = useBankLinker(refresh)
+const { isReady, createLink, createUpdateAccessLink, config } = useBankLinker(refresh)
 const { open } = usePlaidLink(config)
 
 async function forceInitTransaction(id: string) {
@@ -82,6 +85,25 @@ async function forceInitTransaction(id: string) {
     } catch (err) {
         console.log(err)
         alert(err)
+    } finally {
+        stop()
+    }
+}
+
+async function reconnectBank(row: BankRow) {
+    try {
+        start()
+        const register = await ApiLinkBuilder
+            .route<GetBankRegisterResponse>(API_ROUTES.BANK_REGISTERS.GET_BANK_REGISTER_ACCESS_CODE)
+            .params({ id: row.institutionId })
+            .mapper(bankRegisterResponseToBankRegister)
+            .execute()
+
+        if (await createUpdateAccessLink(register)) {
+            open()
+        }
+    } catch (err: any) {
+        toast.add({ title: err?.error ?? 'Erreur', description: err?.message, color: 'error' })
     } finally {
         stop()
     }
@@ -109,24 +131,6 @@ function findAccount(registerId: string, bankAccountId: string) {
     return { register, index }
 }
 
-async function onToggleActive(registerId: string, bankAccountId: string, value: boolean) {
-    const found = findAccount(registerId, bankAccountId)
-    if (!found) return
-    const { register, index } = found
-    const previous = register.accounts[index]!.isActive
-    register.accounts[index]!.isActive = value
-
-    try {
-        start()
-        await persistAccounts(registerId, register.accounts)
-    } catch (err: any) {
-        register.accounts[index]!.isActive = previous
-        toast.add({ title: err?.error, description: err?.message, color: 'error' })
-    } finally {
-        stop()
-    }
-}
-
 async function onChangeLinkedAccount(registerId: string, bankAccountId: string, newAccountId?: string) {
     const found = findAccount(registerId, bankAccountId)
     if (!found) return
@@ -144,6 +148,32 @@ async function onChangeLinkedAccount(registerId: string, bankAccountId: string, 
         toast.add({ title: err?.error, description: err?.message, color: 'error' })
     } finally {
         stop()
+    }
+}
+
+function statusColor(status: BankRegisterStatusType): 'success' | 'warning' | 'error' {
+    switch (status) {
+        case BankRegisterStatusType.Active:
+            return 'success'
+        case BankRegisterStatusType.NeedAuth:
+            return 'warning'
+        case BankRegisterStatusType.UnActive:
+            return 'error'
+        default:
+            return 'warning'
+    }
+}
+
+function statusLabel(status: BankRegisterStatusType): string {
+    switch (status) {
+        case BankRegisterStatusType.Active:
+            return 'Actif'
+        case BankRegisterStatusType.NeedAuth:
+            return 'Connexion requise'
+        case BankRegisterStatusType.UnActive:
+            return 'Inactif'
+        default:
+            return status
     }
 }
 
@@ -166,21 +196,22 @@ const columns: TableColumn<BankRow>[] = [
         header: 'Name',
     },
     {
-        accessorKey: 'active',
-        header: 'En Activite',
-        cell: ({ row }) => h('div', {}, [
-            h(USwitch, { disabled: true, defaultValue: row.original.active })
-        ])
+        accessorKey: 'status',
+        header: 'Statut',
+        cell: ({ row }) => h(UBadge, { color: statusColor(row.original.status), variant: 'subtle' }, () => statusLabel(row.original.status))
     },
     {
         accessorKey: 'numAccount',
-        header: 'Nombre de compte actif'
+        header: 'Nombre de compte lié'
     },
     {
         accessorKey: 'id',
         header: '',
         cell: ({ row }) => h('div', { class: 'flex items-center gap-2' }, [
-            h(UButton, { onClick: () => { forceInitTransaction(row.original.id) }  }, "Force Initializaiton transactions")
+            row.original.status === BankRegisterStatusType.NeedAuth
+                ? h(UButton, { size: 'xs', color: 'warning', onClick: () => { reconnectBank(row.original) } }, () => 'Reconnecter')
+                : null,
+            h(UButton, { size: 'xs', onClick: () => { forceInitTransaction(row.original.id) }  }, () => "Force Initializaiton transactions")
         ])
     },
 ]
@@ -232,11 +263,6 @@ onMounted(() => {
                                 :model-value="account.accountId"
                                 @update:model-value="(v: string | undefined) => onChangeLinkedAccount(row.original.id, account.bankAccountId, v)"
                             />
-
-                            <!-- <USwitch
-                                :model-value="account.isActive"
-                                @update:model-value="(v: boolean) => onToggleActive(row.original.id, account.bankAccountId, v)"
-                            /> -->
                         </div>
 
                         <p v-if="!row.original.accounts.length" class="text-sm text-dimmed">
@@ -248,3 +274,5 @@ onMounted(() => {
         </div>
     </UiCard>
 </template>
+
+

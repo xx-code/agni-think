@@ -1,6 +1,6 @@
 import type { CalendarDate } from "@internationalized/date"
 import type { GetFundResponse, SinkFundRequest } from "../api/fund"
-import type { FundType } from "../constants/fund"
+import type { FundType } from "../../shared/constants/fund"
 
 export type EditFund = {
     title: string

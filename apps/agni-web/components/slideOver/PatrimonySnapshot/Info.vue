@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TypePatrimony } from '~/types/constants/patrimony';
+import type { TypePatrimony } from '~/shared/constants/patrimony';
 
 const { balance, title, evolution, type } = defineProps<{
     balance: number

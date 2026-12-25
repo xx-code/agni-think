@@ -1,7 +1,7 @@
 import type { ListResponse } from "~/types/api";
 import type { GetProvisionResponse } from "~/types/api/provision";
 import type { Provision, ProvisionCard, ProvisionDepreciationCriteria } from "~/types/ui/provision";
-import type { DepreciateType, ProvisionType } from "~/types/constants/provision";
+import type { DepreciateType, ProvisionType } from "~/shared/constants/provision";
 
 export function provisionResponseToProvision(data: GetProvisionResponse): Provision {
     return {

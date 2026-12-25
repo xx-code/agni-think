@@ -1,4 +1,4 @@
-package dev.auguste.rest_api.controllers.models
+﻿package dev.auguste.rest_api.controllers.models
 
 import usecases.bank_registers.dto.AccountLinkerInput
 import usecases.bank_registers.dto.AccountLinkerOutput
@@ -14,6 +14,10 @@ data class PlaidExchangePublicTokenResponse(
 
 data class PlaidAccessCodeRequest(
     val publicToken: String,
+)
+
+data class PlaidUpdateBankLinkerRequest(
+    val accessCode: String
 )
 
 data class PlaidAccessCodeResponse(
@@ -46,7 +50,7 @@ data class ApiUpdateBankRegisterModel(
 data class ApiSecureBankRegisterOutput(
     val id: UUID,
     val title: String,
-    val isActive: Boolean,
+    val status: String,
     val accounts: List<AccountLinkerOutput>
 )
 
@@ -54,7 +58,7 @@ fun mapBankRegisterToSecure(bankRegister: GetBankRegisterOutput): ApiSecureBankR
     return ApiSecureBankRegisterOutput(
         id = bankRegister.id,
         title = bankRegister.title,
-        isActive = bankRegister.isActive,
+        status = bankRegister.status,
         accounts = bankRegister.accounts
     )
 }

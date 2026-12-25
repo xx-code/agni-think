@@ -1,5 +1,5 @@
 import type { CalendarDate } from "@internationalized/date"
-import type { AccountType } from "../constants/account"
+import type { AccountType } from "../../shared/constants/account"
 import type { GetAccountResponse, GetAccountWithDetailResponse, GetCreditCardDetailResponse, GetCheckingDetailResponse, GetTotalBalanceAmountResponse } from "../api/account"
 
 export type EditAccount = {
