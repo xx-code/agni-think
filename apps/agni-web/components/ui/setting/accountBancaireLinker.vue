@@ -99,12 +99,8 @@ async function reconnectBank(row: BankRow) {
             .mapper(bankRegisterResponseToBankRegister)
             .execute()
 
-        await createUpdateAccessLink(register.accessCode ?? '')
-        if (isReady.value) {
+        if (await createUpdateAccessLink(register)) {
             open()
-        } else {
-            // token set by createUpdateAccessLink; watch via config
-            setTimeout(() => open(), 0)
         }
     } catch (err: any) {
         toast.add({ title: err?.error ?? 'Erreur', description: err?.message, color: 'error' })

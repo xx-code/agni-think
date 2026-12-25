@@ -39,6 +39,7 @@ class UpdateBankRegister(
 
         if (!input.accessCode.isNullOrEmpty()) {
             bankRegister.accessCode = input.accessCode
+            bankRegister.status = BankRegisterStatusType.ACTIVE
         }
 
         if (!input.cursor.isNullOrEmpty())
