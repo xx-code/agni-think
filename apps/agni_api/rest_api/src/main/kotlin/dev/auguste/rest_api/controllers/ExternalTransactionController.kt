@@ -2,6 +2,7 @@ package dev.auguste.rest_api.controllers
 
 import adapters.dto.QueryFilter
 import dev.auguste.rest_api.controllers.models.ApiAppExternalTransactionModel
+import dev.auguste.rest_api.controllers.models.TreatedExternalTransRequest
 import dev.auguste.rest_api.controllers.models.mapApiExternalTransactionModel
 import usecases.dto.CreatedOutput
 import usecases.dto.ListOutput
@@ -9,14 +10,13 @@ import usecases.interfaces.IUseCase
 import usecases.invoices.dto.AddExternalTransactionInput
 import usecases.invoices.dto.GetAllExternalTransactionInput
 import usecases.invoices.dto.GetExternalTransactionOutput
-import usecases.invoices.dto.TreatAnExternalTransactionInput
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
+import usecases.invoices.dto.TreatExternalTransactionsInput
 import java.util.UUID
 
 @RestController
@@ -25,7 +25,7 @@ class ExternalTransactionController(
     private val addExternalTransaction: IUseCase<AddExternalTransactionInput, CreatedOutput>,
     private val addManyExternalTransaction: IUseCase<List<AddExternalTransactionInput>, List<CreatedOutput>>,
     private val getAllExternalTransaction: IUseCase<GetAllExternalTransactionInput, ListOutput<GetExternalTransactionOutput>>,
-    private val treatAnExternalTransaction: IUseCase<TreatAnExternalTransactionInput, Unit>,
+    private val treatAnExternalTransaction: IUseCase<TreatExternalTransactionsInput, Unit>,
 ) {
     @PostMapping
     suspend fun addExternalTransaction(@RequestBody input: ApiAppExternalTransactionModel): ResponseEntity<CreatedOutput> {
@@ -43,10 +43,8 @@ class ExternalTransactionController(
         return ResponseEntity.ok(getAllExternalTransaction.execute(GetAllExternalTransactionInput(query, isTreated)).getOrThrow())
     }
 
-    @PostMapping("/treat/{id}")
-    suspend fun treatAnExternalTransaction(@PathVariable id: UUID): ResponseEntity<Unit> {
-        return ResponseEntity.ok(treatAnExternalTransaction.execute(TreatAnExternalTransactionInput(
-            transactionId = id
-        )).getOrThrow())
+    @PostMapping("/treats")
+    suspend fun treatAnExternalTransaction(@RequestBody request: TreatedExternalTransRequest): ResponseEntity<Unit> {
+        return ResponseEntity.ok(treatAnExternalTransaction.execute(request.toUseCase()).getOrThrow())
     }
 }

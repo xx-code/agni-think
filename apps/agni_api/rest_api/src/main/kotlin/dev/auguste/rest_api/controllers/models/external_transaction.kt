@@ -2,6 +2,7 @@ package dev.auguste.rest_api.controllers.models
 
 import usecases.invoices.dto.AddExternalTransactionInput
 import org.springframework.format.annotation.DateTimeFormat
+import usecases.invoices.dto.TreatExternalTransactionsInput
 import java.time.LocalDateTime
 import java.util.UUID
 
@@ -16,6 +17,14 @@ data class ApiAppExternalTransactionModel(
     val categoryDetail: String? = "",
     val isTreated: Boolean = false
 )
+
+data class TreatedExternalTransRequest(
+    val externalTransactionIds: List<UUID>
+) {
+    fun toUseCase(): TreatExternalTransactionsInput {
+        return TreatExternalTransactionsInput(externalTransactionIds)
+    }
+}
 
 fun mapApiExternalTransactionModel(apiTransaction: ApiAppExternalTransactionModel): AddExternalTransactionInput {
     return AddExternalTransactionInput(
