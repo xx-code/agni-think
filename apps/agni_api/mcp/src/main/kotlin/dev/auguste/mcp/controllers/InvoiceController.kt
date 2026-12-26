@@ -4,6 +4,7 @@ import adapters.IAuthenticateAdapter
 import adapters.repositories.IVectorRepository
 import dev.auguste.mcp.controllers.models.CreateInvoiceModel
 import dev.auguste.mcp.controllers.models.InvoiceSearchModel
+import dev.auguste.mcp.controllers.models.TreatExternalTransactionsModel
 import kotlinx.coroutines.runBlocking
 import org.springframework.ai.mcp.annotation.McpTool
 import org.springframework.ai.mcp.annotation.McpToolParam
@@ -15,12 +16,14 @@ import usecases.interfaces.IUseCase
 import usecases.invoices.dto.CreateInvoiceInput
 import usecases.invoices.dto.GetAllInvoiceInput
 import usecases.invoices.dto.GetInvoiceOutput
+import usecases.invoices.dto.TreatExternalTransactionsInput
 import java.util.UUID
 
 @Component
 class InvoiceController(
     private val getAllInvoiceUseCase: IUseCase<GetAllInvoiceInput, ListOutput<GetInvoiceOutput>>,
     private val createInvoiceUseCase: IUseCase<CreateInvoiceInput, CreatedOutput>,
+    private val treatExternalTransactionsUseCase: IUseCase<TreatExternalTransactionsInput, Unit>,
     private val vectorDb: IVectorRepository,
     private val auth: IAuthenticateAdapter,
     @Value("\${embedding.collection.invoice}") private val collectionName: String,
@@ -63,6 +66,24 @@ class InvoiceController(
             val currentUser = auth.getCurrentUser()
             createInvoiceUseCase.execute(input.toDomain(currentUser.id)).getOrThrow()
         }
+    }
+
+    @McpTool(
+        name = "treatExternalTransactions",
+        description = "Mark external bank transactions as treated. Use this after you have created the corresponding invoices from untreated external bank transactions, passing the external transaction UUIDs that were handled.",
+        annotations = McpTool.McpAnnotations(
+            title = "Mark external transactions as treated",
+            readOnlyHint = false,
+            destructiveHint = false,
+            idempotentHint = true,
+            openWorldHint = false,
+        ),
+    )
+    fun treatExternalTransactions(
+        @McpToolParam(description = "External transaction UUIDs to mark as treated.")
+        input: TreatExternalTransactionsModel,
+    ) {
+        runBlocking { treatExternalTransactionsUseCase.execute(input.toDomain()).getOrThrow() }
     }
 
     @McpTool(

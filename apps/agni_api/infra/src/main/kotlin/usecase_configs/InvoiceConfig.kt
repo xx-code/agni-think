@@ -45,7 +45,6 @@ import usecases.invoices.GetInvoice
 import usecases.invoices.GetManyInvoices
 import usecases.invoices.RemoveFreezeInvoice
 import usecases.invoices.TransferInvoice
-import usecases.invoices.TreatAnExternalTransaction
 import usecases.invoices.UpdateInvoice
 import usecases.invoices.dto.AddExternalTransactionInput
 import usecases.invoices.dto.CompleteInvoiceInput
@@ -61,7 +60,6 @@ import usecases.invoices.dto.GetBalancesByPeriodInput
 import usecases.invoices.dto.GetExternalTransactionOutput
 import usecases.invoices.dto.GetInvoiceOutput
 import usecases.invoices.dto.TransferInvoiceInput
-import usecases.invoices.dto.TreatAnExternalTransactionInput
 import usecases.invoices.dto.UpdateInvoiceInput
 import usecases.invoices.transactions.GetInvoiceTransactions
 import usecases.invoices.transactions.dto.GetInvoiceTransactionsInput
@@ -71,6 +69,8 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import usecases.UseCase
 import usecases.funds.dto.IncreaseFundInput
+import usecases.invoices.TreatExternalTransactions
+import usecases.invoices.dto.TreatExternalTransactionsInput
 import java.util.UUID
 
 @Configuration
@@ -387,8 +387,8 @@ class InvoiceConfig {
         externalTransactionRepo: IRepository<ExternalTransaction>,
         eventRegister: IEventRegister,
         auth: IAuthenticateAdapter,
-    ): UseCase<TreatAnExternalTransactionInput, Unit> {
-        return TreatAnExternalTransaction(externalTransactionRepo, eventRegister, auth)
+    ): UseCase<TreatExternalTransactionsInput, Unit> {
+        return TreatExternalTransactions(externalTransactionRepo, eventRegister, auth)
     }
 
     @Bean

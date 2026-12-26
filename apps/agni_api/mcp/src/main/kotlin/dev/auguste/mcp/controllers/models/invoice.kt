@@ -8,6 +8,7 @@ import usecases.invoices.dto.CreateInvoiceInput
 import usecases.invoices.dto.GetAllInvoiceInput
 import usecases.invoices.dto.InvoiceDeductionInput
 import usecases.invoices.dto.TransactionInput
+import usecases.invoices.dto.TreatExternalTransactionsInput
 import java.time.LocalDateTime
 import java.util.UUID
 
@@ -229,5 +230,16 @@ data class CreateInvoiceModel(
             deductions = deductions?.map { it.toDomain() }?.toSet() ?: emptySet(),
             isFreeze = isFreeze ?: false
         )
+    }
+}
+
+data class TreatExternalTransactionsModel(
+    @field:McpToolParam(
+        description = "UUIDs of external bank transactions to mark as treated after their corresponding invoices were created."
+    )
+    val externalTransIds: List<UUID>,
+) {
+    fun toDomain(): TreatExternalTransactionsInput {
+        return TreatExternalTransactionsInput(externalTransIds = externalTransIds)
     }
 }
