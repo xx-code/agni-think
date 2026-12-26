@@ -1,5 +1,5 @@
 import { withQuery } from 'ufo';
-import { getApiBase } from '~/utils/env';
+import { getApiAgent, getApiBase } from '~/utils/env';
 import { API_ROUTES } from '~/shared/routes';
 import type { ApiRouteDefinition } from '~/types/shared/routes';
 
@@ -31,7 +31,6 @@ function getTokenMaxAge(token: string): number {
 }
 
 export default defineNitroPlugin((nitroApp) => {
-    const mainApiBase = getApiBase()
     const routes: ApiRouteDefinition[] = Object.values(API_ROUTES).flatMap(group => Object.values(group))
 
     routes.forEach((config) => {
@@ -39,6 +38,7 @@ export default defineNitroPlugin((nitroApp) => {
             config.serverPath,
             defineEventHandler(async (event) => {
                 try {
+                    const mainApiBase = config.backend == 'agent' ? getApiAgent() : getApiBase()
                     const apiBase = mainApiBase
                     let targetPath = config.apiPath
 

@@ -36,11 +36,10 @@ data class ApiUpdateProfileModel(
     val savingPercentage: Double?,
 
     @field:Min(0,"variable percentage should be greater or equal to 0")
-    val balanceBuffer: Double?
-)
+    val balanceBuffer: Double?,
 
-// by pass single app user
-val tempPrivateProfileKey = UUID.fromString("457ae73e-8124-4d3b-ab2b-d6a404c6b4d3")
+    val aiCfoAgentId: String?
+)
 
 fun mapApiCreateProfileToCreateProfile(input: ApiCreateProfileModel) : CreateProfileInput {
     return CreateProfileInput(
@@ -60,6 +59,7 @@ fun mapApiUpdateProfileToUpdateProfile(id: UUID, input: ApiUpdateProfileModel) :
         fixSpendPercentage = input.fixSpendPercentage,
         varialSpendPercentage = input.varialSpendPercentage,
         savingPercentage = input.savingPercentage,
-        balanceBuffer = input.balanceBuffer
+        balanceBuffer = input.balanceBuffer,
+        aiCfoAgentId = input.aiCfoAgentId
     )
 }

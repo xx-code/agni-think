@@ -30,6 +30,8 @@ data class JdbcProfileModel(
     val savingPercentage: Double,
     val balanceBuffer: Double,
 
+    val aiCfoAgentId: String?,
+
     @Column("created_at")
     val createdAt: LocalDateTime,
     @Column("updated_at")
@@ -51,6 +53,7 @@ class JdbcProfileMapper: IMapper<JdbcProfileModel, Profile> {
             varialSpendPercentage = model.varialSpendPercentage,
             savingPercentage = model.savingPercentage,
             balanceBuffer = model.balanceBuffer,
+            aiCfoAgentId = model.aiCfoAgentId,
             createdAt = model.createdAt,
             updatedAt = model.updatedAt
         )
@@ -65,6 +68,7 @@ class JdbcProfileMapper: IMapper<JdbcProfileModel, Profile> {
             varialSpendPercentage = entity.varialSpendPercentage,
             balanceBuffer = entity.balanceBuffer,
             savingPercentage = entity.savingPercentage,
+            aiCfoAgentId = entity.aiCfoAgentId,
             createdAt = entity.createdAt,
             updatedAt = entity.updatedAt
         )
@@ -78,6 +82,7 @@ class JdbcProfileMapper: IMapper<JdbcProfileModel, Profile> {
         "varialSpendPercentage" to "varial_spend_percentage",
         "savingPercentage" to "saving_percentage",
         "balanceBuffer" to "balance_buffer",
+        "aiCfoAgentId" to "ai_cfo_agent_id",
         "createdAt" to "created_at",
         "updatedAt" to "updated_at"
     )

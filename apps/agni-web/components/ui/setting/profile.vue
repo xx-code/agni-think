@@ -9,8 +9,10 @@ import type { ListResponse } from '~/types/api';
 import type { GetInternalTypeResponse } from '~/types/api/internal';
 import type { GetProfileResponse, UpdateProfileRequest } from '~/types/api/profile';
 import type { GetSpendingPeriodTemplateResponse } from '~/types/api/spending-period-template';
-import type { Profile } from '~/types/ui/profile';
+import type { FormProfile, Profile } from '~/types/ui/profile';
 import type { SpendingPeriodTemplate } from '~/types/ui/spending-period-template';
+import type { AgentResponse } from '~/types/api/agent';
+import { toListAgents } from '~/mappers/agent';
 
 const overlay = useOverlay()
 const toast = useToast()
@@ -23,7 +25,6 @@ const { open: openTemplate } = useSpendingPeriodTemplateModal(overlay)
 const { data: profile, refresh: refreshProfile } = useAsyncData('settings+profile', async () => {
     return await ApiLinkBuilder
         .route<GetProfileResponse>(API_ROUTES.PROFILE.GET_PROFILE)
-        .params({ id: "457ae73e-8124-4d3b-ab2b-d6a404c6b4d3" })
         .mapper(profileResponseToProfile)
         .execute()
 })
@@ -44,22 +45,40 @@ const { data: periodTypes } = useAsyncData('spending-period-template+period-type
         .execute()
 })
 
-const form = reactive<Profile>({
+const { data: agents } = useAsyncData('agents+profile', async () => {
+    return await ApiLinkBuilder
+        .route<ListResponse<AgentResponse>>(API_ROUTES.AGENTS.LIST)
+        .query({ queryAll: true })
+        .mapper(toListAgents)
+        .execute()
+})
+
+const form = reactive<FormProfile>({
     maxWishlistAmount: 0,
     fixSpendPercentage: 0,
     varialSpendPercentage: 0,
     savingPercentage: 0,
+    aiCfoAgentId: undefined,
     balanceBuffer: 0
 })
 
-watch(profile, (value) => {
-    if (value)
-        Object.assign(form, value)
-}, { immediate: true })
+function applyProfileToForm(value?: Profile | null) {
+    if (!value)
+        return
+
+    form.maxWishlistAmount = value.maxWishlistAmount
+    form.fixSpendPercentage = value.fixSpendPercentage
+    form.varialSpendPercentage = value.varialSpendPercentage
+    form.savingPercentage = value.savingPercentage
+    form.balanceBuffer = value.balanceBuffer
+    form.aiCfoAgentId = value.aiCfoAgentId ?? undefined
+}
+
+watch(profile, applyProfileToForm, { immediate: true })
 
 const totalPercentage = computed(() => form.fixSpendPercentage + form.varialSpendPercentage + form.savingPercentage)
 
-function validate(state: Profile): FormError[] {
+function validate(state: FormProfile): FormError[] {
     const errors = []
 
     if (state.maxWishlistAmount < 0)
@@ -86,7 +105,7 @@ function validate(state: Profile): FormError[] {
     return errors
 }
 
-async function onSubmitProfile(event: FormSubmitEvent<Profile>) {
+async function onSubmitProfile(event: FormSubmitEvent<FormProfile>) {
     const data = event.data
 
     const body: UpdateProfileRequest = {
@@ -94,7 +113,17 @@ async function onSubmitProfile(event: FormSubmitEvent<Profile>) {
         fixSpendPercentage: data.fixSpendPercentage,
         varialSpendPercentage: data.varialSpendPercentage,
         savingPercentage: data.savingPercentage,
+        aiCfoAgentId: data.aiCfoAgentId,
         balanceBuffer: data.balanceBuffer
+    }
+
+    if (!profile.value?.id) {
+        toast.add({
+            title: "Error update profile",
+            description: "Profil introuvable",
+            color: 'error'
+        })
+        return
     }
 
     try {
@@ -102,11 +131,12 @@ async function onSubmitProfile(event: FormSubmitEvent<Profile>) {
 
         await ApiLinkBuilder
             .route(API_ROUTES.PROFILE.UPDATE_PROFILE)
-            .params({ id: "457ae73e-8124-4d3b-ab2b-d6a404c6b4d3" })
+            .params({ id: profile.value.id })
             .body(body)
             .execute()
 
-        refreshProfile()
+        await refreshProfile()
+        refreshNuxtData('forecast-user-profile')
 
         toast.add({
             title: "Profile updated",
@@ -202,10 +232,24 @@ function onDeleteTemplate(id: string, recurrence: string) {
                             <UInput type="number" v-model="form.varialSpendPercentage" />
                         </UFormField>
 
-                        <UFormField label="Somme plateau de la balance" name="buffer">
+                        <UFormField label="Somme plateau de la balance" name="balanceBuffer">
                             <UInput type="number" v-model="form.balanceBuffer" />
                         </UFormField>
                     </div>
+
+                    <div class="grid grid-cols-2" v-if="agents">
+                        <UFormField label="Selection depuis AI foundry l'agent CFO" name="aiCfoAgentId">
+                            <USelectMenu 
+                                clear
+                                class="w-full"
+                                v-model="form.aiCfoAgentId"
+                                :items="agents.items"
+                                value-key="id"
+                                label-key="name"
+                            />
+                        </UFormField>
+                    </div>
+                    
 
                     <div class="flex items-center gap-3">
                         <UButton label="Enregistrer" type="submit" :loading="isLoading" />

@@ -114,11 +114,13 @@ class GetFinanceProfile(
             valueWealthIndicator = percentNetworth.roundTo(2),
             descriptionWealthIndicator = wealthIndicator.description(),
             userProfile = GetProfileOutput(
+                id = profile.id,
                 maxWishlistAmount = profile.maxWishlistAmount,
                 fixSpendPercentage = profile.fixSpendPercentage,
                 varialSpendPercentage = profile.varialSpendPercentage,
                 savingPercentage = profile.savingPercentage,
-                balanceBuffer = profile.balanceBuffer
+                balanceBuffer = profile.balanceBuffer,
+                cfoAiAgentId = profile.aiCfoAgentId
             )
         )
 

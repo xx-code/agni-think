@@ -4,7 +4,6 @@ import dev.auguste.rest_api.controllers.models.ApiCreateProfileModel
 import dev.auguste.rest_api.controllers.models.ApiUpdateProfileModel
 import dev.auguste.rest_api.controllers.models.mapApiCreateProfileToCreateProfile
 import dev.auguste.rest_api.controllers.models.mapApiUpdateProfileToUpdateProfile
-import dev.auguste.rest_api.controllers.models.tempPrivateProfileKey
 import usecases.dto.CreatedOutput
 import usecases.interfaces.IUseCase
 import usecases.profiles.dto.CreateProfileInput
