@@ -65,10 +65,22 @@ export const API_ROUTES = {
     },
 
     AGENTS: {
-        CHAT: {
-            serverPath: '/api/agents/chat',
-            apiPath: '/chat',
+        RUN: {
+            serverPath: '/api/agents/:id/run',
+            apiPath: '/agents/:id/run',
             method: 'POST',
+            backend: 'agent'
+        },
+        STREAM_RUN: {
+            serverPath: '/api/agents/:id/stream-run',
+            apiPath: '/agents/:id/stream-run',
+            method: 'POST',
+            backend: 'agent'
+        },
+        LIST: {
+            serverPath: '/api/agents',
+            apiPath: '/agents/',
+            method: 'GET',
             backend: 'agent'
         },
         PLANNING_ADVISOR: {

@@ -8,5 +8,6 @@ data class UpdateProfileInput(
     val fixSpendPercentage: Double? = null,
     val varialSpendPercentage: Double? = null,
     val savingPercentage: Double? = null,
-    val balanceBuffer: Double? = null
+    val balanceBuffer: Double? = null,
+    val aiCfoAgentId: String? = null
 )

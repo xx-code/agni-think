@@ -34,6 +34,10 @@ class UpdateProfile(
             profile.balanceBuffer = input.balanceBuffer
         }
 
+        if (input.aiCfoAgentId != null) {
+            profile.aiCfoAgentId = input.aiCfoAgentId
+        }
+
         if (profile.hasChanged())
             profileRepo.update(profile)
     }

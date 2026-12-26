@@ -34,3 +34,21 @@ export type ChatPersonnalFinanceAdvisorRequest = {
 export type ChatPersonnalFinanceAdvisorResponse = {
     message: string
 }
+
+// AI factory
+export type AgentResponse = {
+    id: string
+    name: string
+}
+
+export type ChatAgentRequest = {
+    message: string
+    session_id: string
+}
+
+export type ChatAgentResponse = {
+    response: string
+    session_id: string
+    usage_metadata?: any
+    tool_usage?: any
+}

@@ -21,11 +21,13 @@ class GetProfile(
         val profile = profileRepo.getAll(QueryFilter.queryAll(), condition).items.firstOrNull()
             ?: throw NotFoundException.SingleEntity(currentUser.id, "profile")
         return GetProfileOutput(
+            id = profile.id,
             maxWishlistAmount = profile.maxWishlistAmount,
             fixSpendPercentage = profile.fixSpendPercentage,
             varialSpendPercentage = profile.varialSpendPercentage,
             savingPercentage = profile.savingPercentage,
-            balanceBuffer = profile.balanceBuffer
+            balanceBuffer = profile.balanceBuffer,
+            cfoAiAgentId = profile.aiCfoAgentId
         )
     }
 }

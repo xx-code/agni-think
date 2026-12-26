@@ -14,6 +14,7 @@ class Profile(
     varialSpendPercentage: Double = 0.0,
     savingPercentage: Double = 0.0,
     balanceBuffer: Double = 0.0,
+    aiCfoAgentId: String? = null,
     createdAt: LocalDateTime = LocalDateTime.now(),
     updatedAt: LocalDateTime = LocalDateTime.now()
 ): Entity(id, createdAt = createdAt, updatedAt = updatedAt) {
@@ -70,4 +71,5 @@ class Profile(
     ) {
         ValidationException.BalanceBufferMustBeGreaterOrEqualToZero(it)
     }
+    var aiCfoAgentId by cleanObservable(aiCfoAgentId, this)
 }
